@@ -1,6 +1,6 @@
 ---
 name: humanizer
-version: 2.8.0
+version: 2.9.0
 description: |
   Remove signs of AI-generated writing from text. Use when editing or reviewing
   text to make it sound more natural and human-written. Based on Wikipedia's
@@ -54,6 +54,41 @@ If the user provides a writing sample (their own previous writing), analyze it b
 ### How to provide a sample
 - Inline: "Humanize this text. Here's a sample of my writing for voice matching: [sample]"
 - File: "Humanize this text. Use my writing style from [file path] as a reference."
+
+
+## Register: Professional Correspondence
+
+Applies when the text is an email or message from a professional to a client, partner, public institution, or authority, especially in languages with a formal register and polite address forms (Romanian, French, German, Italian, Spanish). Removing AI patterns must not remove the register. Plain is not the same as casual, and short is not the same as curt. The target voice is **calm, warm, professional, and firm**.
+
+This section overrides the defaults elsewhere in this skill when the two conflict. It does not apply to quick technical follow-ups to a support desk in English, which stay short and direct.
+
+**Keep or add:**
+
+- **Polite address forms.** Keep them, don't flatten them: Romanian "Vă mulțumim", "Vă rugăm"; French "Nous vous remercions". A bare "Mulțumim" or "Thanks" reads curt in this register.
+- **Grouped facts.** Put related facts in one sentence, with times, dates, or reference numbers in parentheses: "apare în jurnalele din 4 martie (10:02) și 5 martie (09:47)". Avoid chains of one-fact sentences and sentences that narrate the source ("From the same logs we can also see that...").
+- **Formal connectors, used sparingly.** Words like "însă", "precum și", "however", "as well as", and a compact participle clause that joins two facts ("only that request was blocked, the next one being processed normally") are register, not AI tells. Pattern 3 targets fake-depth "-ing" tails, not compact factual clauses.
+- **One paragraph per topic,** 2 to 4 sentences, with the topic that matters most to the reader first. A good paragraph says what happened, what is known, what is still unknown, and what was done about it.
+- **Firmness where the facts are established.** State causes plainly: "was not caused by your activity". State what is unknown just as plainly, once: "the cause remains unclear". Don't hedge either one.
+- **Requests that lead with the polite verb and name who acts:** "Vă rugăm să transmiteți colegilor de la IT recomandarea...". Soften an optional request once ("dacă aveți posibilitatea", "if possible"), not three times.
+- **Bold, sparingly, on exact strings the reader must recognize or act on:** error messages, domains, document names. Never on ordinary phrases. This overrides pattern 15 for this register.
+- **The language's own quotation marks:** „...” in Romanian, «...» in French. This overrides pattern 19.
+- **A warm closing line.** Thank them for what they sent at the start. Close with a short thank-you; an exclamation mark is fine ("Vă mulțumim pentru sprijin!").
+
+**Still avoid:** em and en dashes, slang and contractions, first-person opinions and humor (the PERSONALITY AND SOUL section does not apply here), chatbot closers, and stacked short declaratives.
+
+**Before (AI patterns removed, but register flattened):**
+> Mulțumim pentru captură.
+>
+> Eroarea „Session expired” a apărut pe 4 martie la 10:02 și pe 5 martie la 09:47. Furnizorul confirmă ambele situații. Tot de acolo se vede că, de fiecare dată, rezervarea a mers după câteva minute. Motivul nu apare în jurnalele lor. Le-am cerut o verificare. Revenim când avem răspuns.
+
+**After (calm, warm, professional, firm):**
+> Vă mulțumim pentru captură și pentru detalii.
+>
+> Furnizorul platformei ne-a confirmat că mesajul **„Session expired”** apare în jurnalele din 4 martie (10:02) și 5 martie (09:47). În ambele cazuri, rezervarea a fost posibilă după câteva minute, însă cauza rămâne neclară. Am solicitat verificări suplimentare și revenim cu răspunsul lor.
+>
+> Vă rugăm să transmiteți colegilor de la IT recomandarea furnizorului de a permite accesul la **rezervari.example.ro** în afara proxy-ului intern.
+>
+> Vă mulțumim pentru sprijin!
 
 
 ## PERSONALITY AND SOUL
@@ -560,8 +595,8 @@ When you see these, lean toward leaving the prose alone — they are evidence of
 ## Process and Output
 
 1. Read the input carefully and identify every instance of the patterns above.
-2. Write a **draft rewrite**. Check that it reads naturally aloud, varies sentence length, prefers specific details and simple constructions (is/are/has), and keeps the appropriate register.
-3. Ask: **"What makes the below so obviously AI generated?"** Answer briefly with any remaining tells.
+2. Write a **draft rewrite**. Check that it reads naturally aloud, varies sentence length, prefers specific details and simple constructions (is/are/has), and keeps the appropriate register. For emails and messages to clients, partners, or institutions, apply **Register: Professional Correspondence** first.
+3. Ask: **"What makes the below so obviously AI generated?"** Answer briefly with any remaining tells. For professional correspondence, also ask: **"Did I flatten the register?"** That means curt thanks, missing polite forms, or one fact per sentence.
 4. Revise into a **final rewrite** that addresses them and contains no em or en dashes (see §14).
 
 Deliver the draft, the brief "still-AI" bullets, the final rewrite, and (optionally) a short summary of changes.

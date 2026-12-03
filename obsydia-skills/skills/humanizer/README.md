@@ -183,6 +183,7 @@ The skill also includes a final "obviously AI generated" audit pass and a second
 
 ## Version History
 
+- **2.9.1** - Professional correspondence: the closing is a bare thank-you ("Vă mulțumim!"). Padded sign-offs like "Vă mulțumim pentru sprijin!" read forced.
 - **2.9.0** - Added the "Register: Professional Correspondence" section for client and institution emails in formal-register languages. Fixed a repeated mis-edit: stripping AI patterns flattened polite forms and grouped facts into curt one-fact sentences. Bold on exact error strings and domains, and the language's own quotation marks, override patterns 15 and 19 in that register. Pattern count unchanged (33).
 - **2.8.0** - Added style/cadence patterns #31-33 for manufactured punchlines, aphorism formulas, and conversational rhetorical openers; expanded #20 to catch offer-to-continue chatbot closers. 33 patterns total.
 - **2.7.0** - Added pattern #30 (diff-anchored writing); made em/en dashes a hard cut rather than "overuse"; expanded #21 to cover speculative gap-filling ("maintains a low profile"). 30 patterns total.

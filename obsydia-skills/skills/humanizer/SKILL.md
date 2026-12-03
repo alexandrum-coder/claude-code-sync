@@ -1,6 +1,6 @@
 ---
 name: humanizer
-version: 2.9.0
+version: 2.9.1
 description: |
   Remove signs of AI-generated writing from text. Use when editing or reviewing
   text to make it sound more natural and human-written. Based on Wikipedia's
@@ -72,7 +72,7 @@ This section overrides the defaults elsewhere in this skill when the two conflic
 - **Requests that lead with the polite verb and name who acts:** "Vă rugăm să transmiteți colegilor de la IT recomandarea...". Soften an optional request once ("dacă aveți posibilitatea", "if possible"), not three times.
 - **Bold, sparingly, on exact strings the reader must recognize or act on:** error messages, domains, document names. Never on ordinary phrases. This overrides pattern 15 for this register.
 - **The language's own quotation marks:** „...” in Romanian, «...» in French. This overrides pattern 19.
-- **A warm closing line.** Thank them for what they sent at the start. Close with a short thank-you; an exclamation mark is fine ("Vă mulțumim pentru sprijin!").
+- **A plain closing line.** Thank them for what they sent at the start. Close with the bare thank-you ("Vă mulțumim!", "Merci !"). Don't pad it with what you are thanking them for ("Vă mulțumim pentru sprijin!" reads forced): the warmth is in the body, not in the sign-off formula.
 
 **Still avoid:** em and en dashes, slang and contractions, first-person opinions and humor (the PERSONALITY AND SOUL section does not apply here), chatbot closers, and stacked short declaratives.
 
@@ -88,7 +88,7 @@ This section overrides the defaults elsewhere in this skill when the two conflic
 >
 > Vă rugăm să transmiteți colegilor de la IT recomandarea furnizorului de a permite accesul la **rezervari.example.ro** în afara proxy-ului intern.
 >
-> Vă mulțumim pentru sprijin!
+> Vă mulțumim!
 
 
 ## PERSONALITY AND SOUL

@@ -10,7 +10,7 @@ Situația legală la 4 decembrie 2026. Pașii sunt în ordinea în care se rezol
 
 Cel mai probabil, Colegiul nu acceptă PFA-ul: OUG 83/2000 nu îl are printre formele de exercitare. Planificați după ramura „refuză” până la răspunsul scris.
 
-## A · PFA (53 pași, cu ambele ramuri)
+## A · PFA (52 pași, cu ambele ramuri)
 
 ### Etapa 1. Verificări înainte de orice cheltuială
 
@@ -97,17 +97,16 @@ Dacă renunțați la SRL, contractul de închiriere îl semnați amândoi, ca co
 - [ ] 45. Consimțământul informat pentru adulți și pentru minori, fișa pacientului, nota de informare GDPR. Unde: avocat. **[de confirmat: avocat, pentru minori]**
 - [ ] 46. Registrul activităților de prelucrare a datelor (art. 30 GDPR). Unde: titularul.
 - [ ] 47. Lista ta de tarife, stabilită de tine, și programul, afișate la vedere (OG 21/1992). Unde: titularul.
-- [ ] 48. Mandat scris pentru recepție, dacă încasează numerar în numele tău, și borderoul zilnic de predare. Unde: titularul, SRL.
-- [ ] 49. Pe ușă, pe site și pe formulare apare mențiunea „servicii prestate de cabinetul individual…”. Unde: titularul.
+- [ ] 48. Pe ușă, pe site și pe formulare apare mențiunea „servicii prestate de cabinetul individual…”. Unde: titularul.
 
 ### Etapa 12. Prima lună
 
-- [ ] 50. Declarația unică cu venitul estimat, în 30 de zile de la începerea activității. Unde: ANAF. **[de confirmat: contabil]**
-- [ ] 51. Fiecare încasare trecută zilnic în registru. Unde: titularul.
-- [ ] 52. Prima factură de la SRL: verifici anexa de alocare și plătești din contul profesional. Unde: SRL, contabil.
-- [ ] 53. Treci în calendar viza anuală, expirarea poliței de malpraxis, 25 mai și revizuirea cheilor la 6 luni. Unde: titularul.
+- [ ] 49. Declarația unică cu venitul estimat, în 30 de zile de la începerea activității. Unde: ANAF. **[de confirmat: contabil]**
+- [ ] 50. Fiecare încasare trecută zilnic în registru. Unde: titularul.
+- [ ] 51. Prima factură de la SRL: verifici anexa de alocare și plătești din contul profesional. Unde: SRL, contabil.
+- [ ] 52. Treci în calendar viza anuală, expirarea poliței de malpraxis, 25 mai și revizuirea cheilor la 6 luni. Unde: titularul.
 
-## B · PFI (44 pași)
+## B · PFI (43 pași)
 
 ### Etapa 1. Verificări înainte de orice cheltuială
 
@@ -180,14 +179,13 @@ Dacă renunțați la SRL, contractul de închiriere îl semnați amândoi, ca co
 - [ ] 36. Consimțământul informat pentru adulți și pentru minori, fișa pacientului, nota de informare GDPR. Unde: avocat. **[de confirmat: avocat, pentru minori]**
 - [ ] 37. Registrul activităților de prelucrare a datelor (art. 30 GDPR). Unde: titularul.
 - [ ] 38. Lista ta de tarife, stabilită de tine, și programul, afișate la vedere (OG 21/1992). Unde: titularul.
-- [ ] 39. Mandat scris pentru recepție, dacă încasează numerar în numele tău, și borderoul zilnic de predare. Unde: titularul, SRL.
-- [ ] 40. Pe ușă, pe site și pe formulare apare mențiunea „servicii prestate de cabinetul individual…”. Unde: titularul.
+- [ ] 39. Pe ușă, pe site și pe formulare apare mențiunea „servicii prestate de cabinetul individual…”. Unde: titularul.
 
 ### Etapa 12. Prima lună
 
-- [ ] 41. Declarația unică cu venitul estimat, în 30 de zile de la începerea activității. Unde: ANAF. **[de confirmat: contabil]**
-- [ ] 42. Fiecare încasare trecută zilnic în registru. Unde: titularul.
-- [ ] 43. Prima factură de la SRL: verifici anexa de alocare și plătești din contul profesional. Unde: SRL, contabil.
-- [ ] 44. Treci în calendar viza anuală, expirarea poliței de malpraxis, 25 mai și revizuirea cheilor la 6 luni. Unde: titularul.
+- [ ] 40. Declarația unică cu venitul estimat, în 30 de zile de la începerea activității. Unde: ANAF. **[de confirmat: contabil]**
+- [ ] 41. Fiecare încasare trecută zilnic în registru. Unde: titularul.
+- [ ] 42. Prima factură de la SRL: verifici anexa de alocare și plătești din contul profesional. Unde: SRL, contabil.
+- [ ] 43. Treci în calendar viza anuală, expirarea poliței de malpraxis, 25 mai și revizuirea cheilor la 6 luni. Unde: titularul.
 
 Checklist de lucru, nu opinie juridică. Sursele oficiale au fost consultate prin extrase.

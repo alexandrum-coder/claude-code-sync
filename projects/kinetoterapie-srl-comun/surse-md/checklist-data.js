@@ -75,7 +75,6 @@ module.exports = {
       { w: 'AB', t: 'Consimțământul informat pentru adulți și pentru minori, fișa pacientului, nota de informare GDPR', at: 'avocat', c: 'avocat, pentru minori' },
       { w: 'AB', t: 'Registrul activităților de prelucrare a datelor (art. 30 GDPR)', at: 'titularul' },
       { w: 'AB', t: 'Lista ta de tarife, stabilită de tine, și programul, afișate la vedere (OG 21/1992)', at: 'titularul' },
-      { w: 'AB', t: 'Mandat scris pentru recepție, dacă încasează numerar în numele tău, și borderoul zilnic de predare', at: 'titularul, SRL' },
       { w: 'AB', t: 'Pe ușă, pe site și pe formulare apare mențiunea „servicii prestate de cabinetul individual…”', at: 'titularul' },
     ] },
     { t: 'Prima lună', items: [

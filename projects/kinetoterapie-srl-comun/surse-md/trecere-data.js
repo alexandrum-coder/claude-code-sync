@@ -9,7 +9,7 @@ module.exports = {
       when: 'cu 6 luni înainte de ziua T',
       n: 'Ziua T este prima zi în care SRL-ul încasează de la paciente. Până la ea, PFA-ul lucrează normal. Nimic nu se înființează până nu sunt bifate punctele de aici.',
       items: [
-        { t: 'Faci cu contabilul calculul pe cifrele reale din 2026: PFA, SRL cu salariu, SRL numai cu dividende. Cere-i și cotele confirmate pentru 2027', at: 'contabilul', dec: 1, c: 'contabil: cota dividendelor și salariul minim în 2027' },
+        { t: 'Faci cu contabilul calculul pe cifrele reale din 2026: PFA, SRL cu tine salariată, SRL fără salariat. Cere-i și cotele confirmate pentru 2027', at: 'contabilul', dec: 1, c: 'contabil: cota dividendelor și salariul minim în 2027' },
         { t: 'Verifici dacă SRL-ul tău poate fi microîntreprindere. Dacă ai peste 25% într-un SRL comun care e deja micro, SRL-ul tău nu mai poate fi. În varianta fără SRL comun, problema nu apare', at: 'contabilul', dec: 1, c: 'contabil' },
         { t: 'Întrebi Colegiul în scris dacă un SRL cu asociat unic kinetoterapeut poate funcționa ca cabinet de practică independentă, ce acte cere și ce dotare minimă acceptă pentru un cabinet fără aparate, doar cu masă de tratament', at: 'Colegiul Fizioterapeuților (CFZRO)', dec: 1, c: 'CFZRO: dotarea minimă fără aparate' },
         { t: 'Întrebi DSP dacă la schimbarea titularului din PFA în SRL e nevoie de autorizație sanitară nouă sau ajunge declarația pe propria răspundere', at: 'DSP Ilfov', c: 'DSP Ilfov' },
@@ -55,7 +55,7 @@ module.exports = {
       t: 'Salariatul, casa de marcat, datele',
       when: 'în luna dinainte',
       items: [
-        { t: 'Angajezi salariatul pentru regimul micro: o normă întreagă sau mai multe contracte part-time care însumează o normă. Poți fi tu, recepționera sau amândouă', at: 'contabilul, REVISAL', dec: 1, c: 'contabil: dacă asociatul unic angajat contează' },
+        { t: 'Angajezi salariatul pentru regimul micro: o normă întreagă sau mai multe contracte part-time care însumează o normă. Fără recepție, salariatul ești chiar tu, cu normă întreagă. Dacă angajați recepție, o recepționeră angajată de SRL-ul tău cu normă întreagă îndeplinește și ea condiția', at: 'contabilul, REVISAL', dec: 1, c: 'contabil: dacă asociatul unic angajat contează' },
         { t: 'Pentru salariat: medicina muncii, instruirea de protecție a muncii și contractul înregistrat în REVISAL înainte de prima zi', at: 'medicina muncii, firma de protecția muncii' },
         { t: 'Cumperi și fiscalizezi casa de marcat. Un SRL care încasează direct de la paciente dă bon fiscal', at: 'distribuitorul, ANAF', c: 'contabil' },
         { t: 'GDPR pe SRL: nota de informare nouă, registrul prelucrărilor, contracte noi cu programarea online și cu contabilul. Datele despre sănătatea intimă au acces restrâns', at: 'consultant GDPR sau avocat' },
@@ -101,12 +101,12 @@ module.exports = {
   pros: [
     ['Răspunderea e limitată', 'Pentru chirie, furnizori sau credite răspunde firma, nu casa ta. Malpraxisul rămâne personal, deci polița nu se schimbă.'],
     ['Poți angaja alți kinetoterapeuți', 'Cabinetul poate crește cu încă o sală și cu un coleg angajat. Un PFA poate avea cel mult trei angajați.'],
-    ['Taxe mai mici dacă iei numai dividende', 'La cifrele din exemplu rămân circa 15.000 lei pe an în plus față de PFA. Prețul se plătește la pensie.'],
     ['Banii lăsați în firmă se pot reinvesti', 'Ce nu scoți ca dividend rămâne în firmă pentru o sală nouă, cursuri sau o rezervă.'],
     ['Firma poate fi vândută sau poate primi un asociat', 'B ar putea intra mai târziu ca asociat. Un PFA nu se vinde și nu are asociați.'],
     ['Contracte cu firme și clinici', 'Abonamentele pentru angajatele unei companii sau colaborările cu o clinică se semnează mai ușor cu un SRL.'],
   ],
   cons: [
+    ['Fără salariat, firma iese mai scumpă', 'Fără niciun angajat, SRL-ul pierde regimul micro și plătește 16% pe profit, apoi încă 16% pe dividende. La cifrele din exemplu, rămân circa 24.000 lei pe an mai puțin decât la PFA.'],
     ['Câștigul e mic dacă îți iei salariu', 'Cu salariul minim plus dividende, rămâi cam cu aceiași bani ca la PFA.'],
     ['Pensie mai mică', 'Pe dividende nu se plătește contribuția la pensie. Pe salariul minim plătești cam jumătate din cât plătește acum PFA-ul.'],
     ['Banii nu mai sunt ai tăi direct', 'Se scot doar ca salariu sau dividend, cu acte și cu taxe. Retragerea liberă din cont, ca la PFA, nu mai există.'],
@@ -124,5 +124,5 @@ module.exports = {
     ['Consumabile de unică folosință', 'Mănușile, lubrifiantul și husele se aruncă după fiecare pacientă, deci ai nevoie de contract pentru deșeuri medicale, pe PFA și apoi pe SRL.'],
     ['Cabinet doar pentru femei', 'Formularea din reclame și din regulament trebuie să explice motivul medical (sănătatea pelvină a femeii), ca să nu fie citită drept refuz discriminatoriu.'],
   ],
-  calc: { V: 384000, C: 96300, K: 3600, S: 4325, SM: 4325 },
+  calc: { V: 384000, C: 63300, K: 3600, S: 4325, SM: 4325 },
 };

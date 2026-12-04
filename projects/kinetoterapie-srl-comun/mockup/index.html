@@ -147,7 +147,7 @@ footer{font-size:13px;color:var(--mute)}
      <label for="oB">Ore de sală/lună B<input type="number" id="oB" min="0" value="100"></label>
      <label for="iA">Cheltuieli proprii A (lei)<input type="number" id="iA" min="0" value="600"></label>
      <label for="iB">Cheltuieli proprii B (lei)<input type="number" id="iB" min="0" value="450"></label>
-     <label for="mk">Adaos SRL (%)<input type="number" id="mk" min="0" max="30" step="1" value="0"></label>
+     <label for="mk">Adaos SRL (%)<input type="number" id="mk" min="0" max="30" step="0.5" value="2"></label>
     </div>
     <label class="tog" for="vat"><input type="checkbox" id="vat">SRL-ul este plătitor de TVA (21%)</label>
     <button id="reset">Revino la exemplu</button>
@@ -250,8 +250,8 @@ const STEPS=[
  {title:'SRL-ul facturează cota fiecăruia',text:'La final de lună, SRL-ul emite o factură către PFA A și una către PFI B. Fiecare are atașată anexa de alocare: ce cheltuială, ce cheie, ce sumă.',
   dl:[['Documentul','factură SRL plus anexa de alocare'],['Temeiul','contractul de închiriere și de servicii semnat cu fiecare']],rule:'Fără anexă, factura SRL-ului e greu de apărat la un control.',on:['A','B','SRL'],
   flows:[['SRL','A','doc','factură cotă A'],['SRL','B','doc','factură cotă B']]},
- {title:'Plățile închid cercul',text:'A și B plătesc factura SRL-ului din conturile lor profesionale. SRL-ul plătește furnizorii. Dacă lucrează la cost, la final de lună SRL-ul rămâne aproape pe zero.',
-  dl:[['Banii','PFA/PFI → SRL → furnizori'],['De confirmat','dacă prețul „la cost” e acceptat sau e nevoie de un adaos mic']],rule:'A și B dețin fiecare 50% din SRL, deci sunt persoane afiliate: prețul trebuie justificat ca preț de piață.',on:['A','B','SRL','F'],
+ {title:'Plățile închid cercul',text:'A și B plătesc factura SRL-ului din conturile lor profesionale. SRL-ul plătește furnizorii și impozitul. La micro, impozitul de 1% se aplică la venituri, așa că fără un adaos mic SRL-ul iese în fiecare lună ușor pe minus.',
+  dl:[['Banii','PFA/PFI → SRL → furnizori'],['Adaosul','minimum cât să acopere impozitul și costurile proprii ale SRL-ului']],rule:'A și B dețin fiecare 50% din SRL, deci sunt persoane afiliate: prețul trebuie justificat ca preț de piață.',on:['A','B','SRL','F'],
   flows:[['A','SRL','bani','plată cotă'],['B','SRL','bani','plată cotă'],['SRL','F','bani','plată furnizori']]},
  {title:'Ce nu se face',bad:true,text:'Pacientul plătește la recepția SRL-ului, SRL-ul strânge banii și apoi îi „dă înapoi” terapeuților. Pe hârtie, SRL-ul a încasat un serviciu medical pe care nu l-a prestat, iar redistribuirea nu are temei.',
   dl:[['Riscul','reîncadrarea veniturilor, impozitare în două locuri, probleme cu autorizarea'],['Soluția','POS și cont separat pentru fiecare terapeut']],rule:'Banii pacientului nu trec niciodată prin contul SRL-ului.',on:['pacA','A','SRL'],
@@ -328,7 +328,7 @@ if(!reduce)requestAnimationFrame(loop);
 /* calculator */
 const DEF=[['Chirie',6000,'egal'],['Utilități',900,'ore'],['Internet și telefonie',250,'egal'],['Curățenie și dezinfecție',1500,'ore'],['Recepție (cost total angajator)',4800,'sedinte'],['Program de programări',300,'egal'],['Contabilitate SRL',700,'egal'],['Consumabile comune',400,'sedinte']];
 const KEYS={egal:'50/50',sedinte:'după ședințe',ore:'după ore de sală'};
-const NUMS={sA:160,sB:120,pA:200,pB:180,oA:120,oB:100,iA:600,iB:450,mk:0};
+const NUMS={sA:160,sB:120,pA:200,pB:180,oA:120,oB:100,iA:600,iB:450,mk:2};
 function buildRows(){$('rows').innerHTML=DEF.map((r,k)=>`<tr><td>${r[0]}</td><td class="n"><input type="number" min="0" id="v${k}" value="${r[1]}" aria-label="${r[0]}, lei pe lună"></td><td><select id="k${k}" aria-label="Cheie pentru ${r[0]}">${Object.entries(KEYS).map(([a,b])=>`<option value="${a}"${a===r[2]?' selected':''}>${b}</option>`).join('')}</select></td><td class="n" id="a${k}"></td><td class="n" id="b${k}"></td></tr>`).join('')}
 const num=id=>{const v=parseFloat($(id).value);return isFinite(v)&&v>0?v:0};
 function share(key,c){if(key==='egal')return .5;const a=key==='sedinte'?c.sA:c.oA,b=key==='sedinte'?c.sB:c.oB;return a+b>0?a/(a+b):.5}
@@ -343,9 +343,10 @@ function calc(){
  const bar=(name,rev,inv,own)=>{const rest=rev-inv-own,base=Math.max(rev,inv+own,1),pc=x=>(Math.max(x,0)/base*100).toFixed(2)+'%';
   return `<div><b>${name}</b>: încasează ${lei(rev)} de la pacienți și rămâne cu ${lei(rest)} înainte de impozit și contribuții${rest<0?' <span style="color:var(--bad)">(pierdere)</span>':''}<div class="bar"><span style="width:${pc(inv)};background:var(--pink)"></span><span style="width:${pc(own)};background:var(--mute)"></span><span style="width:${pc(rest)};background:var(--em)"></span></div></div>`};
  $('bars').innerHTML=bar('A (PFA)',c.sA*c.pA,gA,c.iA)+bar('B (PFI)',c.sB*c.pB,gB,c.iB);
- const sold=nA+nB-tot;
- $('srlBox').textContent=m>0?`SRL-ul încasează ${lei(nA+nB)} fără TVA, plătește ${lei(tot)} și rămâne cu un profit de ${lei(sold)}, impozabil la nivelul SRL-ului. Adaosul trebuie justificat ca preț de piață.`:`SRL-ul încasează ${lei(nA+nB)} fără TVA și plătește ${lei(tot)} furnizorilor, deci rămâne la zero. De confirmat cu contabilul dacă prețul strict la cost e acceptat între persoane afiliate.`;
- $('vatNote').textContent=vat>1?'Ședințele de kinetoterapie sunt, de regulă, scutite de TVA, deci A și B nu pot deduce TVA-ul de pe factura SRL-ului: pentru ei devine cost. Regimul exact se stabilește cu contabilul.':'Sumele nu includ impozitul pe venit, CAS și CASS datorate de A și de B.';
+ const ven=nA+nB,imp=ven*.01,sold=ven-tot-imp,minMk=(1/.99-1)*100;
+ const box=$('srlBox');box.className='rule'+(sold<0?' bad':'');
+ box.textContent=sold<0?`SRL-ul încasează ${lei(ven)} fără TVA, plătește ${lei(tot)} furnizorilor și ${lei(imp)} impozit micro (1% din venituri). Rămâne pe minus cu ${lei(-sold)} pe lună. Ca să acopere doar impozitul, adaosul trebuie să fie de cel puțin ${minMk.toFixed(2).replace('.',',')}%, plus cât e nevoie pentru comisioanele bancare și celelalte costuri proprii.`:`SRL-ul încasează ${lei(ven)} fără TVA, plătește ${lei(tot)} furnizorilor și ${lei(imp)} impozit micro (1% din venituri). Îi rămân ${lei(sold)} pe lună pentru comisioanele bancare și celelalte costuri proprii. Adaosul trebuie justificat ca preț de piață.`;
+ $('vatNote').textContent=vat>1?'Ședințele de kinetoterapie sunt, de regulă, scutite de TVA, deci A și B nu pot deduce TVA-ul de pe factura SRL-ului: pentru ei devine cost. Regimul exact se stabilește cu contabilul.':'Calculul presupune că SRL-ul e microîntreprindere (1% din venituri). Sumele nu includ impozitul pe venit, CAS și CASS datorate de A și de B.';
 }
 buildRows();
 document.querySelector('.calc').addEventListener('input',calc);

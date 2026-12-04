@@ -116,8 +116,8 @@ footer{font-size:13px;color:var(--mute)}
 .nd.done .dt{background:var(--em);border-color:var(--em)}
 .rail{position:absolute;width:3px;background:var(--line);z-index:1;pointer-events:none}
 .rail i{position:absolute;inset:0;background:var(--em);transform-origin:50% 0;transform:scaleY(0);transition:transform .65s cubic-bezier(.65,0,.35,1)}
-.tok{position:absolute;left:0;top:0;width:26px;height:20px;background:var(--pink);border:1.5px solid #7a2238;border-radius:2px;z-index:3;pointer-events:none;transition:transform .65s cubic-bezier(.65,0,.35,1);box-shadow:0 3px 0 color-mix(in srgb,#7a2238 30%,transparent)}
-.tok::before{content:"";position:absolute;left:-1.5px;top:-6px;width:11px;height:6px;background:var(--pink);border:1.5px solid #7a2238;border-bottom:0;border-radius:2px 2px 0 0}
+.dosar{position:absolute;left:0;top:0;width:26px;height:20px;background:var(--pink);border:1.5px solid #7a2238;border-radius:2px;z-index:3;pointer-events:none;transition:transform .65s cubic-bezier(.65,0,.35,1);box-shadow:0 3px 0 color-mix(in srgb,#7a2238 30%,transparent)}
+.dosar::before{content:"";position:absolute;left:-1.5px;top:-6px;width:11px;height:6px;background:var(--pink);border:1.5px solid #7a2238;border-bottom:0;border-radius:2px 2px 0 0}
 .cf{display:inline-block;font-size:12.5px;font-weight:600;line-height:1.3;padding:0 5px;border:1px dashed currentColor;border-radius:2px;white-space:nowrap;vertical-align:1px}
 .docs td{vertical-align:top}
 .docs td small{display:block;color:var(--mute);font-size:13px;margin-top:2px}
@@ -146,9 +146,10 @@ footer{font-size:13px;color:var(--mute)}
 .chips{display:flex;flex-wrap:wrap;gap:6px}
 .chips button{font-size:14px;min-height:40px;padding:0 12px;text-align:left;line-height:1.2}
 .chips button[aria-pressed=true]{background:var(--em);border-color:var(--em);color:#04140d}
+.varseg{margin:0 0 6px}
 .grp{font-size:13px;font-weight:600;color:var(--mute);margin:8px 0 2px}
 .cmp td:first-child{font-weight:600}
-@media(prefers-reduced-motion:reduce){.rail i,.tok,.coin,#hand,.pbar i{transition:none}}
+@media(prefers-reduced-motion:reduce){.rail i,.dosar,.coin,#hand,.pbar i{transition:none}}
 @media(max-width:700px){.loop{grid-template-columns:minmax(0,1fr);gap:12px;padding:0 0 0 30px}.loop::before{left:52px;right:auto;top:22px;bottom:22px;width:2px;height:auto}.ls{flex-direction:row;text-align:left;gap:14px}.lcard{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:640px){.proc{grid-template-columns:minmax(0,1fr) minmax(0,1fr);padding:12px;gap:6px 8px}.proc .ph{grid-column:1/-1;padding-top:8px;position:relative;z-index:2;background:var(--soft)}.lh0{display:none}.lh{padding-left:30px}.nd{padding-left:30px;font-size:13.5px}.dt{left:9px}}
 @media(max-width:600px){table.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:7.5em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7em;margin-inline-start:-7.5em;white-space:normal;color:var(--mute);font-size:13px;font-weight:600}.stack td:empty{display:none}}
@@ -203,6 +204,8 @@ footer{font-size:13px;color:var(--mute)}
 <section class="band" aria-labelledby="t-flux">
  <div class="wrap">
   <h2 id="t-flux">Cum circulă banii și hârtiile</h2>
+  <div class="seg varseg" id="var" role="group" aria-label="Varianta de organizare"><button data-v="srl" aria-pressed="true">Cu SRL comun</button><button data-v="fara" aria-pressed="false">Fără SRL: cabinete grupate</button></div>
+  <p class="note" id="var-note">Varianta din plan: un SRL 50/50 ține spațiul, aparatura și recepția și vă refacturează costurile.</p>
   <div class="stage">
    <div>
     <div class="fig" id="fig" role="img" aria-label="Harta fluxurilor dintre pacienți, kinetoterapeutul A cu PFA, kinetoterapeutul B cu PFI, SRL-ul comun și furnizori"><svg id="map"></svg></div>
@@ -267,7 +270,53 @@ footer{font-size:13px;color:var(--mute)}
  </div>
 </section>
 
-<section class="band" aria-labelledby="t-quiz">
+<section class="band" aria-labelledby="t-cmp2">
+ <div class="wrap">
+  <h2 id="t-cmp2">Cu SRL sau fără: cât costă intermediarul</h2>
+  <p>Un SRL care refacturează la cost nu are profit, deci nu aduce nicio economie la impozit. Adaugă însă contabilul lui, banca lui și, la microîntreprindere, impozitul de 1% din tot ce refacturează. Fără SRL, singurul cost în plus e salarizarea făcută la două cabinete. Schimbă sumele și vezi diferența pe an.</p>
+  <div class="calc">
+   <div>
+    <div class="grid2">
+     <label>Contabilitatea SRL-ului, lei/lună<input type="number" min="0" id="x-cont" value="700"></label>
+     <label>Banca SRL-ului, lei/an<input type="number" min="0" id="x-bank" value="900"></label>
+     <label>Costuri comune trecute prin SRL, lei/lună<input type="number" min="0" id="x-base" value="14850"></label>
+     <label>Regimul SRL-ului<select id="x-reg"><option value="micro">micro: 1% din venituri</option><option value="profit">impozit pe profit: 16% din profit, aproape zero</option></select></label>
+     <label>Salarizare, lei/lună pentru fiecare cabinet, fără SRL<input type="number" min="0" id="x-sal" value="100"></label>
+     <label>Cât economisiți din fiecare leu deductibil, %<input type="number" min="0" max="60" id="x-ded" value="19"></label>
+    </div>
+    <div class="scroll"><table><thead><tr><th>Cost în plus, pe an</th><th class="n">Cu SRL</th><th class="n">Fără SRL</th></tr></thead><tbody id="x-rows"></tbody></table></div>
+    <p class="note" id="x-note"></p>
+   </div>
+   <div class="res">
+    <div class="inv" style="grid-template-columns:minmax(0,1fr)"><div><span class="note">Diferența netă pe an, după deducere</span><b id="x-diff"></b><span class="note" id="x-who"></span></div></div>
+    <div id="x-bars"></div>
+   </div>
+  </div>
+  <div class="two" style="margin-top:28px">
+   <div>
+    <h3 class="mb">Ce câștigați fără SRL</h3>
+    <ul>
+     <li>Circa 7.000 lei pe an la cifrele din exemplu (estimarea agentului fiscal).</li>
+     <li>Nu mai există prețuri de transfer: fără firmă comună, nu sunteți persoane afiliate cu nimeni.</li>
+     <li>Dispare întrebarea despre plafonul micro, cumulat cu veniturile cabinetelor.</li>
+     <li>Fiecare rămâne liber să aibă, mai târziu, propriul SRL micro.</li>
+    </ul>
+   </div>
+   <div>
+    <h3 class="mb">Ce pierdeți fără SRL</h3>
+    <ul>
+     <li>Răspunderea limitată: contractele sunt pe numele vostru. Cereți răspundere divizată în contractul de închiriere.</li>
+     <li>Un singur titular pentru furnizori: unele facturi vin pe unul dintre voi și se decontează lunar.</li>
+     <li>Ieșirea nu se mai face prin vânzarea părților sociale. Convenția trebuie să spună cine preia chiria și cota din aparatură.</li>
+    </ul>
+    <div class="rule" style="margin-top:12px">SRL-ul redevine util dacă are venituri de la terți, cumpărați spațiul, investiți peste circa 200.000 lei în aparatură sau aveți nevoie de credit pe firmă.</div>
+   </div>
+  </div>
+  <p class="note" style="margin-top:14px">Estimare pe cifrele din exemplu, nu pe veniturile voastre. De confirmat cu contabilul: decontul între cabinete în partida simplă, amortizarea cotei din aparatura în coproprietate și contribuțiile pentru două contracte cu jumătate de normă la angajatori diferiți.</p>
+ </div>
+</section>
+
+<section class="band soft" aria-labelledby="t-quiz">
  <div class="wrap">
   <h2 id="t-quiz">Corect sau greșit?</h2>
   <p>Șase situații care apar în prima lună de funcționare. Alege, apoi citește de ce.</p>
@@ -275,7 +324,7 @@ footer{font-size:13px;color:var(--mute)}
  </div>
 </section>
 
-<section class="band soft" aria-labelledby="t-an">
+<section class="band" aria-labelledby="t-an">
  <div class="wrap two">
   <div>
    <h2 id="t-an">Seamănă cu asociația de proprietari</h2>
@@ -293,7 +342,7 @@ footer{font-size:13px;color:var(--mute)}
  </div>
 </section>
 
-<section class="band" aria-labelledby="t-conf">
+<section class="band soft" aria-labelledby="t-conf">
  <div class="wrap two">
   <div>
    <h2 id="t-conf">Ce se confirmă înainte de semnături</h2>
@@ -439,20 +488,20 @@ const lei=v=>fmt.format(Math.round(v))+' lei';
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const NS='http://www.w3.org/2000/svg';
 
-const NODES={
+let NODES={
  pacA:{t:'Pacienții lui A',s:'plătesc ședința',ts:'Pacienți A'},
  pacB:{t:'Pacienții lui B',s:'plătesc ședința',ts:'Pacienți B'},
  A:{t:'Kinetoterapeut A',s:'PFA · cont propriu',ts:'A · PFA'},
  B:{t:'Kinetoterapeut B',s:'PFI · cont propriu',ts:'B · PFI'},
- SRL:{t:'SRL comun 50/50',s:'spațiu · aparatură · recepție',ts:'SRL 50/50'},
+ SRL:{t:'SRL comun 50/50',s:'spațiu · aparatură · recepție',ts:'SRL 50/50',big:1},
  F:{t:'Furnizori',s:'chirie · utilități · curățenie',ts:'Furnizori'},
- indA:{t:'Cheltuieli proprii A',s:'consumabile, cursuri',ts:'Proprii A'},
- indB:{t:'Cheltuieli proprii B',s:'consumabile, cursuri',ts:'Proprii B'}
+ indA:{t:'Cheltuieli proprii A',s:'consumabile, cursuri',ts:'Proprii A',sm:1},
+ indB:{t:'Cheltuieli proprii B',s:'consumabile, cursuri',ts:'Proprii B',sm:1}
 };
-const WIDE={pacA:[.15,.1],pacB:[.85,.1],A:[.15,.44],B:[.85,.44],SRL:[.5,.44],F:[.5,.88],indA:[.15,.88],indB:[.85,.88]};
-const NARROW={pacA:[.26,.06],pacB:[.74,.06],A:[.26,.3],B:[.74,.3],SRL:[.5,.62],F:[.5,.92],indA:[.13,.62],indB:[.87,.62]};
+let WIDE={pacA:[.15,.1],pacB:[.85,.1],A:[.15,.44],B:[.85,.44],SRL:[.5,.44],F:[.5,.88],indA:[.15,.88],indB:[.85,.88]};
+let NARROW={pacA:[.26,.06],pacB:[.74,.06],A:[.26,.3],B:[.74,.3],SRL:[.5,.62],F:[.5,.92],indA:[.13,.62],indB:[.87,.62]};
 
-const STEPS=[
+let STEPS=[
  {title:'Cine e cine',text:'Doi kinetoterapeuți, fiecare cu forma lui de lucru: A are PFA, B are PFI. Împreună dețin un SRL în care fiecare are 50%. SRL-ul ține spațiul, aparatura și recepția. Nu tratează pacienți și nu încasează ședințe.',
   dl:[['Pacientul','are relație doar cu terapeutul lui'],['SRL-ul','are relație cu A, cu B și cu furnizorii']],rule:'SRL-ul este gazda, nu prestatorul serviciului medical.',on:['pacA','pacB','A','B','SRL','F'],flows:[]},
  {title:'Pacientul plătește terapeutul lui',text:'Pacientul lui A primește factura de la PFA A și plătește în contul lui A: numerar, card pe POS-ul lui A sau transfer. La fel pentru B.',
@@ -480,7 +529,7 @@ let step=0,tokens=[],t0=performance.now(),playT=null;
 
 function layout(){
  const W=fig.clientWidth,H=fig.clientHeight,nar=W<640,P=nar?NARROW:WIDE,g={W,H,nar,n:{}};
- for(const k in P){const big=k==='SRL',ind=k.startsWith('ind');
+ for(const k in P){const big=!!NODES[k].big,ind=!!NODES[k].sm;
   const w=nar?(ind?Math.min(W*.24,120):big?Math.min(W*.4,220):Math.min(W*.42,190)):(ind?Math.min(W*.22,170):big?Math.min(W*.25,210):Math.min(W*.22,170));
   const h=nar?(big?52:ind?40:48):(big?78:ind?48:58);
   g.n[k]={x:P[k][0]*W,y:P[k][1]*H,w,h};}
@@ -497,12 +546,15 @@ function draw(){
   edges+=`<path id="e${i}" d="${curve(n[f[0]],n[f[1]],26)}" fill="none" stroke="${col}" stroke-width="2.5"${f[2]!=='bani'?' stroke-dasharray="7 6"':''} opacity=".85"/>`;
   tokens.push({i,kind:f[2],label:f[3]});
  });
- for(const k in n){const v=n[k],N=NODES[k],act=on.has(k),big=k==='SRL',one=nar;
-  const fill=big?'var(--em)':'var(--bg)',ink=big?'#04140d':'var(--ink)';
+ for(const k in n){const v=n[k],N=NODES[k],act=on.has(k),big=!!N.big,one=nar;
+  const fill=N.fill||(big?'var(--em)':'var(--bg)'),ink=big?'#04140d':'var(--ink)';
   nodes+=`<g opacity="${act?1:.28}"><rect x="${(v.x-v.w/2).toFixed(1)}" y="${(v.y-v.h/2).toFixed(1)}" width="${v.w.toFixed(1)}" height="${v.h}" rx="3" fill="${fill}" stroke="var(--ink)" stroke-width="${act?2:1}"/>`+
    `<text x="${v.x.toFixed(1)}" y="${(v.y+(one?5:-3)).toFixed(1)}" text-anchor="middle" font-size="${nar?13:15}" font-weight="800" fill="${ink}" style="stroke:${fill}">${nar?N.ts:N.t}</text>`+
    (one?'':`<text x="${v.x.toFixed(1)}" y="${(v.y+16).toFixed(1)}" text-anchor="middle" font-size="13" fill="${ink}" style="stroke:${fill}">${N.s}</text>`)+'</g>';}
- svg.innerHTML=`<g>${edges}</g><g id="tk"></g>${nodes}<g id="lb"></g>`;
+ let band='';
+ if(GROUP){const a=n.A,b=n.B,x=a.x-a.w/2-10,y=a.y-a.h/2-10,w=b.x+b.w/2+10-x,h=a.h+40,act=on.has('A')&&on.has('B');
+  band=`<g opacity="${act?1:.45}"><rect x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="${w.toFixed(1)}" height="${h}" rx="4" fill="var(--pink)" fill-opacity=".45" stroke="var(--pinkInk)" stroke-width="1.5" stroke-dasharray="6 5"/><text x="${(x+w/2).toFixed(1)}" y="${(y+h-9).toFixed(1)}" text-anchor="middle" font-size="13" font-weight="800" fill="var(--ink)">Convenția de grupare</text></g>`}
+ svg.innerHTML=`${band}<g>${edges}</g><g id="tk"></g>${nodes}<g id="lb"></g>`;
  const tk=svg.querySelector('#tk'),lb=svg.querySelector('#lb');
  tokens.forEach(t=>{
   t.p=svg.querySelector('#e'+t.i);t.len=t.p.getTotalLength();
@@ -510,10 +562,10 @@ function draw(){
   t.el.innerHTML=t.kind==='doc'?`<rect x="-9" y="-12" width="18" height="24" rx="2" fill="var(--pink)" stroke="var(--pinkInk)" stroke-width="1.5"/><path d="M-5 -5h10M-5 0h10M-5 5h6" stroke="var(--pinkInk)" stroke-width="1.5"/>`:`<circle r="11" fill="${t.kind==='bad'?'var(--bad)':'var(--em)'}" stroke="var(--ink)" stroke-width="1.5"/><text y="4" text-anchor="middle" font-size="10" font-weight="800" fill="#04140d" style="stroke:none">lei</text>`;
   tk.appendChild(t.el);
   const m=t.p.getPointAtLength(t.len*.5),tx=document.createElementNS(NS,'text');
-  tx.setAttribute('x',m.x.toFixed(1));tx.setAttribute('y',(m.y-16).toFixed(1));tx.setAttribute('text-anchor','middle');tx.setAttribute('font-size','13');tx.setAttribute('font-weight','600');
-  tx.setAttribute('fill',t.kind==='bad'?'var(--bad)':'var(--ink)');tx.textContent=t.label;lb.appendChild(tx);
+  const fl=s.flows[t.i],rev=nar&&s.flows.slice(0,t.i).some(g=>g[0]===fl[1]&&g[1]===fl[0]);tx.setAttribute('x',m.x.toFixed(1));tx.setAttribute('y',(m.y+(rev?26:-16)).toFixed(1));tx.setAttribute('text-anchor','middle');tx.setAttribute('font-size','13');tx.setAttribute('font-weight','600');
+  tx.setAttribute('fill',t.kind==='bad'?'var(--bad)':'var(--ink)');tx.textContent=t.label;if(!(nar&&t.kind==='doc'&&s.flows.length>2))lb.appendChild(tx);
  });
- if(s.bad){const v=n.SRL;lb.insertAdjacentHTML('beforeend',`<g transform="translate(${(v.x+v.w/2-4).toFixed(1)},${(v.y-v.h/2+4).toFixed(1)})"><circle r="16" fill="var(--bad)"/><path d="M-6 -6L6 6M6 -6L-6 6" stroke="#fff" stroke-width="3.5" stroke-linecap="round"/></g>`)}
+ if(s.bad){const v=n[s.badAt||'SRL'];lb.insertAdjacentHTML('beforeend',`<g transform="translate(${(s.badAt==='A'?v.x-v.w/2+4:v.x+v.w/2-4).toFixed(1)},${(v.y-v.h/2+4).toFixed(1)})"><circle r="16" fill="var(--bad)"/><path d="M-6 -6L6 6M6 -6L-6 6" stroke="#fff" stroke-width="3.5" stroke-linecap="round"/></g>`)}
  place(performance.now());
 }
 function place(now){
@@ -532,7 +584,47 @@ function setStep(i){
  draw();
 }
 function stopPlay(){clearInterval(playT);playT=null;$('play').textContent='Redă tot';$('play').setAttribute('aria-pressed','false')}
-$('dots').innerHTML=STEPS.map((s,k)=>`<button class="${s.bad?'badstep':''}" data-k="${k}">${k+1}. ${s.title}</button>`).join('');
+let GROUP=false;
+const VARS={srl:{N:NODES,W:WIDE,R:NARROW,S:STEPS,note:'Varianta din plan: un SRL 50/50 ține spațiul, aparatura și recepția și vă refacturează costurile.',aria:'Harta fluxurilor dintre pacienți, kinetoterapeutul A cu PFA, kinetoterapeutul B cu PFI, SRL-ul comun și furnizori'},
+ fara:{N:{
+  pacA:{t:'Pacienții lui A',s:'plătesc ședința',ts:'Pacienți A'},
+  pacB:{t:'Pacienții lui B',s:'plătesc ședința',ts:'Pacienți B'},
+  A:{t:'Kinetoterapeut A',s:'cabinet · cont propriu',ts:'A'},
+  B:{t:'Kinetoterapeut B',s:'cabinet · cont propriu',ts:'B'},
+  L:{t:'Proprietarul',s:'chiria',ts:'Proprietar',sm:1},
+  R:{t:'Recepționerul',s:'2 contracte · ½ normă',ts:'Recepție',sm:1},
+  F:{t:'Furnizori',s:'utilități · aparatură',ts:'Furnizori',sm:1}},
+  W:{pacA:[.15,.1],pacB:[.85,.1],A:[.15,.44],B:[.85,.44],L:[.15,.88],R:[.5,.88],F:[.85,.88]},
+  R:{pacA:[.26,.06],pacB:[.74,.06],A:[.26,.3],B:[.74,.3],L:[.5,.9],R:[.17,.9],F:[.83,.9]},
+  S:[
+  {title:'Cine e cine',text:'Două cabinete individuale, legate printr-o convenție de grupare (OUG 83/2000). Nu există o firmă comună. Fiecare plătește direct partea lui din costurile comune, după cheile scrise în convenție.',
+   dl:[['Convenția','chenarul roz: spațiul, personalul, cheile de împărțire, ieșirea'],['Pacientul','are relație doar cu terapeutul lui']],rule:'Convenția ține locul SRL-ului: e un contract între voi, nu o firmă cu contabil și cont.',on:['pacA','pacB','A','B'],flows:[]},
+  {title:'Pacientul plătește terapeutul lui',text:'La fel ca în varianta cu SRL: pacientul lui A primește factura sau chitanța de la cabinetul lui A și plătește în contul sau pe POS-ul lui A. La fel pentru B.',
+   dl:[['Documentul','factura sau chitanța cabinetului'],['Banii','direct în contul profesional al terapeutului']],rule:'Partea cu pacienții nu se schimbă deloc.',on:['pacA','pacB','A','B'],
+   flows:[['pacA','A','bani','plată ședință'],['A','pacA','doc','factură A'],['pacB','B','bani','plată ședință'],['B','pacB','doc','factură B']]},
+  {title:'Chiria, plătită direct de fiecare',text:'Contractul de închiriere îl semnați amândoi, ca coloctari. Proprietarul emite câte o factură fiecăruia, pentru partea lui, iar fiecare plătește direct din contul profesional.',
+   dl:[['Documentul','contract semnat de amândoi, două facturi'],['Atenție','cereți răspundere divizată, nu solidară']],rule:'Fiecare răspunde doar pentru partea lui de chirie, dacă așa scrie în contract.',on:['A','B','L'],
+   flows:[['L','A','doc','factură partea A'],['A','L','bani','chiria A'],['L','B','doc','factură partea B'],['B','L','bani','chiria B']]},
+  {title:'Recepția: două contracte de muncă',text:'Recepționerul are două contracte cu jumătate de normă, câte unul cu fiecare cabinet. Fiecare cabinet îi plătește salariul pentru jumătatea lui și depune declarațiile de angajator.',
+   dl:[['Documentele','două contracte de muncă, Revisal la fiecare'],['Costul','același ca la SRL, plus salarizarea la două cabinete']],rule:'Nimeni nu refacturează recepția, deci nu apare riscul de TVA.',on:['A','B','R'],
+   flows:[['A','R','bani','salariu ½'],['B','R','bani','salariu ½']]},
+  {title:'Utilitățile, prin decont',text:'Unele contracte, cum ar fi curentul sau internetul, au un singur titular. Dacă titularul e A, furnizorul îi facturează lui, A plătește, iar B îi decontează lunar partea lui, după cheia din convenție.',
+   dl:[['Documentul','decont lunar semnat de amândoi: factura, cheia, suma'],['De confirmat','cu contabilul, cum se înregistrează decontul']],rule:'Ce se poate contracta pe amândoi, se contractează pe amândoi. Decontul rămâne pentru sume mici.',on:['A','B','F'],
+   flows:[['F','A','doc','factură utilități'],['A','F','bani','plată'],['A','B','doc','decont lunar'],['B','A','bani','partea lui B']]},
+  {title:'Aparatura, în coproprietate',text:'Aparatura comună se cumpără pe cote scrise în convenție. Furnizorul facturează fiecăruia cota lui, iar fiecare își amortizează partea. Ce folosește unul singur, cumpără singur.',
+   dl:[['Documentul','factură pe cota fiecăruia'],['Ieșirea','convenția spune cine preia cota celui care pleacă și la ce preț']],rule:'Cotele din aparatură se scriu de la început, ca să nu fie discuții la plecarea unuia.',on:['A','B','F'],
+   flows:[['F','A','doc','factură cota A'],['A','F','bani','cota A'],['F','B','doc','factură cota B'],['B','F','bani','cota B']]},
+  {title:'Ce nu se face',bad:true,badAt:'A',text:'Un singur cabinet angajează recepția cu normă întreagă, plătește tot și îi refacturează celuilalt jumătate. Veniturile din servicii medicale scutite pot conta la plafonul de TVA de 395.000 lei, iar A e aproape: cabinetul care refacturează poate deveni plătitor de TVA.',
+   dl:[['Riscul','circa 4.900 lei pe an în plus, după estimarea agentului fiscal; de confirmat cu contabilul'],['Soluția','două contracte cu jumătate de normă']],rule:'Fiecare cabinet își plătește direct partea, nu prin celălalt.',on:['A','B','R'],
+   flows:[['A','R','bad','salariu întreg'],['A','B','bad','refacturare ½']]}
+  ],
+  note:'Fără SRL: două cabinete individuale grupate prin convenție. Fiecare plătește direct partea lui din chirie, recepție și aparatură.',aria:'Harta fluxurilor fără SRL: pacienți, kinetoterapeutul A, kinetoterapeutul B, convenția de grupare, proprietarul, recepționerul și furnizorii'}};
+function setVar(v){const V=VARS[v]||VARS.srl;GROUP=v==='fara';NODES=V.N;WIDE=V.W;NARROW=V.R;STEPS=V.S;
+ $('var-note').textContent=V.note;fig.setAttribute('aria-label',V.aria);
+ document.querySelectorAll('#var button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===v));
+ $('dots').innerHTML=STEPS.map((s,k)=>`<button class="${s.bad?'badstep':''}" data-k="${k}">${k+1}. ${s.title}</button>`).join('');}
+$('var').addEventListener('click',e=>{const b=e.target.closest('button[data-v]');if(!b)return;stopPlay();setVar(b.dataset.v);setStep(0)});
+setVar('srl');
 $('dots').addEventListener('click',e=>{const b=e.target.closest('button');if(b){stopPlay();setStep(+b.dataset.k)}});
 $('next').addEventListener('click',()=>{stopPlay();setStep(step+1)});
 $('prev').addEventListener('click',()=>{stopPlay();setStep(step-1)});
@@ -609,6 +701,22 @@ async function flush(){
   else if(!snap.exists&&!snap.metadata.fromCache)setSync(canWrite?'Valori comune: prima modificare făcută aici se salvează pentru toți cei care deschid pagina.':'Vezi exemplul de bază. Numai proprietarul și editorii pot salva valori comune.');
  },e=>{clearTimeout(loadT);setSync('Sincronizarea s-a oprit. Modificările tale rămân în această fereastră.')});
 })();
+
+/* cu sau fără SRL */
+const xn=id=>{const v=parseFloat($(id).value);return isFinite(v)&&v>0?v:0};
+function xcalc(){
+ const cont=xn('x-cont')*12,bank=xn('x-bank'),micro=$('x-reg').value==='micro'?xn('x-base')*12*.01:0,sal=xn('x-sal')*2*12,ded=Math.min(xn('x-ded'),60)/100;
+ const a=cont+bank+micro,b=sal,net=(a-b)*(1-ded);
+ const R=[['Contabilitatea SRL-ului',cont,0],['Banca SRL-ului',bank,0],[$('x-reg').value==='micro'?'Impozitul micro, 1% din ce refacturează':'Impozit pe profit, la profit aproape zero',micro,0],['Salarizarea la două cabinete',0,sal]];
+ $('x-rows').innerHTML=R.map(r=>`<tr><td>${r[0]}</td><td class="n">${r[1]?lei(r[1]):'0 lei'}</td><td class="n">${r[2]?lei(r[2]):'0 lei'}</td></tr>`).join('')+`<tr><th>Total, înainte de deducere</th><th class="n">${lei(a)}</th><th class="n">${lei(b)}</th></tr>`;
+ $('x-diff').textContent=lei(Math.abs(net));
+ $('x-who').textContent=net>=0?'în favoarea variantei fără SRL':'în favoarea variantei cu SRL';
+ const mx=Math.max(a,b,1),w=x=>(x/mx*100).toFixed(1)+'%';
+ $('x-bars').innerHTML=`<div><b>Cu SRL</b>: ${lei(a)} pe an<div class="bar"><span style="width:${w(a)};background:var(--pink)"></span></div></div><div style="margin-top:10px"><b>Fără SRL</b>: ${lei(b)} pe an<div class="bar"><span style="width:${w(b)};background:var(--em)"></span></div></div>`;
+ $('x-note').textContent=`Costurile se deduc la A și la B, deci fiecare leu în plus îi costă de fapt ${(100-ded*100).toFixed(0)} de bani. TVA-ul pe care nu îl recuperează nimeni e același în ambele variante, deci nu intră în diferență. La regimul pe profit, impozitul e aproape zero, dar contabilitatea e de obicei mai scumpă.`;
+}
+document.querySelector('#t-cmp2').closest('section').addEventListener('input',xcalc);
+xcalc();
 
 /* quiz */
 const Q=[
@@ -729,7 +837,7 @@ proc.innerHTML='<div class="lh lh0" aria-hidden="true"></div><div class="lh">A �
  PH.map((p,i)=>`<button class="ph" data-i="${i}"><span>${i+1}</span>${esc(p.t)}</button>`+
   ['A','B'].map(L=>{const n=p[L];return `<button class="nd ${n.f||''}" data-i="${i}" aria-label="Faza ${i+1}, ${L==='A'?'A cu PFA':'B cu PFI'}: ${esc(n.o)}, la ${esc(n.w)}"><span class="dt"></span>${esc(n.o)}<small>${esc(n.w)}</small></button>`}).join('')
  ).join('')+
- '<div class="rail" id="railA"><i></i></div><div class="rail" id="railB"><i></i></div><div class="tok" id="tokA"></div><div class="tok" id="tokB"></div>';
+ '<div class="rail" id="railA"><i></i></div><div class="rail" id="railB"><i></i></div><div class="dosar" id="tokA"></div><div class="dosar" id="tokB"></div>';
 const lanes={A:[...proc.querySelectorAll('.nd')].filter((_,k)=>k%2===0),B:[...proc.querySelectorAll('.nd')].filter((_,k)=>k%2===1)};
 let cur=0;
 const lay=()=>{

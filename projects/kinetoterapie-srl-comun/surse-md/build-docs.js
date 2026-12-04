@@ -14,6 +14,7 @@ const JOBS = [
   ['surse-md/plan-implementare.md', '01-plan-implementare.docx', 'Plan de implementare'],
   ['surse-md/riscuri-recomandari.md', '02-riscuri-si-recomandari.docx', 'Riscuri și recomandări'],
   ['surse-md/prompt-optimizat.md', '03-prompt-optimizat.docx', 'Prompt optimizat'],
+  ['surse-md/checklist-pfa-pfi.md', '04-checklist-pfa-pfi.docx', 'Checklist cronologic PFA și PFI'],
 ];
 
 const FONT = 'Arial', MONO = 'Consolas';

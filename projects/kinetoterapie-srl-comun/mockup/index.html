@@ -87,11 +87,79 @@ ul{margin:0;padding-left:20px}
 li{margin-bottom:6px}
 .mb{margin-bottom:10px}
 footer{font-size:13px;color:var(--mute)}
+/* navigare între pagini */
+.top{background:var(--soft);border-bottom:1px solid var(--line);padding-inline:max(5vw,16px);z-index:20}
+.top .wrap{display:flex;flex-wrap:wrap;gap:4px}
+.top a{display:inline-flex;align-items:center;min-height:48px;padding:0 14px;color:var(--ink);text-decoration:none;font-weight:600;border-bottom:3px solid transparent}
+.top a:hover{background:color-mix(in srgb,var(--em) 10%,transparent)}
+.top a[aria-current=page]{border-bottom-color:var(--em)}
+.top a:focus-visible{outline:3px solid var(--em);outline-offset:-3px}
+@media(min-width:901px){.top{position:sticky;top:0}html{scroll-padding-top:60px}}
+[hidden]{display:none!important}
+/* pagina 2: actele */
+.stage2{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:24px;align-items:start}
+.proc{position:relative;display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1fr) minmax(0,1fr);gap:8px 12px;align-items:stretch;background:var(--soft);border:1px solid var(--line);padding:16px}
+.lh{font-weight:800;font-size:15px;padding:0 0 2px 34px}
+.ph{display:flex;align-items:center;gap:8px;text-align:left;border:0;background:none;padding:4px 0;min-height:44px;font:600 14px/1.2 inherit;font-family:inherit;color:var(--mute)}
+.ph span{flex:none;display:grid;place-items:center;width:26px;height:26px;border:1.5px solid currentColor;border-radius:50%;font-size:13px}
+.ph:hover{background:none;color:var(--ink)}
+.ph.on{color:var(--ink)}.ph.on span{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.nd{position:relative;display:block;width:100%;height:100%;text-align:left;line-height:1.25;font-size:14px;padding:8px 10px 8px 34px;border:1.5px solid var(--line);background:var(--bg)}
+.nd small{display:block;font-weight:400;font-size:13px;color:var(--mute);margin-top:3px}
+.nd.diff{background:var(--pink);color:#2a0c14;border-color:color-mix(in srgb,#7a2238 35%,transparent)}
+.nd.diff small{color:#5a1a2a}
+.nd.conf{border-style:dashed;border-color:var(--ink)}
+.nd.diff.conf{border-color:#2a0c14}
+.nd.on{outline:3px solid var(--em);outline-offset:1px}
+.nd:hover{filter:brightness(.97)}
+.dt{position:absolute;left:11px;top:50%;width:12px;height:12px;margin-top:-6px;border-radius:50%;border:2px solid var(--mute);background:var(--bg);z-index:2}
+.nd.done .dt{background:var(--em);border-color:var(--em)}
+.rail{position:absolute;width:3px;background:var(--line);z-index:1;pointer-events:none}
+.rail i{position:absolute;inset:0;background:var(--em);transform-origin:50% 0;transform:scaleY(0);transition:transform .65s cubic-bezier(.65,0,.35,1)}
+.tok{position:absolute;left:0;top:0;width:26px;height:20px;background:var(--pink);border:1.5px solid #7a2238;border-radius:2px;z-index:3;pointer-events:none;transition:transform .65s cubic-bezier(.65,0,.35,1);box-shadow:0 3px 0 color-mix(in srgb,#7a2238 30%,transparent)}
+.tok::before{content:"";position:absolute;left:-1.5px;top:-6px;width:11px;height:6px;background:var(--pink);border:1.5px solid #7a2238;border-bottom:0;border-radius:2px 2px 0 0}
+.cf{display:inline-block;font-size:12.5px;font-weight:600;line-height:1.3;padding:0 5px;border:1px dashed currentColor;border-radius:2px;white-space:nowrap;vertical-align:1px}
+.docs td{vertical-align:top}
+.docs td small{display:block;color:var(--mute);font-size:13px;margin-top:2px}
+.docs td.ck{width:44px;text-align:center}
+.docs .na{color:var(--mute);font-size:13px}
+.docs input{width:22px;height:22px;min-height:0;margin:2px 0 0;accent-color:var(--em)}
+.prog{display:grid;grid-template-columns:repeat(auto-fit,minmax(13em,1fr));gap:8px 18px;margin-top:12px;font-size:14px;font-weight:600}
+.pbar{height:8px;background:var(--line);margin-top:4px}
+.pbar i{display:block;height:100%;background:var(--em);transform-origin:0 50%;transform:scaleX(0);transition:transform .3s}
+.loop{position:relative;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px;padding:30px 0 6px}
+.loop::before{content:"";position:absolute;left:8%;right:8%;top:52px;height:2px;background:var(--line)}
+.ls{display:flex;flex-direction:column;align-items:center;gap:8px;height:auto;padding:0 2px;border:0;background:none;text-align:center;font:600 14px/1.25 inherit;font-family:inherit}
+.ls:hover{background:none}
+.ls .c{position:relative;z-index:1;display:grid;place-items:center;width:44px;height:44px;border-radius:50%;border:2px solid var(--ink);background:var(--bg);font-weight:800}
+.ls.done .c{background:var(--em);border-color:var(--em);color:#04140d}
+.ls.on .c{box-shadow:0 0 0 5px color-mix(in srgb,var(--em) 30%,transparent)}
+.coin{position:absolute;left:0;top:0;width:18px;height:18px;border-radius:50%;background:var(--em);border:2px solid var(--emD);z-index:2;pointer-events:none;transition:transform .6s cubic-bezier(.65,0,.35,1)}
+.lcard{border:1px solid var(--line);background:var(--bg);padding:18px 20px;margin-top:16px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px 24px;align-items:end}
+.lcard dl{margin:6px 0 0;display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 12px}
+.lcard dt{font-weight:600}.lcard dd{margin:0}
+.ring{min-height:420px}
+.ring .ml{font-size:13px;fill:var(--mute);font-weight:600}
+.ring .mk{cursor:pointer}
+.ring .mk:hover circle{stroke-width:4}
+#hand{transition:transform .7s cubic-bezier(.65,0,.35,1),opacity .3s}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chips button{font-size:14px;min-height:40px;padding:0 12px;text-align:left;line-height:1.2}
+.chips button[aria-pressed=true]{background:var(--em);border-color:var(--em);color:#04140d}
+.grp{font-size:13px;font-weight:600;color:var(--mute);margin:8px 0 2px}
+.cmp td:first-child{font-weight:600}
+@media(prefers-reduced-motion:reduce){.rail i,.tok,.coin,#hand,.pbar i{transition:none}}
+@media(max-width:700px){.loop{grid-template-columns:minmax(0,1fr);gap:12px;padding:0 0 0 30px}.loop::before{left:52px;right:auto;top:22px;bottom:22px;width:2px;height:auto}.ls{flex-direction:row;text-align:left;gap:14px}.lcard{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:640px){.proc{grid-template-columns:minmax(0,1fr) minmax(0,1fr);padding:12px;gap:6px 8px}.proc .ph{grid-column:1/-1;padding-top:8px;position:relative;z-index:2;background:var(--soft)}.lh0{display:none}.lh{padding-left:30px}.nd{padding-left:30px;font-size:13.5px}.dt{left:9px}}
+@media(max-width:600px){table.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:7.5em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7em;margin-inline-start:-7.5em;white-space:normal;color:var(--mute);font-size:13px;font-weight:600}.stack td:empty{display:none}}
+@media(max-width:900px){.stage2{grid-template-columns:minmax(0,1fr)}.ring{min-height:360px}}
 @media(max-width:900px){.stage,.calc,.two{grid-template-columns:minmax(0,1fr)}.res{position:static}.fig{min-height:580px}}
 @media(max-width:600px){table{font-size:14px}th,td{padding:6px 4px}input[type=number]{width:6em}.inv{grid-template-columns:minmax(0,1fr)}}
 </style>
 </head>
 <body>
+<nav class="top" aria-label="Paginile materialului"><div class="wrap"><a href="#flux" data-v="flux">Cum circulă banii</a><a href="#acte" data-v="acte">Actele și îndatoririle fiecărui terapeut</a></div></nav>
+<div id="v-flux">
 <header class="band">
  <div class="wrap">
   <h1>Un cabinet, două facturi, un SRL care doar ține casa</h1>
@@ -212,6 +280,97 @@ footer{font-size:13px;color:var(--mute)}
   </div>
  </div>
 </section>
+
+</div>
+<div id="v-acte" hidden>
+<header class="band">
+ <div class="wrap">
+  <h1>Actele lui A și ale lui B, de la autorizație la prima ședință</h1>
+  <p>A lucrează azi ca PFA, B ca PFI, adică un cabinet individual. Drumul are opt faze. Cele mai multe acte sunt aceleași pentru amândoi. Unde drumurile se despart, faza e colorată în roz. Cea mai mare diferență e la faza 2: pentru fizioterapie, PFA-ul probabil nu e o formă acceptată.</p>
+  <p class="note">Situația legală la 4 decembrie 2026, verificată din extrase, nu din textele oficiale. Ce poartă eticheta „de confirmat” se întreabă la Colegiul Fizioterapeuților (CFZRO), la DSP Ilfov sau la contabil înainte de depunere.</p>
+ </div>
+</header>
+
+<section class="band" aria-labelledby="t-drum">
+ <div class="wrap">
+  <h2 id="t-drum">Drumul până la prima ședință</h2>
+  <p>Alege o fază sau apasă „Faza următoare”. Dosarul roz arată unde ai ajuns pe fiecare drum. Bifează actele pe care le ai deja: bifele rămân doar în acest browser.</p>
+  <div class="stage2">
+   <div>
+    <div class="proc" id="proc" role="group" aria-label="Fazele de autorizare pentru A cu PFA și B cu PFI"></div>
+    <div class="legend" style="margin-top:8px"><span><i style="background:var(--pink);outline:1px solid #7a2238"></i>diferă între A și B</span><span><i style="border:1.5px dashed var(--ink)"></i>de confirmat înainte de depunere</span><span><i style="background:var(--em);border-radius:50%"></i>faze parcurse</span></div>
+    <div class="prog" id="a-prog" aria-live="polite"></div>
+   </div>
+   <div class="card" aria-live="polite">
+    <div class="k" id="a-num"></div>
+    <h3 id="a-title"></h3>
+    <p id="a-text"></p>
+    <dl id="a-out"></dl>
+    <div class="scroll"><table class="docs"><thead><tr><th>Act · unde se obține</th><th class="n">A</th><th class="n">B</th></tr></thead><tbody id="a-docs"></tbody></table></div>
+    <div id="a-info"></div>
+    <div class="rule" id="a-rule"></div>
+    <div class="ctrl">
+     <button id="a-prev" aria-label="Faza anterioară">Înapoi</button>
+     <button id="a-next" class="pri">Faza următoare</button>
+     <button id="a-play" aria-pressed="false">Redă drumul</button>
+     <button id="a-reset">Șterge bifele</button>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="band soft" aria-labelledby="t-sed">
+ <div class="wrap">
+  <h2 id="t-sed">La fiecare pacient: cercul unei ședințe</h2>
+  <p>Același cerc, de la programare la registru, pentru fiecare ședință. Banul verde arată pe unde trece plata. Singurul pas care diferă între A și B este documentul fiscal.</p>
+  <div class="loop" id="loop" role="group" aria-label="Pașii unei ședințe"></div>
+  <div class="lcard" aria-live="polite">
+   <div><div class="k" id="l-num" style="font-weight:600;font-size:14px;color:var(--mute)"></div><h3 id="l-title"></h3><div id="l-text" style="margin-top:6px"></div></div>
+   <div class="ctrl" style="padding-top:0"><button id="l-prev" aria-label="Pasul anterior">Înapoi</button><button id="l-next" class="pri">Pasul următor</button><button id="l-play" aria-pressed="false">Redă cercul</button></div>
+  </div>
+ </div>
+</section>
+
+<section class="band" aria-labelledby="t-an2">
+ <div class="wrap">
+  <h2 id="t-an2">Anul unui terapeut: ce revine și când</h2>
+  <p>Cercul e anul calendaristic. Punctele roz sunt facturile lunare de la SRL, cele verzi sunt termene din lege, iar cele cu contur vin din contractul dintre voi. Acul arată obligația aleasă.</p>
+  <div class="stage2">
+   <div class="fig ring" id="ring" role="img" aria-label="Calendarul anual al obligațiilor unui terapeut"><svg id="rsvg"></svg></div>
+   <div class="card" aria-live="polite">
+    <div class="k" id="y-when"></div>
+    <h3 id="y-title"></h3>
+    <div id="y-text"></div>
+    <div class="grp">Cu dată în calendar</div>
+    <div class="chips" id="y-dated"></div>
+    <div class="grp">Fără dată fixă</div>
+    <div class="chips" id="y-free"></div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="band soft" aria-labelledby="t-cmp">
+ <div class="wrap">
+  <h2 id="t-cmp">Pe scurt: ce diferă între PFA și PFI</h2>
+  <p>Taxele sunt aceleași. Diferă ghișeele, câteva formalități și punctele încă nelămurite pentru PFA.</p>
+  <table class="stack cmp">
+   <thead><tr><th>Subiect</th><th>A · PFA</th><th>B · PFI (cabinet individual)</th></tr></thead>
+   <tbody>
+    <tr><td>Unde e înregistrat</td><td>Registrul Comerțului (ONRC), cu CUI</td><td>Registrul unic al cabinetelor (DSP Ilfov) și ANAF</td></tr>
+    <tr><td>Acceptat pentru fizioterapie</td><td>Probabil nu: OUG 83/2000 nu îl are între forme, iar OUG 44/2008 exclude profesiile liberale reglementate <span class="cf">de confirmat: CFZRO</span></td><td>Da, dacă are certificat de la DSP; „PFI” e doar statutul fiscal</td></tr>
+    <tr><td>Impozit și contribuții</td><td>Sistem real: impozit 10%, CAS 25%, CASS 10%</td><td>La fel</td></tr>
+    <tr><td>Casă de marcat</td><td>Excepția pentru profesii libere e neclară <span class="cf">de confirmat: contabil</span></td><td>Nu; numerarul se încasează pe chitanță</td></tr>
+    <tr><td>e-Factura pentru pacienți</td><td>Are CUI, deci scutirea pentru cei identificați prin CNP poate să nu se aplice <span class="cf">de confirmat: contabil</span></td><td>Nu, după Legea 88/2026</td></tr>
+    <tr><td>Când se schimbă ceva</td><td>Mențiuni la ONRC</td><td>Formularul 070 de mențiuni la ANAF și actualizarea la DSP</td></tr>
+    <tr><td>Codul CAEN Rev. 3</td><td>Actualizare până la 25.03.2027</td><td>Nu are dosar la ONRC</td></tr>
+    <tr><td>Răspundere pentru datorii</td><td>Cu bunurile personale</td><td>Cu bunurile personale</td></tr>
+   </tbody>
+  </table>
+ </div>
+</section>
+</div>
 
 <footer class="band"><div class="wrap">Material explicativ, nu consultanță juridică sau fiscală. Cifrele sunt ilustrative.</div></footer>
 
@@ -408,5 +567,254 @@ $('quiz').addEventListener('click',e=>{const b=e.target.closest('button[data-k]'
  box.className='q done '+(hit?'ok':'ko');box.querySelector('.verdict').textContent=(hit?'Ai nimerit. ':'Nu chiar. ')+(q[1]?'E corect.':'E greșit.')});
 }
 </script>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+<script>
+{
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const cf=s=>s?` <span class="cf">de confirmat: ${esc(s)}</span>`:'';
+const LN={A:'A · PFA',B:'B · PFI'};
+const reduceA=matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* ---------- fazele ---------- */
+const PH=[
+ {t:'Dreptul de a profesa',
+  A:{o:'Autorizație de liberă practică',w:'CFZRO'},B:{o:'Autorizație de liberă practică',w:'CFZRO'},
+  x:'Fără autorizația de liberă practică niciun cabinet nu poate fi avizat. Dacă A și B o au deja, verificați doar că viza pe anul în curs e la zi.',
+  d:[{d:'Diploma de licență și suplimentul la diplomă',w:'colegiul teritorial CFZRO',l:'AB'},
+     {d:'Act de identitate',w:'CFZRO',l:'AB'},
+     {d:'Certificat medical și cazier judiciar',w:'CFZRO',l:'AB',c:'lista exactă la CFZRO'},
+     {d:'Poliță de malpraxis pe numele terapeutului, de minimum echivalentul a 20.000 euro (Statutul CFZRO)',w:'asigurător',l:'AB'},
+     {d:'Dovada plății taxei',w:'CFZRO',l:'AB'}],
+  r:'Autorizația e personală și se vizează anual, pe baza creditelor de educație medicală continuă (EMC).'},
+ {t:'Forma de exercitare',
+  A:{o:'Cel mai probabil, cabinet individual în locul PFA-ului',w:'CFZRO, DSP Ilfov, ANAF',f:'diff conf',c:'CFZRO'},
+  B:{o:'Cabinet individual, deja existent sau nou',w:'CFZRO și DSP Ilfov',f:'diff'},
+  x:'Aici drumurile se despart. OUG 83/2000 enumeră formele în care poate lucra un fizioterapeut: cabinet individual, grupat, asociat, societate civilă sau societate. PFA-ul nu e pe listă, iar OUG 44/2008 exclude profesiile liberale reglementate prin lege specială. „PFI” e doar statutul fiscal, la ANAF. Forma de exercitare e cabinetul individual, cu certificat de la DSP.',
+  d:[{d:'Răspuns scris de la Colegiu că PFA-ul e acceptat ca formă de exercitare',w:'CFZRO',l:'A',c:'CFZRO'},
+     {d:'Radierea PFA-ului la ONRC, după ce cabinetul individual e înregistrat, ca să nu existe o perioadă cu două forme care facturează',w:'ONRC',l:'A'},
+     {d:'Dacă, prin excepție, Colegiul confirmă în scris că PFA-ul e acceptat, A își păstrează PFA-ul și sare peste radiere.',l:'A',i:1},
+     {d:'Verificați că „PFI”-ul lui B e un cabinet individual cu certificat DSP, nu doar o înregistrare fiscală la ANAF. Dacă e doar fiscală, B parcurge fazele 4 și 5 ca un cabinet nou.',l:'B',i:1,c:'DSP Ilfov'},
+     {d:'Cabinetul individual nu are dosar la Registrul Comerțului. Ia naștere prin avizul Colegiului și certificatul DSP (fazele 4 și 5).',l:'B',i:1}],
+  r:'Până la răspunsul scris al Colegiului, A nu semnează niciun contract pe PFA.'},
+ {t:'Spațiul',
+  A:{o:'Dovada folosinței spațiului',w:'SRL-ul comun'},B:{o:'Dovada folosinței spațiului',w:'SRL-ul comun'},
+  x:'SRL-ul închiriază spațiul de la proprietar și îl subînchiriază fiecărui cabinet. Pentru Colegiu și pentru DSP, contractul de subînchiriere dovedește că terapeutul are unde lucra.',
+  d:[{d:'Contract de subînchiriere cu SRL-ul: sala, orele, cheia de plată',w:'SRL',l:'AB'},
+     {d:'Acordul proprietarului pentru subînchiriere și pentru destinația de cabinet',w:'proprietar',l:'AB'},
+     {d:'Schița spațiului, cu suprafețe și dotări',w:'A și B, eventual un arhitect',l:'AB'},
+     {d:'Convenția de grupare a cabinetelor A și B (OUG 83/2000)',w:'A și B',l:'AB'},
+     {d:'În bloc: avizul comitetului executiv al asociației și acordul vecinilor direct afectați, scris pentru „cabinet de fizioterapie” (Legea 196/2018)',w:'asociația de proprietari, vecinii',l:'AB',c:'Primăria Voluntari, pentru schimbarea destinației'},
+     {d:'Verificarea cerințelor minime de spațiu: acces pentru scaun cu rotile, 4,5–5 mp pe pacient în sala de lucru, vestiar și duș cu apă caldă (OMS 1992/2023)',w:'A și B, cu schița',l:'AB'}],
+  r:'Contractul cu proprietarul are o clauză de ieșire fără penalități dacă autorizarea eșuează.'},
+ {t:'Avizul cabinetului',
+  A:{o:'Aviz de funcționare a cabinetului',w:'CFZRO',f:'conf',c:'CFZRO, pentru PFA'},B:{o:'Aviz de funcționare a cabinetului',w:'CFZRO'},
+  x:'Fiecare terapeut depune propriul dosar, după procedura Colegiului din 2023, modificată în 2024. Convenția de grupare intră în ambele dosare, ca să se vadă că spațiul și recepția sunt comune, iar cabinetele rămân separate.',
+  d:[{d:'Cererea de avizare',w:'CFZRO',l:'AB'},
+     {d:'Act de identitate și autorizația de liberă practică vizată',w:'CFZRO',l:'AB'},
+     {d:'Dovada spațiului și schița, din faza 3',w:'CFZRO',l:'AB'},
+     {d:'Referatul de dotare, după vizita reprezentantului teritorial',w:'CFZRO',l:'AB'},
+     {d:'Declarația privind dotarea minimă',w:'titularul',l:'AB'},
+     {d:'Regulamentul de funcționare și programul cabinetului',w:'titularul',l:'AB'},
+     {d:'Dovada a minimum 3 ani de experiență a titularului (normele Legii 229/2016)',w:'titularul',l:'AB'},
+     {d:'Dovada plății taxei de avizare',w:'CFZRO',l:'AB'},
+     {d:'Doar dacă PFA-ul rămâne: certificatul ONRC al PFA-ului',w:'ONRC',l:'A',c:'CFZRO'}],
+  r:'Două dosare, două avize. SRL-ul nu tratează pacienți, deci nu cere aviz medical.',rc:'CFZRO'},
+ {t:'Înregistrarea cabinetului',
+  A:{o:'Certificat în Registrul unic al cabinetelor',w:'DSP Ilfov',f:'conf',c:'CFZRO și DSP, pentru PFA'},B:{o:'Certificat în Registrul unic al cabinetelor',w:'DSP Ilfov'},
+  x:'Cabinetul fără personalitate juridică primește certificatul de înregistrare de la DSP, pe baza avizului Colegiului. Normele sunt cele din OMS 1992/2023.',
+  d:[{d:'Cererea de înregistrare',w:'DSP Ilfov',l:'AB'},
+     {d:'Avizul Colegiului, din faza 4',w:'DSP Ilfov',l:'AB'},
+     {d:'Actele titularului și dovada spațiului',w:'DSP Ilfov',l:'AB',c:'lista exactă la DSP Ilfov'},
+     {d:'Ca cabinet individual, A urmează exact drumul lui B. Dacă PFA-ul rămâne, nu e clar dacă se înregistrează și aici.',l:'A',i:1,c:'CFZRO și DSP Ilfov'}],
+  r:'Adresa de pe certificat trebuie să fie cea a spațiului din Voluntari.'},
+ {t:'Înregistrarea fiscală',
+  A:{o:'Înregistrare nouă ca PFI sau, dacă PFA-ul rămâne, punctul de lucru declarat',w:'ANAF, eventual ONRC',f:'diff conf',c:'depinde de faza 2'},
+  B:{o:'Cod de identificare fiscală',w:'ANAF',f:'diff'},
+  x:'Taxele sunt aceleași pentru amândoi: impozit 10%, CAS 25% și CASS 10%, în sistem real, pentru că profesiile liberale nu pot folosi norma de venit. Diferă doar ghișeul. Cabinetul individual se înregistrează direct la ANAF. Un PFA ar avea deja CUI de la ONRC.',
+  d:[{d:'Declarația de înregistrare fiscală sau de mențiuni pentru noul sediu (formularul 070)',w:'ANAF',l:'AB',c:'contabil: formular și termen'},
+     {d:'Doar dacă PFA-ul rămâne: declararea punctului de lucru din Voluntari',w:'ONRC și ANAF',l:'A',c:'contabil'},
+     {d:'Declarația unică cu venitul estimat, în 30 de zile de la începerea activității',w:'ANAF',l:'AB',c:'contabil'},
+     {d:'Acces în Spațiul Privat Virtual (SPV), unde vin facturile de la SRL',w:'ANAF',l:'AB'},
+     {d:'Cont bancar profesional, separat de cel personal',w:'bancă',l:'AB'},
+     {d:'POS propriu, legat de contul profesional',w:'bancă',l:'AB'}],
+  r:'Fiecare plată pleacă din contul celui pe numele căruia e factura.'},
+ {t:'Autorizația sanitară',
+  A:{o:'Autorizație sanitară de funcționare',w:'DSP Ilfov',f:'conf',c:'DSP Ilfov'},B:{o:'Autorizație sanitară de funcționare',w:'DSP Ilfov',f:'conf',c:'DSP Ilfov'},
+  x:'Condițiile vin din OMS 1992/2023, modificat prin OMS 540/2025, iar procedura din OMS 1030/2009. După precizările Ministerului Sănătății, serviciile conexe de recuperare trec prin autorizare propriu-zisă, nu prin simpla declarație. Titularii sunt, cel mai probabil, cabinetele, nu SRL-ul.',
+  d:[{d:'Cererea de autorizare, cu referatul de evaluare după vizita în teren',w:'DSP Ilfov',l:'AB',c:'DSP Ilfov: procedura și titularul'},
+     {d:'Certificatul de înregistrare, din faza 5, și dovada spațiului',w:'DSP Ilfov',l:'AB'},
+     {d:'Contract de colectare a deșeurilor medicale, pe fiecare cabinet sau prin mandat dat SRL-ului',w:'firmă autorizată',l:'AB',c:'DSP Ilfov'},
+     {d:'Program de curățenie și dezinfecție, cu produse avizate',w:'SRL, prin firma de curățenie',l:'AB'},
+     {d:'Adresă de neîncadrare la avizul de securitate la incendiu (HG 571/2016)',w:'ISU Ilfov',l:'AB',c:'ISU Ilfov'}],
+  r:'Întrebați DSP Ilfov cu schița în mână, înainte de a semna contractul de închiriere.'},
+ {t:'Prima zi cu pacienți',
+  A:{o:'Gata de pacienți; casă de marcat doar dacă PFA-ul rămâne și nu e exceptat',w:'cabinetul A',f:'diff conf',c:'contabil'},
+  B:{o:'Gata de pacienți, cu chitanțier',w:'cabinetul B',f:'diff'},
+  x:'Ultima fază se vede din prima zi: fiecare pacient primește documentul fiscal de la terapeutul care l-a tratat, nu de la SRL.',
+  d:[{d:'Facturier sau chitanțier pe numele cabinetului',w:'titularul',l:'AB'},
+     {d:'Doar dacă PFA-ul rămâne: casă de marcat',w:'distribuitor autorizat',l:'A',c:'contabil: excepția pentru profesii libere'},
+     {d:'Registrul de încasări și plăți și registrul-inventar',w:'contabilul',l:'AB'},
+     {d:'Consimțământ informat, fișa pacientului și nota de informare GDPR',w:'titularul',l:'AB'},
+     {d:'Consimțământul părintelui sau al reprezentantului legal, pentru minori',w:'titularul',l:'AB',c:'avocat'},
+     {d:'Lista de tarife a fiecărui terapeut și programul, afișate la vedere (OG 21/1992)',w:'titularul',l:'AB'},
+     {d:'Registrul activităților de prelucrare a datelor (art. 30 GDPR) și contractul de împuternicire cu SRL-ul (art. 28)',w:'titularul',l:'AB'},
+     {d:'Mandat scris pentru recepție, dacă încasează numerar în numele terapeutului',w:'titularul și SRL-ul',l:'AB'},
+     {d:'B nu are nevoie de casă de marcat: numerarul se încasează pe chitanță (OUG 28/1999).',l:'B',i:1}],
+  r:'Pe fiecare factură, chitanță și consimțământ apare numele terapeutului, nu al SRL-ului.'}
+];
+
+const KEY='kineto-acte-v1';
+let ticks={};try{ticks=JSON.parse(localStorage.getItem(KEY)||'{}')||{}}catch(e){ticks={}}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(ticks))}catch(e){}};
+const proc=$('proc');
+proc.innerHTML='<div class="lh lh0" aria-hidden="true"></div><div class="lh">A · PFA</div><div class="lh">B · PFI</div>'+
+ PH.map((p,i)=>`<button class="ph" data-i="${i}"><span>${i+1}</span>${esc(p.t)}</button>`+
+  ['A','B'].map(L=>{const n=p[L];return `<button class="nd ${n.f||''}" data-i="${i}" aria-label="Faza ${i+1}, ${L==='A'?'A cu PFA':'B cu PFI'}: ${esc(n.o)}, la ${esc(n.w)}"><span class="dt"></span>${esc(n.o)}<small>${esc(n.w)}</small></button>`}).join('')
+ ).join('')+
+ '<div class="rail" id="railA"><i></i></div><div class="rail" id="railB"><i></i></div><div class="tok" id="tokA"></div><div class="tok" id="tokB"></div>';
+const lanes={A:[...proc.querySelectorAll('.nd')].filter((_,k)=>k%2===0),B:[...proc.querySelectorAll('.nd')].filter((_,k)=>k%2===1)};
+let cur=0;
+const lay=()=>{
+ const pr=proc.getBoundingClientRect();if(!pr.width)return;
+ const ox=pr.left+proc.clientLeft,oy=pr.top+proc.clientTop;
+ const ctr=n=>{const r=n.getBoundingClientRect(),d=n.querySelector('.dt').getBoundingClientRect();return [d.left+d.width/2-ox,r.top+r.height/2-oy]};
+ for(const L of ['A','B']){
+  const ns=lanes[L],a=ctr(ns[0]),b=ctr(ns[ns.length-1]),k=ctr(ns[cur]),h=Math.max(1,b[1]-a[1]);
+  const rl=$('rail'+L);rl.style.left=(a[0]-1.5)+'px';rl.style.top=a[1]+'px';rl.style.height=h+'px';
+  rl.firstChild.style.transform=`scaleY(${((k[1]-a[1])/h).toFixed(4)})`;
+  $('tok'+L).style.transform=`translate(${(k[0]-13).toFixed(1)}px,${(k[1]-10).toFixed(1)}px)`;
+ }
+};
+const prog=()=>{
+ const t={A:[0,0],B:[0,0]};
+ PH.forEach((p,i)=>p.d.filter(d=>!d.i).forEach((d,k)=>{for(const L of ['A','B'])if(d.l.includes(L)){t[L][1]++;if(ticks[`${i}-${k}-${L}`])t[L][0]++}}));
+ $('a-prog').innerHTML=['A','B'].map(L=>`<div><span>${LN[L]}: ${t[L][0]} din ${t[L][1]} acte bifate</span><div class="pbar"><i style="transform:scaleX(${t[L][1]?(t[L][0]/t[L][1]).toFixed(3):0})"></i></div></div>`).join('');
+};
+const show=i=>{
+ cur=(i+PH.length)%PH.length;const p=PH[cur];
+ proc.querySelectorAll('[data-i]').forEach(b=>{const j=+b.dataset.i;b.classList.toggle('on',j===cur);b.classList.toggle('done',j<=cur);if(b.classList.contains('ph'))b.setAttribute('aria-current',j===cur?'step':'false')});
+ $('a-num').textContent=`Faza ${cur+1} din ${PH.length}`;
+ $('a-title').textContent=p.t;$('a-text').textContent=p.x;
+ $('a-out').innerHTML=['A','B'].map(L=>`<dt>${LN[L]}</dt><dd>${esc(p[L].o)}, la ${esc(p[L].w)}${cf(p[L].c)}</dd>`).join('');
+ $('a-docs').innerHTML=p.d.filter(d=>!d.i).map((d,k)=>`<tr><td><b>${esc(d.d)}</b>${cf(d.c)}<small>${esc(d.w)}</small></td>${['A','B'].map(L=>{const key=`${cur}-${k}-${L}`;return d.l.includes(L)?`<td class="ck"><input type="checkbox" data-k="${key}"${ticks[key]?' checked':''} aria-label="${L} are: ${esc(d.d)}"></td>`:'<td class="ck na">nu</td>'}).join('')}</tr>`).join('');
+ $('a-info').innerHTML=p.d.filter(d=>d.i).map(d=>`<p class="note" style="color:var(--ink)"><b>${LN[d.l]}:</b> ${esc(d.d)}${cf(d.c)}</p>`).join('');
+ $('a-rule').innerHTML=esc(p.r)+cf(p.rc);
+ lay();
+};
+proc.addEventListener('click',e=>{const b=e.target.closest('[data-i]');if(b){stopA();show(+b.dataset.i)}});
+$('a-docs').addEventListener('change',e=>{const c=e.target.closest('input[data-k]');if(!c)return;if(c.checked)ticks[c.dataset.k]=true;else delete ticks[c.dataset.k];save();prog()});
+$('a-prev').onclick=()=>{stopA();show(cur-1)};
+$('a-next').onclick=()=>{stopA();show(cur+1)};
+$('a-reset').onclick=()=>{ticks={};save();show(cur);prog()};
+let tA=null;
+const stopA=()=>{if(tA){clearInterval(tA);tA=null;$('a-play').setAttribute('aria-pressed','false');$('a-play').textContent='Redă drumul'}};
+$('a-play').onclick=()=>{if(tA){stopA();return}show(0);$('a-play').setAttribute('aria-pressed','true');$('a-play').textContent='Oprește';tA=setInterval(()=>{if(cur>=PH.length-1){stopA();return}show(cur+1)},2600)};
+const procRO=new ResizeObserver(()=>lay());procRO.observe(proc);
+
+/* ---------- ședința ---------- */
+const LS=[
+ {t:'Programarea',x:'Pacientul se programează în agenda comună, dar pe calendarul terapeutului lui. Recepția vede doar ce îi trebuie pentru programare.'},
+ {t:'Consimțământ și fișă',x:'La prima vizită: consimțământul informat semnat și fișa de evaluare. Pentru minori semnează părintele sau reprezentantul legal. Fișele rămân la cabinetul terapeutului, nu la SRL.'},
+ {t:'Ședința',x:'Terapeutul notează în fișă ce s-a lucrat și cum a răspuns pacientul. Aparatura comună e a SRL-ului, dar actul medical e al terapeutului.'},
+ {t:'Documentul fiscal',A:'Factură sau chitanță pe numele PFA-ului. Bon fiscal, dacă PFA-ul nu intră în excepția pentru profesii libere.',B:'Factură sau chitanță pe numele cabinetului individual, fără casă de marcat.',c:'contabil, pentru PFA'},
+ {t:'Încasarea',x:'Banii intră pe POS-ul sau în contul terapeutului. Numerarul primit de recepție se predă în aceeași zi, pe borderou semnat.'},
+ {t:'Registrul',x:'Încasarea se trece în registrul de încasări și plăți al terapeutului. De aici pleacă, la final de an, Declarația unică.'}
+];
+const loop=$('loop');
+loop.innerHTML=LS.map((s,i)=>`<button class="ls" data-i="${i}"><span class="c">${i+1}</span><span>${esc(s.t)}</span></button>`).join('')+'<div class="coin" id="coin" aria-hidden="true"></div>';
+const narrowL=matchMedia('(max-width:700px)');
+let lc=0;
+const llay=()=>{
+ const c=loop.querySelectorAll('.ls .c')[lc],pr=loop.getBoundingClientRect();if(!c||!pr.width)return;
+ const r=c.getBoundingClientRect();let x,y;
+ if(narrowL.matches){x=r.left-pr.left-24;y=r.top-pr.top+r.height/2-9}else{x=r.left-pr.left+r.width/2-9;y=r.top-pr.top-24}
+ $('coin').style.transform=`translate(${x.toFixed(1)}px,${y.toFixed(1)}px)`;
+};
+const lshow=i=>{
+ lc=(i+LS.length)%LS.length;const s=LS[lc];
+ loop.querySelectorAll('.ls').forEach((b,j)=>{b.classList.toggle('on',j===lc);b.classList.toggle('done',j<=lc);b.setAttribute('aria-current',j===lc?'step':'false')});
+ $('l-num').textContent=`Pasul ${lc+1} din ${LS.length}`;$('l-title').textContent=s.t;
+ $('l-text').innerHTML=s.A?`<dl><dt>${LN.A}</dt><dd>${esc(s.A)}${cf(s.c)}</dd><dt>${LN.B}</dt><dd>${esc(s.B)}</dd></dl>`:`<p style="margin:0">${esc(s.x)}</p>`;
+ llay();
+};
+loop.addEventListener('click',e=>{const b=e.target.closest('.ls');if(b){stopL();lshow(+b.dataset.i)}});
+$('l-prev').onclick=()=>{stopL();lshow(lc-1)};
+$('l-next').onclick=()=>{stopL();lshow(lc+1)};
+let tL=null;
+const stopL=()=>{if(tL){clearInterval(tL);tL=null;$('l-play').setAttribute('aria-pressed','false');$('l-play').textContent='Redă cercul'}};
+$('l-play').onclick=()=>{if(tL){stopL();return}lshow(0);$('l-play').setAttribute('aria-pressed','true');$('l-play').textContent='Oprește';tL=setInterval(()=>{if(lc>=LS.length-1){stopL();return}lshow(lc+1)},1800)};
+const loopRO=new ResizeObserver(()=>llay());loopRO.observe(loop);
+
+/* ---------- anul ---------- */
+const MON=['ian','feb','mar','apr','mai','iun','iul','aug','sep','oct','nov','dec'];
+const DIM=[31,28,31,30,31,30,31,31,30,31,30,31];
+const ang=(m,d)=>{let n=d-1;for(let k=0;k<m;k++)n+=DIM[k];return n/365*360};
+const now=new Date();
+const YR=[
+ {id:'srl',k:'mon',t:'Factura lunară de la SRL',w:'În fiecare lună',pts:MON.map((_,m)=>[m,5]),x:'SRL-ul trimite factura cu anexa de alocare. Verifici cheltuielile și cheile, plătești din contul profesional și treci plata în registru. Factura vine și în SPV, prin e-Factura.'},
+ {id:'du',k:'law',t:'Declarația unică și plata taxelor',w:'Până la 25 mai',pts:[[4,25]],x:'Declari venitul net din anul trecut și estimezi venitul pe anul în curs. Tot până la 25 mai plătești impozitul de 10%, CAS de 25% și CASS de 10% pentru anul trecut.'},
+ {id:'chei',k:'ctr',t:'Revizuirea cheilor de alocare',w:'La 6 luni, de exemplu în iunie și decembrie',pts:[[5,30],[11,20]],x:'Obligația vine din contractul cu SRL-ul, nu din lege. A și B compară volumul real de lucru cu cheile din anexă și le ajustează în scris, cu semnătura amândurora.'},
+ {id:'inv',k:'law',t:'Inventarul de la sfârșit de an',w:'31 decembrie',pts:[[11,31]],c:'contabil',x:'Aparatura și obiectele proprii se trec în registrul-inventar. Aparatura comună e a SRL-ului și nu apare aici.'}
+];
+const FREE=[
+ {id:'viza',t:'Viza anuală a autorizației',w:'La data din autorizație',x:'Condițiile sunt creditele EMC strânse în anul respectiv și polița de malpraxis valabilă. Fără viză nu ai drept de practică, deci cabinetul se oprește.'},
+ {id:'malp',t:'Reînnoirea poliței de malpraxis',w:'La expirarea poliței',x:'Polița trebuie să fie valabilă în fiecare zi în care lucrezi și e cerută la viza anuală.'},
+ {id:'schimb',t:'Când se schimbă ceva',w:'În termenul legal de la schimbare',c:'contabil',A:'Mențiuni la ONRC pentru orice schimbare de sediu, activitate sau date.',B:'Formularul 070 de mențiuni la ANAF și actualizarea înregistrării la DSP Ilfov.'},
+ {id:'caen',t:'Codurile CAEN Rev. 3',w:'Până la 25.03.2027',c:'contabil',A:'PFA-ul înregistrat la ONRC își actualizează codul CAEN.',B:'Nu e cazul: cabinetul individual nu are dosar la ONRC.'},
+ {id:'apar',t:'Verificarea aparatelor electromedicale',w:'La intervalul din buletinul de verificare',c:'ANMDMR, pentru lista aparatelor',x:'Aparatele de electroterapie, ultrasunete, laser și magnetoterapie au nevoie de buletin de verificare periodică și de service avizat de ANMDMR. Contractul cu SRL-ul spune cine plătește și cine răspunde.'},
+ {id:'fise',t:'Păstrarea fișelor pacienților',w:'Permanent',c:'avocat: durata de arhivare',x:'Fișele se păstrează în siguranță, cu acces doar pentru terapeutul care tratează. La plecarea unui terapeut, fișele lui pleacă odată cu el.'}
+];
+const ALL=[...YR,...FREE];
+const ring=$('ring'),rsvg=$('rsvg');
+let selY='du',handA=0,hand=null;
+const SVGNS='http://www.w3.org/2000/svg';
+const drawRing=()=>{
+ const W=ring.clientWidth,H=ring.clientHeight;if(!W||!H)return;
+ const cx=W/2,cy=H/2,r=Math.min(W,H)/2-36,ri=r*.66;
+ const P=(a,rr)=>[cx+rr*Math.sin(a*Math.PI/180),cy-rr*Math.cos(a*Math.PI/180)];
+ let s=`<circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="var(--line)" stroke-width="2"/><circle cx="${cx}" cy="${cy}" r="${ri}" fill="none" stroke="var(--line)" stroke-dasharray="3 6"/>`;
+ MON.forEach((m,i)=>{const [a1,b1]=P(ang(i,1),r-7),[a2,b2]=P(ang(i,1),r+7),[tx,ty]=P(ang(i,15),r+21);s+=`<line x1="${a1}" y1="${b1}" x2="${a2}" y2="${b2}" stroke="var(--mute)" stroke-width="1.5"/><text class="ml" x="${tx}" y="${ty}" text-anchor="middle" dominant-baseline="middle">${m}</text>`});
+ const [zx,zy]=P(ang(now.getMonth(),now.getDate()),r-22);
+ s+=`<text class="ml" x="${zx}" y="${zy}" text-anchor="middle" dominant-baseline="middle" style="fill:var(--ink)">azi</text>`;
+ s+=`<g id="hand" style="transform-origin:${cx}px ${cy}px"><line x1="${cx}" y1="${cy}" x2="${cx}" y2="${cy-r+18}" stroke="var(--ink)" stroke-width="3" stroke-linecap="round"/></g><circle cx="${cx}" cy="${cy}" r="6" fill="var(--ink)"/>`;
+ for(const it of YR)for(const [m,d] of it.pts){
+  const on=it.id===selY,[x,y]=P(ang(m,d),it.k==='ctr'?ri:r);
+  const rr=it.k==='mon'?(on?8:6):(on?13:10);
+  const fill=it.k==='mon'?'var(--pink)':it.k==='law'?'var(--em)':'var(--bg)';
+  const st=it.k==='mon'?'#7a2238':it.k==='law'?'var(--emD)':'var(--em)';
+  s+=`<g class="mk" data-id="${it.id}"><circle cx="${x}" cy="${y}" r="${rr+10}" fill="transparent"/><circle cx="${x}" cy="${y}" r="${rr}" fill="${fill}" stroke="${st}" stroke-width="${on?3:2}"/></g>`;
+ }
+ rsvg.innerHTML=s;hand=$('hand');
+ hand.style.transition='none';setHand();void hand.getBoundingClientRect();hand.style.transition='';
+};
+const target=()=>{const it=YR.find(y=>y.id===selY);if(!it)return null;if(it.id==='srl')return ang(now.getMonth(),5);return ang(...it.pts[0])};
+const setHand=()=>{if(!hand)return;const t=target();if(t===null){hand.style.opacity='.2';return}hand.style.opacity='1';let dd=((t-handA)%360+540)%360-180;handA+=dd;hand.style.transform=`rotate(${handA.toFixed(2)}deg)`};
+const chip=it=>`<button data-id="${it.id}" aria-pressed="${it.id===selY}">${esc(it.t)}</button>`;
+const ySel=id=>{
+ selY=id;const it=ALL.find(a=>a.id===id);
+ $('y-when').textContent=it.w;$('y-title').textContent=it.t;
+ $('y-text').innerHTML=it.A?`<dl style="margin:0;display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 12px"><dt style="font-weight:600">${LN.A}</dt><dd style="margin:0">${esc(it.A)}</dd><dt style="font-weight:600">${LN.B}</dt><dd style="margin:0">${esc(it.B)}</dd></dl>${it.c?`<p class="note" style="margin-top:6px">${cf(it.c)}</p>`:''}`:`<p style="margin:0">${esc(it.x)}${cf(it.c)}</p>`;
+ $('y-dated').innerHTML=YR.map(chip).join('');$('y-free').innerHTML=FREE.map(chip).join('');
+ rsvg.querySelectorAll('.mk').forEach(g=>{const on=g.dataset.id===id,c=g.lastElementChild,k=YR.find(y=>y.id===g.dataset.id).k;c.setAttribute('stroke-width',on?3:2);c.setAttribute('r',k==='mon'?(on?8:6):(on?13:10))});
+ setHand();
+};
+rsvg.addEventListener('click',e=>{const g=e.target.closest('.mk');if(g)ySel(g.dataset.id)});
+for(const id of ['y-dated','y-free'])$(id).addEventListener('click',e=>{const b=e.target.closest('button[data-id]');if(b)ySel(b.dataset.id)});
+const ringRO=new ResizeObserver(()=>drawRing());ringRO.observe(ring);
+
+/* ---------- navigarea între pagini ---------- */
+const route=()=>{
+ const v=location.hash==='#acte'?'acte':'flux';
+ $('v-flux').hidden=v!=='flux';$('v-acte').hidden=v!=='acte';
+ document.querySelectorAll('.top a').forEach(a=>{if(a.dataset.v===v)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
+ document.title=v==='acte'?'Actele fiecărui terapeut':'Cabinet comun explicat';
+ if(v==='acte')requestAnimationFrame(()=>{lay();llay();drawRing()});
+};
+addEventListener('hashchange',()=>{route();scrollTo(0,0)});
+show(0);prog();lshow(0);ySel('du');route();
+}
+</script>
+
 </body>
 </html>

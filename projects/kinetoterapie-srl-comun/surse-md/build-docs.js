@@ -15,6 +15,7 @@ const JOBS = [
   ['surse-md/riscuri-recomandari.md', '02-riscuri-si-recomandari.docx', 'Riscuri și recomandări'],
   ['surse-md/prompt-optimizat.md', '03-prompt-optimizat.docx', 'Prompt optimizat'],
   ['surse-md/checklist-pfa-pfi.md', '04-checklist-pfa-pfi.docx', 'Checklist cronologic PFA și PFI'],
+  ['surse-md/trecere-pfa-srl.md', '05-trecere-pfa-srl.docx', 'Trecerea de la PFA la SRL'],
 ];
 
 const FONT = 'Arial', MONO = 'Consolas';
@@ -140,7 +141,7 @@ const heading = (size, before, after, color) => ({
 
 fs.mkdirSync(OUT, { recursive: true });
 (async () => {
-  for (const [src, out, short] of JOBS) {
+  for (const [src, out, short] of JOBS.filter(j => !process.argv[2] || j[1].startsWith(process.argv[2]))) {
     const md = fs.readFileSync(path.join(ROOT, src), 'utf8');
     const doc = new Document({
       creator: 'Proiect cabinet kinetoterapie',

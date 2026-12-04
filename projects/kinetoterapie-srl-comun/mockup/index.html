@@ -188,10 +188,37 @@ footer{font-size:13px;color:var(--mute)}
 @media(max-width:600px){.clsum{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.clsum>div{grid-column:1/-1}.tl{padding-left:44px}.tlr{left:15px}.st .num{left:-44px;width:34px;height:34px;font-size:14px}.st h3{padding-top:5px;min-height:34px}.it{grid-template-columns:26px 1.9em minmax(0,1fr);padding:10px 8px}}
 @media(max-width:900px){.stage,.calc,.two{grid-template-columns:minmax(0,1fr)}.res{position:static}.fig{min-height:580px}}
 @media(max-width:600px){table{font-size:14px}th,td{padding:6px 4px}input[type=number]{width:6em}.inv{grid-template-columns:minmax(0,1fr)}}
+/* pagina 4: trecerea PFA -> SRL */
+.trv{display:grid;grid-template-columns:auto minmax(0,1fr);gap:14px 18px;align-items:center;padding:18px 20px;border-left:6px solid var(--em);background:var(--soft);margin:18px 0 6px}
+.trv b{font-size:30px;line-height:1;font-variant-numeric:tabular-nums}
+.trb{display:grid;gap:14px;margin-top:6px}
+.trb .rw{display:grid;grid-template-columns:minmax(0,13em) minmax(0,1fr) 7.5em;gap:10px;align-items:center}
+.trb .lb{font-weight:600;line-height:1.3}
+.trb .lb small{display:block;font-weight:400;font-size:13px;color:var(--mute)}
+.trb .tk{height:26px;background:var(--line);position:relative}
+.trb .tk i{position:absolute;inset:0;transform-origin:0 50%;transform:scaleX(0);transition:transform .7s cubic-bezier(.65,0,.35,1)}
+.trb .tk.pen{height:10px}
+.trb .vl{text-align:right;font-weight:800;font-variant-numeric:tabular-nums}
+.pm{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0;border:1px solid var(--line)}
+.pm>div{padding:20px}
+.pm>div+div{border-left:1px solid var(--line)}
+.pm h3{display:flex;align-items:center;gap:10px}
+.pm h3 span{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;font-size:22px;font-weight:800;line-height:1}
+.pm .p h3 span{background:var(--em);color:#04140d}
+.pm .m h3 span{background:var(--pink);color:#2a0c14}
+.pm ul{list-style:none;padding:0;margin:12px 0 0}
+.pm li{padding:10px 0;border-top:1px solid var(--line)}
+.pm li b{display:block}
+.pl{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:12px}
+.pl .card{padding:16px;gap:6px}
+.pl .card.rk{border-color:var(--pinkInk);border-width:2px}
+.st h3 .wh{font-size:13px;font-weight:600;color:var(--emD);letter-spacing:0}
+@media(prefers-reduced-motion:reduce){.trb .tk i{transition:none}}
+@media(max-width:700px){.pm{grid-template-columns:minmax(0,1fr)}.pm>div+div{border-left:0;border-top:1px solid var(--line)}.trb .rw{grid-template-columns:minmax(0,1fr) auto}.trb .tk{grid-column:1/-1;grid-row:2}.trv b{font-size:24px}}
 </style>
 </head>
 <body>
-<nav class="top" aria-label="Paginile materialului"><div class="wrap"><a href="#flux" data-v="flux">Cum circulă banii</a><a href="#acte" data-v="acte">Actele și îndatoririle fiecărui terapeut</a><a href="#checklist" data-v="checklist">Checklist în ordine</a></div></nav>
+<nav class="top" aria-label="Paginile materialului"><div class="wrap"><a href="#flux" data-v="flux">Cum circulă banii</a><a href="#acte" data-v="acte">Actele și îndatoririle fiecărui terapeut</a><a href="#checklist" data-v="checklist">Checklist în ordine</a><a href="#trecere" data-v="trecere">A trece de la PFA la SRL</a></div></nav>
 <div id="v-flux">
 <header class="band">
  <div class="wrap">
@@ -475,6 +502,57 @@ footer{font-size:13px;color:var(--mute)}
    <button id="cl-reset">Șterge bifele</button>
   </div>
   <div class="tl" id="tl"><div class="tlr" aria-hidden="true"><i id="tl-fill"></i></div><div id="tl-list"></div></div>
+ </div>
+</section>
+</div>
+<div id="v-trecere" hidden>
+<header class="band">
+ <div class="wrap">
+  <h1>A trece de la PFA la SRL, în 2027</h1>
+  <p>A lucrează în recuperarea planșeului pelvin, numai cu femei și fără aparate: are nevoie doar de o cameră închisă și de o masă de tratament. Aici vezi ce câștigă și ce pierde cu un SRL, apoi pașii schimbării, în ordine.</p>
+  <p class="note">Situația legală la 4 decembrie 2026. Cifrele sunt ilustrative, pe regulile din 2026. Lista există și ca document Word și PDF în dosarul proiectului.</p>
+ </div>
+</header>
+<section class="band" aria-labelledby="t-trc">
+ <div class="wrap">
+  <h2 id="t-trc">Cât rămâne la A pe an</h2>
+  <p>Trecerea la SRL nu scade automat taxele. Cu salariul minim plus dividende ieși cam la fel ca la PFA. Numai cu dividende rămân mai mulți bani, dar nu se mai plătește nimic pentru pensie. Schimbă sumele ca să vezi unde se mută balanța.</p>
+  <div class="grid2" style="margin-top:14px">
+   <label>Venitul lui A, lei pe an<input type="number" min="0" step="1000" id="tr-v"></label>
+   <label>Cheltuielile lui A, lei pe an<input type="number" min="0" step="500" id="tr-c"></label>
+   <label>Contabil și bancă în plus la SRL, lei pe an<input type="number" min="0" step="100" id="tr-k"></label>
+   <label>Salariul brut al lui A în SRL, lei pe lună<input type="number" min="0" step="25" id="tr-s"></label>
+  </div>
+  <div class="trv" aria-live="polite"><b id="tr-diff"></b><span id="tr-who"></span></div>
+  <h3 style="margin-top:20px">Bani rămași la A</h3>
+  <div class="trb" id="tr-keep"></div>
+  <h3 style="margin-top:22px">Cât plătește pentru pensie</h3>
+  <div class="trb" id="tr-pen"></div>
+  <p class="note" style="margin-top:12px">Ipoteze: PFA în sistem real, cu CAS pe 24 de salarii minime. SRL microîntreprindere cu 1% din venituri, salariul fără deducerea personală, dividende impozitate cu 16% și CASS pe plafoane. În varianta numai cu dividende, salariatul cerut pentru micro e recepționera. De confirmat cu contabilul cotele din 2027.</p>
+ </div>
+</section>
+<section class="band soft" aria-labelledby="t-trpm">
+ <div class="wrap">
+  <h2 id="t-trpm">Plusuri și minusuri</h2>
+  <div class="pm" id="tr-pm"></div>
+ </div>
+</section>
+<section class="band" aria-labelledby="t-trpl">
+ <div class="wrap">
+  <h2 id="t-trpl">Ce schimbă specializarea pe planșeul pelvin</h2>
+  <div class="pl" id="tr-pl"></div>
+ </div>
+</section>
+<section class="band soft" aria-labelledby="t-trcl">
+ <div class="wrap">
+  <h2 id="t-trcl">Checklistul schimbării, în ordine</h2>
+  <p>Ziua T e prima zi în care SRL-ul încasează. Etapele sunt numărate înapoi de la ea. PFA-ul lucrează normal până în ziua dinainte.</p>
+  <div class="clsum">
+   <div><b id="tr-cnt"></b><div class="pbar"><i id="tr-bar"></i></div></div>
+   <button id="tr-next" class="pri">Arată următorul pas</button>
+   <button id="tr-reset">Șterge bifele</button>
+  </div>
+  <div class="tl" id="tr-tl"><div class="tlr" aria-hidden="true"><i id="tr-fill"></i></div><div id="tr-list"></div></div>
  </div>
 </section>
 </div>
@@ -970,10 +1048,11 @@ const ringRO=new ResizeObserver(()=>drawRing());ringRO.observe(ring);
 
 /* ---------- navigarea între pagini ---------- */
 const route=()=>{
- const v=location.hash==='#acte'?'acte':location.hash==='#checklist'?'checklist':'flux';
- $('v-flux').hidden=v!=='flux';$('v-acte').hidden=v!=='acte';$('v-checklist').hidden=v!=='checklist';
+ const v=location.hash==='#acte'?'acte':location.hash==='#checklist'?'checklist':location.hash==='#trecere'?'trecere':'flux';
+ $('v-flux').hidden=v!=='flux';$('v-acte').hidden=v!=='acte';$('v-checklist').hidden=v!=='checklist';$('v-trecere').hidden=v!=='trecere';
  document.querySelectorAll('.top a').forEach(a=>{if(a.dataset.v===v)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
- document.title=v==='acte'?'Actele fiecărui terapeut':v==='checklist'?'Checklist în ordine':'Cabinet comun explicat';
+ document.title=v==='acte'?'Actele fiecărui terapeut':v==='checklist'?'Checklist în ordine':v==='trecere'?'A trece de la PFA la SRL':'Cabinet comun explicat';
+ if(v==='trecere')window.dispatchEvent(new Event('tr-show'));
  if(v==='acte')requestAnimationFrame(()=>{lay();llay();drawRing()});
 };
 addEventListener('hashchange',()=>{route();scrollTo(0,0)});
@@ -1033,5 +1112,88 @@ render();
 }
 </script>
 
+<script>
+{
+/*TR-START*/const TR={"date":"4 decembrie 2026","stages":[{"t":"Decizia, cu cifre și răspunsuri scrise","when":"cu 6 luni înainte de ziua T","n":"Ziua T este prima zi în care SRL-ul încasează de la paciente. Până la ea, PFA-ul lucrează normal. Nimic nu se înființează până nu sunt bifate punctele de aici.","items":[{"t":"Faci cu contabilul calculul pe cifrele reale din 2026: PFA, SRL cu salariu, SRL numai cu dividende. Cere-i și cotele confirmate pentru 2027","at":"contabilul","dec":1,"c":"contabil: cota dividendelor și salariul minim în 2027"},{"t":"Verifici dacă SRL-ul tău poate fi microîntreprindere. Dacă ai peste 25% într-un SRL comun care e deja micro, SRL-ul tău nu mai poate fi. În varianta fără SRL comun, problema nu apare","at":"contabilul","dec":1,"c":"contabil"},{"t":"Întrebi Colegiul în scris dacă un SRL cu asociat unic kinetoterapeut poate funcționa ca cabinet de practică independentă, ce acte cere și ce dotare minimă acceptă pentru un cabinet fără aparate, doar cu masă de tratament","at":"Colegiul Fizioterapeuților (CFZRO)","dec":1,"c":"CFZRO: dotarea minimă fără aparate"},{"t":"Întrebi DSP dacă la schimbarea titularului din PFA în SRL e nevoie de autorizație sanitară nouă sau ajunge declarația pe propria răspundere","at":"DSP Ilfov","c":"DSP Ilfov"},{"t":"Discuți cu B schimbarea: convenția de grupare se reface pe numele SRL-ului, iar costurile comune se împart la fel","at":"întâlnire cu B","j":1},{"t":"Întrebi asigurătorul dacă polița de malpraxis acoperă munca prin SRL și tehnicile intracavitare (evaluarea și tratamentul intravaginal sau intrarectal)","at":"asigurătorul de malpraxis"},{"t":"Alegi ziua T: începutul unei luni, cel mai bine al unui trimestru. Cu cât e mai târziu în an, cu atât PFA-ul a strâns mai mult venit pe anul acela","at":"tu, cu contabilul","dec":1}]},{"t":"Firma pe hârtie","when":"cu 5 luni înainte","items":[{"t":"Verifici și rezervi denumirea. Nu folosi cuvinte ca „clinică” sau „centru medical” dacă cabinetul nu are acest statut","at":"ONRC, online"},{"t":"Act constitutiv: asociat unic și administrator A, activitate principală CAEN 8695 (activități de fizioterapie, CAEN Rev. 3), capital social 500 lei","at":"ONRC, model standard sau avocat","c":"contabil: codul CAEN exact"},{"t":"Sediul: contract de subînchiriere sau comodat pentru același spațiu, cu acordul proprietarului. În apartament de bloc, și acordul asociației și al vecinilor","at":"proprietarul spațiului"},{"t":"Depui capitalul social și semnezi declarația pe propria răspundere a asociatului","at":"banca, ONRC"}]},{"t":"Înmatricularea","when":"cu 4 luni înainte","n":"Din ziua înmatriculării curg 90 de zile în care firma trebuie să aibă un salariat ca să rămână microîntreprindere.","items":[{"t":"Depui dosarul și primești certificatul de înregistrare cu CUI","at":"ONRC, online"},{"t":"Alegi impozitul pe veniturile microîntreprinderii (1% din venituri). Nu te înregistrezi în scopuri de TVA: serviciile de kinetoterapie sunt scutite","at":"ANAF, prin contabil","c":"contabil: plafonul TVA de 395.000 lei"},{"t":"Deschizi contul de firmă și ceri un terminal POS pentru plata cu cardul","at":"banca"},{"t":"Semnezi contractul cu contabilul. SRL-ul ține contabilitate în partidă dublă și depune bilanț anual","at":"contabilul"}]},{"t":"Avizele pe numele SRL-ului","when":"cu 3 luni până la o lună înainte","n":"Aici se pot pierde săptămâni. PFA-ul continuă să lucreze până la ultimul act primit.","items":[{"t":"Ceri avizul Colegiului pentru cabinetul SRL-ului: act constitutiv, certificat ONRC, dovada spațiului, autorizația ta de liberă practică, polița de malpraxis, lista dotării","at":"CFZRO","c":"CFZRO: lista actelor"},{"t":"Înregistrezi cabinetul SRL-ului în Registrul unic al cabinetelor","at":"DSP Ilfov"},{"t":"Obții autorizarea sanitară sau depui declarația pe propria răspundere, după cum ți-a răspuns DSP","at":"DSP Ilfov","c":"DSP Ilfov"},{"t":"Ceri pe numele SRL-ului adresa de la ISU că spațiul nu are nevoie de aviz de incendiu, dacă DSP o cere","at":"ISU Ilfov"},{"t":"Actualizezi polița de malpraxis: menționează SRL-ul și tehnicile intracavitare","at":"asigurătorul"}]},{"t":"Salariatul, casa de marcat, datele","when":"în luna dinainte","items":[{"t":"Angajezi salariatul pentru regimul micro: o normă întreagă sau mai multe contracte part-time care însumează o normă. Poți fi tu, recepționera sau amândouă","at":"contabilul, REVISAL","dec":1,"c":"contabil: dacă asociatul unic angajat contează"},{"t":"Pentru salariat: medicina muncii, instruirea de protecție a muncii și contractul înregistrat în REVISAL înainte de prima zi","at":"medicina muncii, firma de protecția muncii"},{"t":"Cumperi și fiscalizezi casa de marcat. Un SRL care încasează direct de la paciente dă bon fiscal","at":"distribuitorul, ANAF","c":"contabil"},{"t":"GDPR pe SRL: nota de informare nouă, registrul prelucrărilor, contracte noi cu programarea online și cu contabilul. Datele despre sănătatea intimă au acces restrâns","at":"consultant GDPR sau avocat"},{"t":"Muți pe SRL chiria, utilitățile, furnizorii de consumabile și contractul de deșeuri medicale","at":"fiecare furnizor"},{"t":"Refaci convenția de grupare cu B pe numele SRL-ului","at":"cu B, avocat","j":1},{"t":"Pregătești schimbarea pe site, pe profilul Google, pe programare și pe formulare: alt nume, alt CUI, aceeași adresă","at":"tu"}]},{"t":"Ziua T","when":"ziua schimbării","n":"Să nu existe nicio zi în care nu poți încasa și nicio zi în care încasează și PFA-ul, și SRL-ul.","items":[{"t":"PFA-ul emite ultima chitanță în ziua dinainte. SRL-ul dă primul bon în ziua T","at":"cabinetul"},{"t":"Anunți pacientele: cabinetul și programările rămân aceleași, se schimbă doar firma de pe bon. Le dai nota de informare nouă","at":"mesaj și la prima ședință"},{"t":"Fișele pacientelor trec la SRL doar cu acordul scris al fiecăreia sau pe un temei legal confirmat. Arhiva PFA-ului se păstrează cât cere legea","at":"avocat GDPR","c":"avocat: temeiul pentru transferul fișelor"},{"t":"Masa de tratament și celelalte bunuri ale PFA-ului trec la SRL prin vânzare la valoarea rămasă sau prin aport în natură la capital","at":"contabilul","c":"contabil"}]},{"t":"Închiderea PFA-ului","when":"în prima lună după","items":[{"t":"Ceri radierea PFA-ului din Registrul comerțului","at":"ONRC","c":"ONRC: termenul de radiere după încetare"},{"t":"Anunți Colegiul și DSP că vechiul cabinet nu mai funcționează, ca să fie scos din registre","at":"CFZRO, DSP Ilfov"},{"t":"Închizi contul bancar al PFA-ului după ultimele plăți și păstrezi actele contabile 10 ani","at":"banca"},{"t":"Depui Declarația unică pentru veniturile PFA-ului din anul schimbării, până pe 25 mai anul următor","at":"ANAF, SPV","c":"contabil"}]},{"t":"Primul an cu SRL-ul","when":"lunar, trimestrial, anual","items":[{"t":"Îți plătești salariul lunar, dacă ai contract de muncă în SRL, și dividendele o dată pe an, după bilanț. Dividende mai dese se dau numai pe situații interimare","at":"contabilul"},{"t":"Depui declarația de impozit micro în fiecare trimestru și bilanțul anual","at":"contabilul"},{"t":"Declari CASS pe dividende în Declarația unică","at":"ANAF, SPV"},{"t":"Urmărești plafoanele: 100.000 euro pentru micro (adunat cu firmele legate), 395.000 lei pentru TVA, 400.000 lei cifră de afaceri, peste care capitalul urcă la 5.000 lei","at":"contabilul, la fiecare trimestru"},{"t":"Nu lași activul net să scadă sub jumătate din capitalul social. Altfel nu poți primi înapoi banii împrumutați firmei","at":"contabilul"},{"t":"Viza anuală a autorizației de liberă practică rămâne pe numele tău, ca înainte","at":"CFZRO"}]}],"pros":[["Răspunderea e limitată","Pentru chirie, furnizori sau credite răspunde firma, nu casa ta. Malpraxisul rămâne personal, deci polița nu se schimbă."],["Poți angaja alți kinetoterapeuți","Cabinetul poate crește cu încă o sală și cu un coleg angajat. Un PFA poate avea cel mult trei angajați."],["Taxe mai mici dacă iei numai dividende","La cifrele din exemplu rămân circa 15.000 lei pe an în plus față de PFA. Prețul se plătește la pensie."],["Banii lăsați în firmă se pot reinvesti","Ce nu scoți ca dividend rămâne în firmă pentru o sală nouă, cursuri sau o rezervă."],["Firma poate fi vândută sau poate primi un asociat","B ar putea intra mai târziu ca asociat. Un PFA nu se vinde și nu are asociați."],["Contracte cu firme și clinici","Abonamentele pentru angajatele unei companii sau colaborările cu o clinică se semnează mai ușor cu un SRL."]],"cons":[["Câștigul e mic dacă îți iei salariu","Cu salariul minim plus dividende, rămâi cam cu aceiași bani ca la PFA."],["Pensie mai mică","Pe dividende nu se plătește contribuția la pensie. Pe salariul minim plătești cam jumătate din cât plătește acum PFA-ul."],["Banii nu mai sunt ai tăi direct","Se scot doar ca salariu sau dividend, cu acte și cu taxe. Retragerea liberă din cont, ca la PFA, nu mai există."],["Costuri fixe mai mari","Contabil pentru partidă dublă și bilanț, salariat obligatoriu pentru micro, casă de marcat, bancă."],["Avizele se iau din nou","Colegiul și DSP trebuie să aprobe din nou cabinetul, de data asta pe SRL. Dacă un act întârzie, întârzie și ziua T."],["Plafoane și reguli care se schimbă","Plafonul micro a scăzut de la 500.000 la 100.000 euro în trei ani și se adună cu firmele legate. Nimic nu garantează regulile din 2027."],["Fișele pacientelor trec la altă entitate","Pentru GDPR, SRL-ul e alt operator decât PFA-ul. Transferul cere acord sau temei legal."],["Se închide mai greu","Un SRL se dizolvă și se lichidează, cu bilanț de lichidare. Un PFA se radiază cu o cerere."]],"pelvic":[["Fără aparate, trecerea e simplă","Nu ai aparate de declarat la ANMDMR, iar la SRL trec doar masa de tratament și consumabilele."],["Dotarea minimă e riscul principal","O sursă de presă vorbește de cel puțin trei aparate pentru un cabinet de fizioterapie. Dacă Colegiul cere asta, avizul se blochează și la PFA, și la SRL."],["Consimțământ scris pentru evaluarea intimă","Pentru evaluarea și tratamentul intracavitar: acord scris separat și dreptul pacientei de a avea un însoțitor."],["Camera și masa","Cameră închisă, fără să se vadă din afară, loc de schimbat și masă de tratament reglabilă. Asta e toată dotarea de acum."],["Consumabile de unică folosință","Mănușile, lubrifiantul și husele se aruncă după fiecare pacientă, deci ai nevoie de contract pentru deșeuri medicale, pe PFA și apoi pe SRL."],["Cabinet doar pentru femei","Formularea din reclame și din regulament trebuie să explice motivul medical (sănătatea pelvină a femeii), ca să nu fie citită drept refuz discriminatoriu."]],"calc":{"V":384000,"C":96300,"K":3600,"S":4325,"SM":4325}};function trCalc(V, C, K, S, SM) {
+  const net = Math.max(0, V - C);
+  const casBase = net >= 24 * SM ? 24 * SM : net >= 12 * SM ? 12 * SM : 0;
+  const pCAS = 0.25 * casBase, pCASS = 0.10 * Math.min(Math.max(net, 6 * SM), 72 * SM);
+  const pTax = 0.10 * Math.max(0, net - pCAS - pCASS);
+  const pfa = { keep: net - pCAS - pCASS - pTax, tax: pCAS + pCASS + pTax, cas: pCAS };
+  const srl = s => {
+    const emp = s * 12 * 1.0225, micro = 0.01 * V;
+    const sCAS = s * 12 * 0.25, salNet = s * 12 * 0.65 * 0.9;
+    const profit = Math.max(0, V - C - K - emp - micro);
+    const divNet = profit * 0.84;
+    const b = divNet < 6 * SM ? 0 : divNet < 12 * SM ? 6 * SM : divNet < 24 * SM ? 12 * SM : 24 * SM;
+    const keep = salNet + divNet - 0.10 * b;
+    return { keep, tax: V - C - K - keep, cas: sCAS };
+  };
+  return { pfa, sal: srl(S), div: srl(0) };
+}/*TR-END*/
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const lei=n=>Math.round(n).toLocaleString('ro-RO').replace(/\u00a0/g,'.')+' lei';
+const IN={v:'V',c:'C',k:'K',s:'S'};
+for(const k in IN)$('tr-'+k).value=TR.calc[IN[k]];
+const num=id=>Math.max(0,+$(id).value||0);
+let shown=false;
+const bars=(el,rows,max)=>{
+ if(!el.children.length)el.innerHTML=rows.map(r=>`<div class="rw"><span class="lb">${r.l}<small>${r.s}</small></span><span class="tk${r.pen?' pen':''}"><i style="background:${r.c}"></i></span><span class="vl"></span></div>`).join('');
+ [...el.children].forEach((d,i)=>{d.querySelector('.vl').textContent=lei(rows[i].v);d.querySelector('i').style.transform=`scaleX(${shown&&max?(rows[i].v/max).toFixed(4):0})`});
+};
+const calc=()=>{
+ const r=trCalc(num('tr-v'),num('tr-c'),num('tr-k'),num('tr-s'),TR.calc.SM);
+ const mx=Math.max(r.pfa.keep,r.sal.keep,r.div.keep,1);
+ bars($('tr-keep'),[{l:'PFA',s:'cum lucrează acum',v:r.pfa.keep,c:'var(--ink)'},{l:'SRL, salariu + dividende',s:'A cu contract de muncă în SRL',v:r.sal.keep,c:'var(--em)'},{l:'SRL, numai dividende',s:'fără salariu pentru A',v:r.div.keep,c:'var(--pinkInk)'}],mx);
+ const pm=Math.max(r.pfa.cas,r.sal.cas,1);
+ bars($('tr-pen'),[{l:'PFA',s:'CAS pe venit',v:r.pfa.cas,c:'var(--ink)',pen:1},{l:'SRL, salariu + dividende',s:'CAS doar pe salariu',v:r.sal.cas,c:'var(--em)',pen:1},{l:'SRL, numai dividende',s:'nimic pentru pensie',v:0,c:'var(--pinkInk)',pen:1}],pm);
+ const best=Math.max(r.sal.keep,r.div.keep)-r.pfa.keep,ds=r.sal.keep-r.pfa.keep;
+ $('tr-diff').textContent=(best>=0?'+':'−')+lei(Math.abs(best));
+ $('tr-who').textContent=best>0?`atât câștigă în plus pe an SRL-ul în cea mai bună variantă față de PFA. Cu salariu și dividende, diferența e ${ds>=0?'+':'−'}${lei(Math.abs(ds))}.`:'pe an: la aceste sume, PFA-ul rămâne mai avantajos decât orice variantă de SRL.';
+};
+for(const k in IN)$('tr-'+k).addEventListener('input',calc);
+const li=a=>a.map(([t,d])=>`<li><b>${esc(t)}</b>${esc(d)}</li>`).join('');
+$('tr-pm').innerHTML=`<div class="p"><h3><span aria-hidden="true">+</span>Plusuri pentru SRL</h3><ul>${li(TR.pros)}</ul></div><div class="m"><h3><span aria-hidden="true">−</span>Minusuri pentru SRL</h3><ul>${li(TR.cons)}</ul></div>`;
+$('tr-pl').innerHTML=TR.pelvic.map(([t,d],i)=>`<div class="card${i===1?' rk':''}"><b>${esc(t)}</b><span>${esc(d)}</span></div>`).join('');
+const KEY='kineto-tr-v1';let tk={};
+try{const o=JSON.parse(localStorage.getItem(KEY)||'null');if(o&&typeof o==='object')tk=o}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(tk))}catch(e){}};
+const list=$('tr-list'),tl=$('tr-tl');
+const render=()=>{
+ let n=0,html='';
+ TR.stages.forEach((s,si)=>{
+  const done=s.items.filter((_,ii)=>tk[`${si}-${ii}`]).length;
+  html+=`<div class="st${done===s.items.length?' ok':''}"><span class="num">${si+1}</span><h3>${esc(s.t)} <span class="wh">${esc(s.when)}</span> <small>${done} din ${s.items.length}</small></h3>${s.n?`<p class="note">${esc(s.n)}</p>`:''}`;
+  s.items.forEach((it,ii)=>{
+   n++;const id=`${si}-${ii}`,on=!!tk[id];
+   const tg=[it.dec?'<span class="tg dec">decizie</span>':'',it.j?'<span class="tg">împreună cu B</span>':'',it.c?`<span class="cf">de confirmat: ${esc(it.c)}</span>`:''].join('');
+   html+=`<label class="it${on?' done':''}" data-id="${id}"><input type="checkbox"${on?' checked':''}><span class="n">${n}.</span><span class="tx">${esc(it.t)}<span class="mt">${esc(it.at)}</span>${tg?`<span>${tg}</span>`:''}</span></label>`;
+  });
+  html+='</div>';
+ });
+ list.innerHTML=html;
+ const all=[...list.querySelectorAll('.it')],dn=all.filter(e=>e.classList.contains('done')).length;
+ $('tr-cnt').textContent=`${dn} din ${all.length} pași bifați`;
+ $('tr-bar').style.transform=`scaleX(${all.length?(dn/all.length).toFixed(3):0})`;
+ const nx=all.find(e=>!e.classList.contains('done'));if(nx)nx.classList.add('nx');
+ $('tr-next').disabled=!nx;$('tr-next').textContent=nx?'Arată următorul pas':'Toți pașii sunt bifați';
+ fill();
+};
+const fill=()=>{
+ const r=tl.querySelector('.tlr');if(!r||!r.clientHeight)return;
+ const nx=list.querySelector('.it.nx'),rr=r.getBoundingClientRect();
+ let f=1;if(nx){const b=nx.getBoundingClientRect();f=Math.max(0,Math.min(1,(b.top+b.height/2-rr.top)/rr.height))}
+ $('tr-fill').style.transform=`scaleY(${f.toFixed(4)})`;
+};
+list.addEventListener('change',e=>{const l=e.target.closest('.it');if(!l)return;if(e.target.checked)tk[l.dataset.id]=true;else delete tk[l.dataset.id];save();render()});
+$('tr-next').onclick=()=>{const nx=list.querySelector('.it.nx');if(nx){nx.scrollIntoView({block:'center',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});nx.querySelector('input').focus({preventScroll:true})}};
+$('tr-reset').onclick=()=>{tk={};save();render()};
+new ResizeObserver(()=>fill()).observe(tl);
+addEventListener('tr-show',()=>{shown=false;calc();requestAnimationFrame(()=>requestAnimationFrame(()=>{shown=true;calc();fill()}))});
+calc();render();
+if(location.hash==='#trecere')dispatchEvent(new Event('tr-show'));
+}
+</script>
 </body>
 </html>

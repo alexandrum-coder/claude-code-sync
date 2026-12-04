@@ -6,19 +6,60 @@ Dacă Colegiul a refuzat PFA-ul și A lucrează acum ca cabinet individual, paș
 
 ## Pe scurt
 
-Trecerea la SRL nu aduce taxe mai mici. Cu A salariată la minimul pe economie plus dividende, rămân cam aceiași bani ca la PFA, iar contribuția la pensie scade la jumătate. Fără niciun salariat, SRL-ul pierde regimul micro și iese clar mai scump. Merită pentru răspunderea limitată, pentru angajări și pentru o firmă care poate primi asociați. Pentru economie la taxe, nu merită.
+La 10.000 lei pe lună după cheltuieli, SRL-ul cu A salariată pe salariul minim îi lasă cu 293 lei pe lună mai mult decât PFA-ul, dar contribuția la pensie scade la jumătate. Fără niciun salariat, SRL-ul plătește 16% pe profit și A nu mai contribuie deloc la pensie. Diferența se pierde ușor în costurile primului an și în pensia mai mică. SRL-ul se justifică prin răspunderea limitată, prin angajări și prin posibilitatea unui asociat, nu prin taxe.
 
 ## Cât rămâne la A pe an, exemplu
 
-Venit 384.000 lei, cheltuieli 63.300 lei (partea lui A din costurile comune și costurile proprii), contabil în plus la SRL 3.600 lei, fără recepție, salariul minim presupus 4.325 lei. Reguli din 2026 aplicate pe 2027. **[de confirmat: contabil, cotele din 2027]**
+Venit net înainte de taxe 120.000 lei pe an (10.000 lei pe lună, după cheltuieli), contabil și bancă în plus la SRL 3.600 lei, fără recepție, salariul minim presupus 4.325 lei. Reguli din 2026 aplicate pe 2027. **[de confirmat: contabil, cotele din 2027]**
 
 | | PFA | SRL micro, A salariată + dividende | SRL fără salariat, numai dividende |
 |---|---|---|---|
-| Rămân la A | 237.249 lei | 238.543 lei | 213.366 lei |
-| Față de PFA | – | +1.294 lei | −23.883 lei |
+| Rămân la A | 73.845 lei | 77.363 lei | 76.942 lei |
+| Față de PFA | – | +3.518 lei | +3.097 lei |
 | Contribuție la pensie (CAS) | 25.950 lei | 12.975 lei | 0 lei |
 
 Ipoteze: PFA în sistem real, CAS pe 24 de salarii minime, CASS 10% din venitul net, impozit 10%. SRL micro cu 1% din venituri, contribuțiile angajatorului de 2,25%, salariul fără deducerea personală. SRL-ul fără salariat plătește impozit pe profit de 16%. Impozit pe dividende 16%, CASS pe dividende pe plafoane de 6, 12 și 24 de salarii minime. Recepția nu e inclusă; cu o recepționeră angajată de SRL, regimul micro se păstrează și fără salariul lui A.
+
+## Taxele la PFA, pe înțeles
+
+Cota nu e 45%. Cifra vine din adunarea 25% + 10% + 10%, dar CAS-ul se plătește pe un plafon (12 sau 24 de salarii minime), iar impozitul de 10% se calculează după ce scazi CAS și CASS.
+
+| Taxa, la 120.000 lei net pe an | Cum se calculează | Pe an | Pe lună |
+|---|---|---|---|
+| CAS 25% | pe 24 de salarii minime (103.800 lei) | 25.950 | 2.163 |
+| CASS 10% | din tot venitul net | 12.000 | 1.000 |
+| Impozit 10% | din venit minus CAS și CASS | 8.205 | 684 |
+| **Total** | **38,5%** | **46.155** | **3.846** |
+
+Taxele se plătesc o dată pe an, prin Declarația unică, până pe 25 mai anul următor. Lunar se pun deoparte într-un cont separat.
+
+### Treptele CAS
+
+CAS-ul nu crește lin cu venitul, ci în trepte: nimic sub 51.900 lei, 12 salarii minime până la 103.799 lei, 24 de salarii minime de la 103.800 lei. Cu 100 lei peste prag rămâi cu circa 11.600 lei mai puțin. Câștigul se recuperează abia pe la 118.100 lei net pe an.
+
+| Venit net pe an | Total taxe | Rămâne |
+|---|---|---|
+| 60.000 | 23.078 (38,5%) | 36.923 |
+| 103.700 | 31.381 (30,3%) | 72.320 |
+| 103.800 | 43.077 (41,5%) | 60.723 |
+| 120.000 | 46.155 (38,5%) | 73.845 |
+| 200.000 | 61.355 (30,7%) | 138.645 |
+
+### Ce soluții există
+
+- **Cheltuieli reale, făcute la momentul potrivit.** Dacă în noiembrie se vede că venitul net va fi între 103.800 și circa 118.000 lei, cheltuielile de care ai oricum nevoie (curs de reabilitare pelvină, o masă nouă, consumabile pe stoc, laptop) se fac în decembrie, nu în ianuarie. Venitul net coboară sub prag și CAS-ul scade cu 12.975 lei. Doar cheltuieli reale și necesare cabinetului: cele fictive sunt evaziune.
+- **Pensia privată facultativă (Pilonul III).** Contribuțiile se scad din baza de impozit până la 400 de euro pe an, deci cam 200 lei economie pe an. Banii rămân ai tăi, se moștenesc și îi primești de la 60 de ani. Probabil nu te scoate sub pragul de CAS. Contează mai ales la SRL: acolo pui deoparte diferența de CAS ca să nu ajungi cu o pensie mai mică.
+- **Asigurarea voluntară de sănătate.** Tot până la 400 de euro pe an deductibili din impozit. Economie de cam 200 lei.
+- **Redirecționarea a 3,5% din impozit.** Din Declarația unică, către o parohie, o mănăstire sau un ONG. La 8.205 lei impozit înseamnă circa 287 lei care altfel ar merge la buget. Pe tine nu te costă nimic.
+- **CAS-ul pe 24 de salarii minime nu e pierdut.** Plătind pe 103.800 lei pe an strângi cam de două ori mai multe puncte de pensie decât pe 12 salarii minime: în jur de 40 lei în plus la pensia lunară, pe viață, pentru fiecare an plătit așa.
+
+### Dacă A lucrează la un cabinet care nu e al ei
+
+Exemplu: încasează 10.000 lei pe lună și dă cabinetului 40%. Cu factură pentru acești 40%, venitul net e 72.000 lei pe an: CAS pe 12 salarii minime 12.975 lei, CASS 7.200 lei, impozit 5.183 lei. Total 25.358 lei, adică 35,2% din cei 6.000 lei pe lună. Rămân circa 3.887 lei pe lună.
+
+Regulă de pus deoparte pentru un venit net între 51.900 și 103.800 lei pe an: 19% din venitul net lunar plus circa 975 lei.
+
+Fără factură, partea cabinetului nu se scade: taxele se calculează pe toți cei 120.000 lei, iar din cei 72.000 rămași efectiv mai rămân circa 25.800 lei pe an. E nevoie de contract scris și de facturi. Dacă A lucrează doar acolo, cu spațiul, programul și pacientele cabinetului, există riscul ca ANAF să reîncadreze colaborarea drept salariu. **[de confirmat: contabil]**
 
 ## Plusuri (+)
 
@@ -30,7 +71,7 @@ Ipoteze: PFA în sistem real, CAS pe 24 de salarii minime, CASS 10% din venitul 
 
 ## Minusuri (−)
 
-- **Fără salariat, firma iese mai scumpă.** Fără niciun angajat, SRL-ul pierde regimul micro și plătește 16% pe profit, apoi încă 16% pe dividende. La cifrele din exemplu, rămân circa 24.000 lei pe an mai puțin decât la PFA.
+- **Fără salariat, pierzi regimul micro și pensia.** Fără niciun angajat, SRL-ul plătește 16% pe profit, apoi încă 16% pe dividende, iar tu nu mai contribui deloc la pensie. Dacă iese mai bine sau mai rău decât PFA-ul depinde de venit și de cheltuieli.
 - **Câștigul e mic dacă îți iei salariu.** Cu salariul minim plus dividende, rămâi cam cu aceiași bani ca la PFA.
 - **Pensie mai mică.** Pe dividende nu se plătește contribuția la pensie. Pe salariul minim plătești cam jumătate din cât plătește acum PFA-ul.
 - **Banii nu mai sunt ai tăi direct.** Se scot doar ca salariu sau dividend, cu acte și cu taxe. Retragerea liberă din cont, ca la PFA, nu mai există.

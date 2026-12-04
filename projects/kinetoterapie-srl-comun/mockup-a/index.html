@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A: PFA sau SRL, taxele pe înțeles</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday explainer: calm, clinical, exact
+   IDEA a medicine-box label: the cabinet's money circuit printed like a dosage diagram
+   PICTURE live flow map: patients, A (PFA), B (PFI), SRL, suppliers; coins and invoices travel the routes step by step
+   COLOUR white ground, emerald for money, pale pink for documents, black ink, red only for what is forbidden
+   TYPE Schibsted Grotesk 800 for titles, 400/600 for text
+   LAYOUT emerald title strip; flow map full width with the step card beside it (stacked under 900px); calculator, quiz, analogy below */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#04140d);--ink:light-dark(#0b0f0d,#e8f4ee);--mute:light-dark(#4a5550,#9db3a8);--em:light-dark(#00a86b,#2fd08f);--emD:light-dark(#007a4e,#7be3b6);--pink:light-dark(#ffd6e0,#ff9fb8);--pinkInk:light-dark(#7a2238,#2a0c14);--soft:light-dark(#f1faf5,#0a2219);--line:light-dark(#0b0f0d26,#e8f4ee2b);--bad:light-dark(#d62839,#ff5d6c);--head:light-dark(#00a86b,#0c3b29);--headInk:light-dark(#04140d,#e8f4ee)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 "Schibsted Grotesk",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-weight:800;line-height:1.05;letter-spacing:-.02em;text-wrap:balance;margin:0}
+h1{font-size:clamp(32px,5vw,50px)}
+h2{font-size:clamp(26px,3.4vw,36px);margin-bottom:12px}
+h3{font-size:19px;letter-spacing:-.01em}
+p{margin:0 0 10px;max-width:68ch}
+.band{padding-block:clamp(28px,4vw,56px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+header.band{background:var(--head);color:var(--headInk);padding-block:clamp(24px,3.5vw,44px)}
+header p{font-size:18px;margin-top:12px;max-width:62ch}
+.note{font-size:13px;color:var(--mute)}
+header .note{color:inherit;opacity:.8}
+.stage{display:grid;grid-template-columns:minmax(0,1.75fr) minmax(0,1fr);gap:24px;align-items:stretch}
+.fig{position:relative;min-height:500px;background:var(--soft);border:1px solid var(--line)}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+svg text{paint-order:stroke;stroke:var(--soft);stroke-width:4px;font-family:inherit}
+.card{border:1px solid var(--line);padding:22px;display:flex;flex-direction:column;gap:10px;background:var(--bg)}
+.card .k{font-weight:600;font-size:14px;color:var(--mute)}
+.card dl{margin:4px 0 0;display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 12px}
+.card dt{font-weight:600}
+.card dd{margin:0}
+.rule{background:color-mix(in srgb,var(--em) 12%,var(--bg));border:1px solid color-mix(in srgb,var(--em) 45%,transparent);padding:10px 12px;font-size:15px;font-weight:600}
+.rule.bad{background:color-mix(in srgb,var(--bad) 10%,var(--bg));border-color:color-mix(in srgb,var(--bad) 50%,transparent)}
+.ctrl{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:auto;padding-top:8px}
+button{font:600 15px/1 inherit;font-family:inherit;min-height:44px;padding:0 16px;border:1.5px solid var(--ink);background:var(--bg);color:var(--ink);cursor:pointer;border-radius:2px}
+button:hover{background:var(--soft)}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--em);outline-offset:2px}
+button.pri{background:var(--ink);color:var(--bg)}
+.dots{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}
+.dots button{min-width:44px;padding:0 10px;font-size:14px}
+.dots button[aria-current=step]{background:var(--em);border-color:var(--em);color:#04140d}
+.dots button.badstep[aria-current=step]{background:var(--bad);border-color:var(--bad);color:#fff}
+.calc{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:28px;align-items:start}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:8px 6px;border-bottom:1px solid var(--line);vertical-align:middle}
+th{font-size:13px;color:var(--mute);font-weight:600}
+td.n,th.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+input,select{font:16px inherit;font-family:inherit;color:var(--ink);background:var(--bg);border:1.5px solid var(--line);border-radius:2px;min-height:44px;padding:0 8px}
+input[type=number]{width:7.5em;text-align:right}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(13em,1fr));gap:10px 16px;margin:16px 0}
+.grid2 label{display:flex;flex-direction:column;gap:4px;font-size:14px;font-weight:600}
+.grid2 input{width:100%}
+.tog{display:flex;align-items:center;gap:10px;font-size:15px;min-height:44px}
+.tog input{width:22px;height:22px;min-height:0;accent-color:var(--em)}
+.res{position:sticky;top:12px;display:flex;flex-direction:column;gap:14px}
+.inv{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
+.inv div{background:var(--pink);color:#2a0c14;padding:14px}
+.inv b{display:block;font-size:clamp(24px,3vw,32px);font-weight:800;white-space:nowrap;font-variant-numeric:tabular-nums}
+.inv .note{color:inherit}
+.bar{display:flex;height:34px;border:1px solid var(--line);margin:4px 0 2px}
+.bar span{display:block;height:100%}
+.legend{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:13px;color:var(--mute)}
+.legend i{display:inline-block;width:12px;height:12px;margin-right:5px;vertical-align:-1px}
+.quiz{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,19em),1fr));gap:16px}
+.q{border:1px solid var(--line);padding:18px;display:flex;flex-direction:column;gap:10px}
+.q .btns{display:flex;gap:8px;flex-wrap:wrap}
+.q .ans{display:none;font-size:15px}
+.q.done .ans{display:block}
+.q.ok{border:2px solid var(--em);padding:17px}
+.q.ko{border:2px solid var(--bad);padding:17px}
+.verdict{font-weight:800}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px}
+.soft{background:var(--soft)}
+ul{margin:0;padding-left:20px}
+li{margin-bottom:6px}
+.mb{margin-bottom:10px}
+footer{font-size:13px;color:var(--mute)}
+/* navigare între pagini */
+.top{background:var(--soft);border-bottom:1px solid var(--line);padding-inline:max(5vw,16px);z-index:20}
+.top .wrap{display:flex;flex-wrap:wrap;gap:4px}
+.top a{display:inline-flex;align-items:center;min-height:48px;padding:0 14px;color:var(--ink);text-decoration:none;font-weight:600;border-bottom:3px solid transparent}
+.top a:hover{background:color-mix(in srgb,var(--em) 10%,transparent)}
+.top a[aria-current=page]{border-bottom-color:var(--em)}
+.top a:focus-visible{outline:3px solid var(--em);outline-offset:-3px}
+@media(min-width:901px){.top{position:sticky;top:0}html{scroll-padding-top:60px}}
+[hidden]{display:none!important}
+/* pagina 2: actele */
+.stage2{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:24px;align-items:start}
+.proc{position:relative;display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1fr) minmax(0,1fr);gap:8px 12px;align-items:stretch;background:var(--soft);border:1px solid var(--line);padding:16px}
+.lh{font-weight:800;font-size:15px;padding:0 0 2px 34px}
+.ph{display:flex;align-items:center;gap:8px;text-align:left;border:0;background:none;padding:4px 0;min-height:44px;font:600 14px/1.2 inherit;font-family:inherit;color:var(--mute)}
+.ph span{flex:none;display:grid;place-items:center;width:26px;height:26px;border:1.5px solid currentColor;border-radius:50%;font-size:13px}
+.ph:hover{background:none;color:var(--ink)}
+.ph.on{color:var(--ink)}.ph.on span{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.nd{position:relative;display:block;width:100%;height:100%;text-align:left;line-height:1.25;font-size:14px;padding:8px 10px 8px 34px;border:1.5px solid var(--line);background:var(--bg)}
+.nd small{display:block;font-weight:400;font-size:13px;color:var(--mute);margin-top:3px}
+.nd.diff{background:var(--pink);color:#2a0c14;border-color:color-mix(in srgb,#7a2238 35%,transparent)}
+.nd.diff small{color:#5a1a2a}
+.nd.conf{border-style:dashed;border-color:var(--ink)}
+.nd.diff.conf{border-color:#2a0c14}
+.nd.on{outline:3px solid var(--em);outline-offset:1px}
+.nd:hover{filter:brightness(.97)}
+.dt{position:absolute;left:11px;top:50%;width:12px;height:12px;margin-top:-6px;border-radius:50%;border:2px solid var(--mute);background:var(--bg);z-index:2}
+.nd.done .dt{background:var(--em);border-color:var(--em)}
+.rail{position:absolute;width:3px;background:var(--line);z-index:1;pointer-events:none}
+.rail i{position:absolute;inset:0;background:var(--em);transform-origin:50% 0;transform:scaleY(0);transition:transform .65s cubic-bezier(.65,0,.35,1)}
+.dosar{position:absolute;left:0;top:0;width:26px;height:20px;background:var(--pink);border:1.5px solid #7a2238;border-radius:2px;z-index:3;pointer-events:none;transition:transform .65s cubic-bezier(.65,0,.35,1);box-shadow:0 3px 0 color-mix(in srgb,#7a2238 30%,transparent)}
+.dosar::before{content:"";position:absolute;left:-1.5px;top:-6px;width:11px;height:6px;background:var(--pink);border:1.5px solid #7a2238;border-bottom:0;border-radius:2px 2px 0 0}
+.cf{display:inline-block;font-size:12.5px;font-weight:600;line-height:1.3;padding:0 5px;border:1px dashed currentColor;border-radius:2px;white-space:nowrap;vertical-align:1px}
+.docs td{vertical-align:top}
+.docs td small{display:block;color:var(--mute);font-size:13px;margin-top:2px}
+.docs td.ck{width:44px;text-align:center}
+.docs .na{color:var(--mute);font-size:13px}
+.docs input{width:22px;height:22px;min-height:0;margin:2px 0 0;accent-color:var(--em)}
+.prog{display:grid;grid-template-columns:repeat(auto-fit,minmax(13em,1fr));gap:8px 18px;margin-top:12px;font-size:14px;font-weight:600}
+.pbar{height:8px;background:var(--line);margin-top:4px}
+.pbar i{display:block;height:100%;background:var(--em);transform-origin:0 50%;transform:scaleX(0);transition:transform .3s}
+.loop{position:relative;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px;padding:30px 0 6px}
+.loop::before{content:"";position:absolute;left:8%;right:8%;top:52px;height:2px;background:var(--line)}
+.ls{display:flex;flex-direction:column;align-items:center;gap:8px;height:auto;padding:0 2px;border:0;background:none;text-align:center;font:600 14px/1.25 inherit;font-family:inherit}
+.ls:hover{background:none}
+.ls .c{position:relative;z-index:1;display:grid;place-items:center;width:44px;height:44px;border-radius:50%;border:2px solid var(--ink);background:var(--bg);font-weight:800}
+.ls.done .c{background:var(--em);border-color:var(--em);color:#04140d}
+.ls.on .c{box-shadow:0 0 0 5px color-mix(in srgb,var(--em) 30%,transparent)}
+.coin{position:absolute;left:0;top:0;width:18px;height:18px;border-radius:50%;background:var(--em);border:2px solid var(--emD);z-index:2;pointer-events:none;transition:transform .6s cubic-bezier(.65,0,.35,1)}
+.lcard{border:1px solid var(--line);background:var(--bg);padding:18px 20px;margin-top:16px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px 24px;align-items:end}
+.lcard dl{margin:6px 0 0;display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 12px}
+.lcard dt{font-weight:600}.lcard dd{margin:0}
+.ring{min-height:420px}
+.ring .ml{font-size:13px;fill:var(--mute);font-weight:600}
+.ring .mk{cursor:pointer}
+.ring .mk:hover circle{stroke-width:4}
+#hand{transition:transform .7s cubic-bezier(.65,0,.35,1),opacity .3s}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chips button{font-size:14px;min-height:40px;padding:0 12px;text-align:left;line-height:1.2}
+.chips button[aria-pressed=true]{background:var(--em);border-color:var(--em);color:#04140d}
+.varseg{margin:0 0 6px}
+.grp{font-size:13px;font-weight:600;color:var(--mute);margin:8px 0 2px}
+.cmp td:first-child{font-weight:600}
+@media(prefers-reduced-motion:reduce){.rail i,.dosar,.coin,#hand,.pbar i{transition:none}}
+@media(max-width:700px){.loop{grid-template-columns:minmax(0,1fr);gap:12px;padding:0 0 0 30px}.loop::before{left:52px;right:auto;top:22px;bottom:22px;width:2px;height:auto}.ls{flex-direction:row;text-align:left;gap:14px}.lcard{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:640px){.proc{grid-template-columns:minmax(0,1fr) minmax(0,1fr);padding:12px;gap:6px 8px}.proc .ph{grid-column:1/-1;padding-top:8px;position:relative;z-index:2;background:var(--soft)}.lh0{display:none}.lh{padding-left:30px}.nd{padding-left:30px;font-size:13.5px}.dt{left:9px}}
+@media(max-width:600px){table.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:7.5em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7em;margin-inline-start:-7.5em;white-space:normal;color:var(--mute);font-size:13px;font-weight:600}.stack td:empty{display:none}}
+@media(max-width:900px){.stage2{grid-template-columns:minmax(0,1fr)}.ring{min-height:360px}}
+/* pagina 3: checklist */
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.clbar{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center}
+.seg{display:flex;flex-wrap:wrap;align-items:center;gap:6px}
+.segl{font-size:14px;font-weight:600;color:var(--mute);margin-right:4px}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.clsum{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:10px 12px;align-items:center;margin:18px 0 8px;padding:14px 16px;background:var(--soft);border:1px solid var(--line)}
+.clsum b{font-size:15px}
+.tl{position:relative;padding-left:56px;margin-top:20px}
+.tlr{position:absolute;left:21px;top:22px;bottom:22px;width:3px;background:var(--line)}
+.tlr i{position:absolute;inset:0;background:var(--em);transform-origin:50% 0;transform:scaleY(0);transition:transform .6s cubic-bezier(.65,0,.35,1)}
+.st{position:relative;margin-bottom:26px}
+.st h3{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;min-height:44px;padding-top:9px}
+.st h3 small{font-size:13px;font-weight:600;color:var(--mute);letter-spacing:0}
+.st .num{position:absolute;left:-56px;top:0;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:var(--bg);border:2px solid var(--ink);font-weight:800;z-index:1}
+.st.ok .num{background:var(--em);border-color:var(--em);color:#04140d}
+.st>.note{margin:4px 0 8px}
+.it{display:grid;grid-template-columns:28px 2.2em minmax(0,1fr);gap:4px 8px;align-items:start;padding:10px 12px;border:1px solid var(--line);border-top:0;background:var(--bg);cursor:pointer}
+.st .it:first-of-type{border-top:1px solid var(--line)}
+.it input{width:22px;height:22px;min-height:0;margin:1px 0 0;accent-color:var(--em)}
+.it .n{font-weight:800;font-variant-numeric:tabular-nums;color:var(--mute)}
+.it .tx{line-height:1.4}
+.it .mt{display:block;font-size:13px;color:var(--mute);margin-top:3px}
+.it .tg{display:inline-block;font-size:12.5px;font-weight:600;line-height:1.3;padding:0 6px;margin:3px 6px 0 0;border-radius:2px;background:var(--soft);border:1px solid var(--line)}
+.it .tg.br{background:var(--pink);color:#2a0c14;border-color:transparent}
+.it .tg.dec{background:var(--ink);color:var(--bg);border-color:transparent}
+.it .cf{white-space:normal;margin-top:3px}
+.docs .cf,.card .cf{white-space:normal}
+.it.done .tx{color:var(--mute);text-decoration:line-through;text-decoration-thickness:1px}
+.it.nx{background:color-mix(in srgb,var(--em) 12%,var(--bg));outline:2px solid var(--em);outline-offset:-2px}
+@media(prefers-reduced-motion:reduce){.tlr i{transition:none}}
+@media(max-width:600px){.clsum{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.clsum>div{grid-column:1/-1}.tl{padding-left:44px}.tlr{left:15px}.st .num{left:-44px;width:34px;height:34px;font-size:14px}.st h3{padding-top:5px;min-height:34px}.it{grid-template-columns:26px 1.9em minmax(0,1fr);padding:10px 8px}}
+@media(max-width:900px){.stage,.calc,.two{grid-template-columns:minmax(0,1fr)}.res{position:static}.fig{min-height:580px}}
+@media(max-width:600px){table{font-size:14px}th,td{padding:6px 4px}input[type=number]{width:6em}.inv{grid-template-columns:minmax(0,1fr)}}
+/* pagina 4: trecerea PFA -> SRL */
+.trv{display:grid;grid-template-columns:auto minmax(0,1fr);gap:14px 18px;align-items:center;padding:18px 20px;border-left:6px solid var(--em);background:var(--soft);margin:18px 0 6px}
+.trv b{font-size:30px;line-height:1;font-variant-numeric:tabular-nums}
+.trb{display:grid;gap:14px;margin-top:6px}
+.trb .rw{display:grid;grid-template-columns:minmax(0,13em) minmax(0,1fr) 7.5em;gap:10px;align-items:center}
+.trb .lb{font-weight:600;line-height:1.3}
+.trb .lb small{display:block;font-weight:400;font-size:13px;color:var(--mute)}
+.trb .tk{height:26px;background:var(--line);position:relative}
+.trb .tk i{position:absolute;inset:0;transform-origin:0 50%;transform:scaleX(0);transition:transform .7s cubic-bezier(.65,0,.35,1)}
+.trb .tk.pen{height:10px}
+.trb .vl{text-align:right;font-weight:800;font-variant-numeric:tabular-nums}
+.pm{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0;border:1px solid var(--line)}
+.pm>div{padding:20px}
+.pm>div+div{border-left:1px solid var(--line)}
+.pm h3{display:flex;align-items:center;gap:10px}
+.pm h3 span{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;font-size:22px;font-weight:800;line-height:1}
+.pm .p h3 span{background:var(--em);color:#04140d}
+.pm .m h3 span{background:var(--pink);color:#2a0c14}
+.pm ul{list-style:none;padding:0;margin:12px 0 0}
+.pm li{padding:10px 0;border-top:1px solid var(--line)}
+.pm li b{display:block}
+.pl{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:12px}
+.pl .card{padding:16px;gap:6px}
+.pl .card.rk{border-color:var(--pinkInk);border-width:2px}
+.st h3 .wh{font-size:13px;font-weight:600;color:var(--emD);letter-spacing:0}
+@media(prefers-reduced-motion:reduce){.trb .tk i{transition:none}}
+@media(max-width:700px){.pm{grid-template-columns:minmax(0,1fr)}.pm>div+div{border-left:0;border-top:1px solid var(--line)}.trb .rw{grid-template-columns:minmax(0,1fr) auto}.trb .tk{grid-column:1/-1;grid-row:2}.trv b{font-size:24px}}
+.sb{display:flex;height:30px;border:1px solid var(--line);margin:10px 0 6px;overflow:hidden}
+.sb i{display:block;height:100%}
+tr.on td{background:color-mix(in srgb,var(--em) 16%,var(--bg));font-weight:700}
+.mf dl{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 12px;margin:6px 0 0}
+.mf dd{margin:0;text-align:right;font-weight:700;font-variant-numeric:tabular-nums}
+.mf dt.t,.mf dd.t{border-top:1px solid var(--line);padding-top:6px}
+.sol{counter-reset:s;list-style:none;padding:0;display:grid;gap:12px}
+.sol li{counter-increment:s;display:grid;grid-template-columns:34px minmax(0,1fr);gap:4px 12px}
+.sol li::before{content:counter(s);grid-row:span 2;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:var(--em);color:#04140d;font-weight:800}
+</style>
+</head>
+<body>
+<main>
+<header class="band">
+ <div class="wrap">
+  <h1>A: taxele la PFA și trecerea la SRL</h1>
+  <p>A lucrează în recuperarea planșeului pelvin, numai cu femei și fără aparate: o cameră închisă și o masă de tratament. Aici e tot ce ține doar de A: cât plătește la PFA, ce se schimbă dacă dă un procent altui cabinet, ce câștigă și ce pierde cu un SRL, apoi pașii trecerii.</p>
+  <p class="note">Situația legală la 4 decembrie 2026. Cifrele sunt ilustrative, pe regulile din 2026 aplicate pe 2027, cu salariul minim de 4.325 lei. Modelul cabinetului comun e explicat separat. Același conținut există ca document Word și PDF în dosarul proiectului.</p>
+ </div>
+</header>
+<section class="band" aria-labelledby="t-pfa">
+ <div class="wrap">
+  <h2 id="t-pfa">Cât plătește A la PFA</h2>
+  <p>Cota nu e 45%. Cifra vine din adunarea 25% + 10% + 10%, dar CAS-ul pentru pensie se plătește pe un plafon fix, iar impozitul de 10% se calculează după ce scazi CAS și CASS. Taxele se plătesc o dată pe an, până pe 25 mai anul următor. Lunar doar se pun deoparte.</p>
+  <div class="grid2" style="margin-top:14px">
+   <label>Încasări de la paciente, lei pe lună<input type="number" min="0" step="500" id="p-inc" value="10000"></label>
+   <label>Procent dat cabinetului în care lucrezi, %<input type="number" min="0" max="90" step="5" id="p-pct" value="0"></label>
+   <label>Cheltuieli proprii, lei pe lună<input type="number" min="0" step="100" id="p-exp" value="0"></label>
+  </div>
+  <label class="tog" for="p-doc"><input type="checkbox" id="p-doc" checked>Procentul dat cabinetului are factură</label>
+  <div class="calc" style="margin-top:14px">
+   <div><div class="scroll"><table><thead><tr><th>Pe an</th><th class="n">Lei</th></tr></thead><tbody id="p-rows"></tbody></table></div></div>
+   <div class="res" aria-live="polite">
+    <div class="inv">
+     <div>Pui deoparte lunar<b id="p-set"></b><span class="note" id="p-rate"></span></div>
+     <div>Îți rămân lunar<b id="p-keep"></b><span class="note">după taxe</span></div>
+    </div>
+    <div class="sb" id="p-bar" aria-hidden="true"></div>
+    <div class="legend"><span><i style="background:var(--pink)"></i>cabinetul</span><span><i style="background:var(--mute)"></i>cheltuieli</span><span><i style="background:var(--ink)"></i>taxe</span><span><i style="background:var(--em)"></i>îți rămân</span></div>
+    <div class="rule" id="p-warn" style="margin-top:12px"></div>
+   </div>
+  </div>
+  <h3 style="margin-top:28px">Treptele CAS</h3>
+  <p>CAS-ul nu crește odată cu venitul, ci în trepte. Seamănă cu o parcare plătită pe ore întregi: un minut peste oră și plătești toată ora următoare. Diferența: „ora” în plus la CAS nu se pierde, pentru că îți cumpără puncte de pensie.</p>
+  <div class="scroll"><table><thead><tr><th>Venit net pe an</th><th>Baza CAS</th><th class="n">CAS pe an</th></tr></thead><tbody id="p-steps"></tbody></table></div>
+  <p class="note">Cu 100 lei peste 103.800 rămâi cu circa 11.600 lei mai puțin în mână. Câștigul se recuperează abia pe la 118.100 lei net pe an. Pragul e la CAS. CASS are plafon abia la 72 de salarii minime (311.400 lei).</p>
+  <h3 style="margin-top:28px">Ce soluții există</h3>
+  <ol class="sol" id="p-sol"></ol>
+  <h3 style="margin-top:28px">Dacă lucrezi la un cabinet care nu e al tău</h3>
+  <p>Procentul dat cabinetului se scade din venit numai dacă are acte: cabinetul îți facturează chiria sau serviciile, sau tu îi facturezi cabinetului partea ta, dacă el încasează. E nevoie și de un contract scris: procentul, ce primești (sala, masa, programările), cine încasează și cine dă documentele pacientelor. Debifează „are factură” în calculatorul de mai sus ca să vezi cât costă lipsa actelor.</p>
+  <div class="rule bad">Dacă lucrezi doar acolo, cu spațiul, programul și pacientele cabinetului, ANAF poate reîncadra colaborarea drept salariu ascuns. De verificat cu contabilul înainte de semnare.</div>
+ </div>
+</section>
+<section class="band soft" aria-labelledby="t-trc">
+ <div class="wrap">
+  <h2 id="t-trc">PFA sau SRL: cât rămâne la A pe an</h2>
+  <p>La 10.000 lei pe lună după cheltuieli, SRL-ul cu A salariată pe salariul minim îi lasă cam 290 lei pe lună în plus, dar contribuția la pensie scade la jumătate. Fără niciun salariat, SRL-ul plătește 16% pe profit, iar A nu mai contribuie deloc la pensie. Schimbă sumele ca să vezi unde se mută balanța.</p>
+  <div class="grid2" style="margin-top:14px">
+   <label>Încasările lui A, lei pe an<input type="number" min="0" step="1000" id="tr-v"></label>
+   <label>Cheltuielile lui A, lei pe an<input type="number" min="0" step="500" id="tr-c"></label>
+   <label>Contabil și bancă în plus la SRL, lei pe an<input type="number" min="0" step="100" id="tr-k"></label>
+   <label>Salariul brut al lui A în SRL, lei pe lună<input type="number" min="0" step="25" id="tr-s"></label>
+  </div>
+  <div class="trv" aria-live="polite"><b id="tr-diff"></b><span id="tr-who"></span></div>
+  <h3 style="margin-top:20px">Bani rămași la A</h3>
+  <div class="trb" id="tr-keep"></div>
+  <h3 style="margin-top:22px">Cât plătește pentru pensie</h3>
+  <div class="trb" id="tr-pen"></div>
+  <h3 style="margin-top:26px">Cum circulă banii lunar</h3>
+  <div class="two mf"><div class="card" id="m-pfa"></div><div class="card" id="m-srl"></div></div>
+  <p class="note" style="margin-top:12px">Ipoteze: PFA în sistem real, cu CAS pe 24 de salarii minime. SRL microîntreprindere cu 1% din venituri, salariul fără deducerea personală, dividende impozitate cu 16% și CASS pe plafoane. SRL-ul fără salariat plătește 16% pe profit. Recepția nu e inclusă. De confirmat cu contabilul cotele din 2027.</p>
+ </div>
+</section>
+<section class="band" aria-labelledby="t-trpm">
+ <div class="wrap">
+  <h2 id="t-trpm">Plusuri și minusuri</h2>
+  <div class="pm" id="tr-pm"></div>
+ </div>
+</section>
+<section class="band soft" aria-labelledby="t-trpl">
+ <div class="wrap">
+  <h2 id="t-trpl">Ce schimbă specializarea pe planșeul pelvin</h2>
+  <div class="pl" id="tr-pl"></div>
+ </div>
+</section>
+<section class="band" aria-labelledby="t-trcl">
+ <div class="wrap">
+  <h2 id="t-trcl">Checklistul schimbării, în ordine</h2>
+  <p>Ziua T e prima zi în care SRL-ul încasează. Etapele sunt numărate înapoi de la ea. PFA-ul lucrează normal până în ziua dinainte.</p>
+  <div class="clsum">
+   <div><b id="tr-cnt"></b><div class="pbar"><i id="tr-bar"></i></div></div>
+   <button id="tr-next" class="pri">Arată următorul pas</button>
+   <button id="tr-reset">Șterge bifele</button>
+  </div>
+  <div class="tl" id="tr-tl"><div class="tlr" aria-hidden="true"><i id="tr-fill"></i></div><div id="tr-list"></div></div>
+ </div>
+</section>
+</main>
+<footer class="band"><div class="wrap">Material explicativ, nu consultanță fiscală. Cifrele sunt ilustrative, pe regulile din 2026 aplicate pe 2027.</div></footer>
+<script>
+{
+/*TR-START*/const TR={"date":"4 decembrie 2026","stages":[{"t":"Decizia, cu cifre și răspunsuri scrise","when":"cu 6 luni înainte de ziua T","n":"Ziua T este prima zi în care SRL-ul încasează de la paciente. Până la ea, PFA-ul lucrează normal. Nimic nu se înființează până nu sunt bifate punctele de aici.","items":[{"t":"Faci cu contabilul calculul pe cifrele reale din 2026: PFA, SRL cu tine salariată, SRL fără salariat. Cere-i și cotele confirmate pentru 2027","at":"contabilul","dec":1,"c":"contabil: cota dividendelor și salariul minim în 2027"},{"t":"Verifici dacă SRL-ul tău poate fi microîntreprindere. Dacă ai peste 25% într-un SRL comun care e deja micro, SRL-ul tău nu mai poate fi. În varianta fără SRL comun, problema nu apare","at":"contabilul","dec":1,"c":"contabil"},{"t":"Întrebi Colegiul în scris dacă un SRL cu asociat unic kinetoterapeut poate funcționa ca cabinet de practică independentă, ce acte cere și ce dotare minimă acceptă pentru un cabinet fără aparate, doar cu masă de tratament","at":"Colegiul Fizioterapeuților (CFZRO)","dec":1,"c":"CFZRO: dotarea minimă fără aparate"},{"t":"Întrebi DSP dacă la schimbarea titularului din PFA în SRL e nevoie de autorizație sanitară nouă sau ajunge declarația pe propria răspundere","at":"DSP Ilfov","c":"DSP Ilfov"},{"t":"Discuți cu B schimbarea: convenția de grupare se reface pe numele SRL-ului, iar costurile comune se împart la fel","at":"întâlnire cu B","j":1},{"t":"Întrebi asigurătorul dacă polița de malpraxis acoperă munca prin SRL și tehnicile intracavitare (evaluarea și tratamentul intravaginal sau intrarectal)","at":"asigurătorul de malpraxis"},{"t":"Alegi ziua T: începutul unei luni, cel mai bine al unui trimestru. Cu cât e mai târziu în an, cu atât PFA-ul a strâns mai mult venit pe anul acela","at":"tu, cu contabilul","dec":1}]},{"t":"Firma pe hârtie","when":"cu 5 luni înainte","items":[{"t":"Verifici și rezervi denumirea. Nu folosi cuvinte ca „clinică” sau „centru medical” dacă cabinetul nu are acest statut","at":"ONRC, online"},{"t":"Act constitutiv: asociat unic și administrator A, activitate principală CAEN 8695 (activități de fizioterapie, CAEN Rev. 3), capital social 500 lei","at":"ONRC, model standard sau avocat","c":"contabil: codul CAEN exact"},{"t":"Sediul: contract de subînchiriere sau comodat pentru același spațiu, cu acordul proprietarului. În apartament de bloc, și acordul asociației și al vecinilor","at":"proprietarul spațiului"},{"t":"Depui capitalul social și semnezi declarația pe propria răspundere a asociatului","at":"banca, ONRC"}]},{"t":"Înmatricularea","when":"cu 4 luni înainte","n":"Din ziua înmatriculării curg 90 de zile în care firma trebuie să aibă un salariat ca să rămână microîntreprindere.","items":[{"t":"Depui dosarul și primești certificatul de înregistrare cu CUI","at":"ONRC, online"},{"t":"Alegi impozitul pe veniturile microîntreprinderii (1% din venituri). Nu te înregistrezi în scopuri de TVA: serviciile de kinetoterapie sunt scutite","at":"ANAF, prin contabil","c":"contabil: plafonul TVA de 395.000 lei"},{"t":"Deschizi contul de firmă și ceri un terminal POS pentru plata cu cardul","at":"banca"},{"t":"Semnezi contractul cu contabilul. SRL-ul ține contabilitate în partidă dublă și depune bilanț anual","at":"contabilul"}]},{"t":"Avizele pe numele SRL-ului","when":"cu 3 luni până la o lună înainte","n":"Aici se pot pierde săptămâni. PFA-ul continuă să lucreze până la ultimul act primit.","items":[{"t":"Ceri avizul Colegiului pentru cabinetul SRL-ului: act constitutiv, certificat ONRC, dovada spațiului, autorizația ta de liberă practică, polița de malpraxis, lista dotării","at":"CFZRO","c":"CFZRO: lista actelor"},{"t":"Înregistrezi cabinetul SRL-ului în Registrul unic al cabinetelor","at":"DSP Ilfov"},{"t":"Obții autorizarea sanitară sau depui declarația pe propria răspundere, după cum ți-a răspuns DSP","at":"DSP Ilfov","c":"DSP Ilfov"},{"t":"Ceri pe numele SRL-ului adresa de la ISU că spațiul nu are nevoie de aviz de incendiu, dacă DSP o cere","at":"ISU Ilfov"},{"t":"Actualizezi polița de malpraxis: menționează SRL-ul și tehnicile intracavitare","at":"asigurătorul"}]},{"t":"Salariatul, casa de marcat, datele","when":"în luna dinainte","items":[{"t":"Angajezi salariatul pentru regimul micro: o normă întreagă sau mai multe contracte part-time care însumează o normă. Fără recepție, salariatul ești chiar tu, cu normă întreagă. Dacă angajați recepție, o recepționeră angajată de SRL-ul tău cu normă întreagă îndeplinește și ea condiția","at":"contabilul, REVISAL","dec":1,"c":"contabil: dacă asociatul unic angajat contează"},{"t":"Pentru salariat: medicina muncii, instruirea de protecție a muncii și contractul înregistrat în REVISAL înainte de prima zi","at":"medicina muncii, firma de protecția muncii"},{"t":"Cumperi și fiscalizezi casa de marcat. Un SRL care încasează direct de la paciente dă bon fiscal","at":"distribuitorul, ANAF","c":"contabil"},{"t":"GDPR pe SRL: nota de informare nouă, registrul prelucrărilor, contracte noi cu programarea online și cu contabilul. Datele despre sănătatea intimă au acces restrâns","at":"consultant GDPR sau avocat"},{"t":"Muți pe SRL chiria, utilitățile, furnizorii de consumabile și contractul de deșeuri medicale","at":"fiecare furnizor"},{"t":"Refaci convenția de grupare cu B pe numele SRL-ului","at":"cu B, avocat","j":1},{"t":"Pregătești schimbarea pe site, pe profilul Google, pe programare și pe formulare: alt nume, alt CUI, aceeași adresă","at":"tu"}]},{"t":"Ziua T","when":"ziua schimbării","n":"Să nu existe nicio zi în care nu poți încasa și nicio zi în care încasează și PFA-ul, și SRL-ul.","items":[{"t":"PFA-ul emite ultima chitanță în ziua dinainte. SRL-ul dă primul bon în ziua T","at":"cabinetul"},{"t":"Anunți pacientele: cabinetul și programările rămân aceleași, se schimbă doar firma de pe bon. Le dai nota de informare nouă","at":"mesaj și la prima ședință"},{"t":"Fișele pacientelor trec la SRL doar cu acordul scris al fiecăreia sau pe un temei legal confirmat. Arhiva PFA-ului se păstrează cât cere legea","at":"avocat GDPR","c":"avocat: temeiul pentru transferul fișelor"},{"t":"Masa de tratament și celelalte bunuri ale PFA-ului trec la SRL prin vânzare la valoarea rămasă sau prin aport în natură la capital","at":"contabilul","c":"contabil"}]},{"t":"Închiderea PFA-ului","when":"în prima lună după","items":[{"t":"Ceri radierea PFA-ului din Registrul comerțului","at":"ONRC","c":"ONRC: termenul de radiere după încetare"},{"t":"Anunți Colegiul și DSP că vechiul cabinet nu mai funcționează, ca să fie scos din registre","at":"CFZRO, DSP Ilfov"},{"t":"Închizi contul bancar al PFA-ului după ultimele plăți și păstrezi actele contabile 10 ani","at":"banca"},{"t":"Depui Declarația unică pentru veniturile PFA-ului din anul schimbării, până pe 25 mai anul următor","at":"ANAF, SPV","c":"contabil"}]},{"t":"Primul an cu SRL-ul","when":"lunar, trimestrial, anual","items":[{"t":"Îți plătești salariul lunar, dacă ai contract de muncă în SRL, și dividendele o dată pe an, după bilanț. Dividende mai dese se dau numai pe situații interimare","at":"contabilul"},{"t":"Depui declarația de impozit micro în fiecare trimestru și bilanțul anual","at":"contabilul"},{"t":"Declari CASS pe dividende în Declarația unică","at":"ANAF, SPV"},{"t":"Urmărești plafoanele: 100.000 euro pentru micro (adunat cu firmele legate), 395.000 lei pentru TVA, 400.000 lei cifră de afaceri, peste care capitalul urcă la 5.000 lei","at":"contabilul, la fiecare trimestru"},{"t":"Nu lași activul net să scadă sub jumătate din capitalul social. Altfel nu poți primi înapoi banii împrumutați firmei","at":"contabilul"},{"t":"Viza anuală a autorizației de liberă practică rămâne pe numele tău, ca înainte","at":"CFZRO"}]}],"pros":[["Răspunderea e limitată","Pentru chirie, furnizori sau credite răspunde firma, nu casa ta. Malpraxisul rămâne personal, deci polița nu se schimbă."],["Poți angaja alți kinetoterapeuți","Cabinetul poate crește cu încă o sală și cu un coleg angajat. Un PFA poate avea cel mult trei angajați."],["Banii lăsați în firmă se pot reinvesti","Ce nu scoți ca dividend rămâne în firmă pentru o sală nouă, cursuri sau o rezervă."],["Firma poate fi vândută sau poate primi un asociat","B ar putea intra mai târziu ca asociat. Un PFA nu se vinde și nu are asociați."],["Contracte cu firme și clinici","Abonamentele pentru angajatele unei companii sau colaborările cu o clinică se semnează mai ușor cu un SRL."]],"cons":[["Fără salariat, pierzi regimul micro și pensia","Fără niciun angajat, SRL-ul plătește 16% pe profit, apoi încă 16% pe dividende, iar tu nu mai contribui deloc la pensie. Dacă iese mai bine sau mai rău decât PFA-ul depinde de venit și de cheltuieli."],["Câștigul e mic dacă îți iei salariu","Cu salariul minim plus dividende, rămâi cam cu aceiași bani ca la PFA."],["Pensie mai mică","Pe dividende nu se plătește contribuția la pensie. Pe salariul minim plătești cam jumătate din cât plătește acum PFA-ul."],["Banii nu mai sunt ai tăi direct","Se scot doar ca salariu sau dividend, cu acte și cu taxe. Retragerea liberă din cont, ca la PFA, nu mai există."],["Costuri fixe mai mari","Contabil pentru partidă dublă și bilanț, salariat obligatoriu pentru micro, casă de marcat, bancă."],["Avizele se iau din nou","Colegiul și DSP trebuie să aprobe din nou cabinetul, de data asta pe SRL. Dacă un act întârzie, întârzie și ziua T."],["Plafoane și reguli care se schimbă","Plafonul micro a scăzut de la 500.000 la 100.000 euro în trei ani și se adună cu firmele legate. Nimic nu garantează regulile din 2027."],["Fișele pacientelor trec la altă entitate","Pentru GDPR, SRL-ul e alt operator decât PFA-ul. Transferul cere acord sau temei legal."],["Se închide mai greu","Un SRL se dizolvă și se lichidează, cu bilanț de lichidare. Un PFA se radiază cu o cerere."]],"pelvic":[["Fără aparate, trecerea e simplă","Nu ai aparate de declarat la ANMDMR, iar la SRL trec doar masa de tratament și consumabilele."],["Dotarea minimă e riscul principal","O sursă de presă vorbește de cel puțin trei aparate pentru un cabinet de fizioterapie. Dacă Colegiul cere asta, avizul se blochează și la PFA, și la SRL."],["Consimțământ scris pentru evaluarea intimă","Pentru evaluarea și tratamentul intracavitar: acord scris separat și dreptul pacientei de a avea un însoțitor."],["Camera și masa","Cameră închisă, fără să se vadă din afară, loc de schimbat și masă de tratament reglabilă. Asta e toată dotarea de acum."],["Consumabile de unică folosință","Mănușile, lubrifiantul și husele se aruncă după fiecare pacientă, deci ai nevoie de contract pentru deșeuri medicale, pe PFA și apoi pe SRL."],["Cabinet doar pentru femei","Formularea din reclame și din regulament trebuie să explice motivul medical (sănătatea pelvină a femeii), ca să nu fie citită drept refuz discriminatoriu."]],"solutii":[["Cheltuieli reale, făcute la momentul potrivit","Dacă în noiembrie se vede că venitul net va fi între 103.800 și circa 118.000 lei, cheltuielile de care ai oricum nevoie (curs de reabilitare pelvină, o masă nouă, consumabile pe stoc, laptop) se fac în decembrie, nu în ianuarie. Venitul net coboară sub prag și CAS-ul scade cu 12.975 lei. Doar cheltuieli reale și necesare cabinetului: cele fictive sunt evaziune."],["Pensia privată facultativă (Pilonul III)","Contribuțiile se scad din baza de impozit până la 400 de euro pe an, deci cam 200 lei economie pe an. Banii rămân ai tăi, se moștenesc și îi primești de la 60 de ani. Probabil nu te scoate sub pragul de CAS. Contează mai ales la SRL: acolo pui deoparte diferența de CAS ca să nu ajungi cu o pensie mai mică."],["Asigurarea voluntară de sănătate","Tot până la 400 de euro pe an deductibili din impozit. Economie de cam 200 lei."],["Redirecționarea a 3,5% din impozit","Din Declarația unică, către o parohie, o mănăstire sau un ONG. La 8.205 lei impozit înseamnă circa 287 lei care altfel ar merge la buget. Pe tine nu te costă nimic."],["CAS-ul pe 24 de salarii minime nu e pierdut","Plătind pe 103.800 lei pe an strângi cam de două ori mai multe puncte de pensie decât pe 12 salarii minime: în jur de 40 lei în plus la pensia lunară, pe viață, pentru fiecare an plătit așa."]],"calc":{"V":120000,"C":0,"K":3600,"S":4325,"SM":4325}};function trCalc(V, C, K, S, SM) {
+  const net = Math.max(0, V - C);
+  const casBase = net >= 24 * SM ? 24 * SM : net >= 12 * SM ? 12 * SM : 0;
+  const pCAS = 0.25 * casBase, pCASS = 0.10 * Math.min(Math.max(net, 6 * SM), 72 * SM);
+  const pTax = 0.10 * Math.max(0, net - pCAS - pCASS);
+  const pfa = { keep: net - pCAS - pCASS - pTax, tax: pCAS + pCASS + pTax, cas: pCAS };
+  // s > 0: A salariată, SRL micro (1% din venituri); s = 0: fără salariat, impozit 16% pe profit.
+  const srl = s => {
+    const emp = s * 12 * 1.0225, micro = s > 0 ? 0.01 * V : 0;
+    const sCAS = s * 12 * 0.25, salNet = s * 12 * 0.65 * 0.9;
+    const pre = Math.max(0, V - C - K - emp - micro);
+    const profit = s > 0 ? pre : pre * 0.84;
+    const divNet = profit * 0.84;
+    const b = divNet < 6 * SM ? 0 : divNet < 12 * SM ? 6 * SM : divNet < 24 * SM ? 12 * SM : 24 * SM;
+    const keep = salNet + divNet - 0.10 * b;
+    return { keep, tax: V - C - K - keep, cas: sCAS };
+  };
+  return { pfa, sal: srl(S), div: srl(0) };
+}/*TR-END*/
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const lei=n=>Math.round(n).toLocaleString('ro-RO').replace(/\u00a0/g,'.')+' lei';
+const IN={v:'V',c:'C',k:'K',s:'S'};
+for(const k in IN)$('tr-'+k).value=TR.calc[IN[k]];
+const num=id=>Math.max(0,+$(id).value||0);
+let shown=false;
+const bars=(el,rows,max)=>{
+ if(!el.children.length)el.innerHTML=rows.map(r=>`<div class="rw"><span class="lb">${r.l}<small>${r.s}</small></span><span class="tk${r.pen?' pen':''}"><i style="background:${r.c}"></i></span><span class="vl"></span></div>`).join('');
+ [...el.children].forEach((d,i)=>{d.querySelector('.vl').textContent=lei(rows[i].v);d.querySelector('i').style.transform=`scaleX(${shown&&max?(rows[i].v/max).toFixed(4):0})`});
+};
+const calc=()=>{
+ const r=trCalc(num('tr-v'),num('tr-c'),num('tr-k'),num('tr-s'),TR.calc.SM);
+ const mx=Math.max(r.pfa.keep,r.sal.keep,r.div.keep,1);
+ bars($('tr-keep'),[{l:'PFA',s:'cum lucrează acum',v:r.pfa.keep,c:'var(--ink)'},{l:'SRL micro, salariu + dividende',s:'A cu contract de muncă în SRL',v:r.sal.keep,c:'var(--em)'},{l:'SRL fără salariat',s:'16% pe profit, numai dividende',v:r.div.keep,c:'var(--pinkInk)'}],mx);
+ const pm=Math.max(r.pfa.cas,r.sal.cas,1);
+ bars($('tr-pen'),[{l:'PFA',s:'CAS pe venit',v:r.pfa.cas,c:'var(--ink)',pen:1},{l:'SRL micro, salariu + dividende',s:'CAS doar pe salariu',v:r.sal.cas,c:'var(--em)',pen:1},{l:'SRL fără salariat',s:'nimic pentru pensie',v:0,c:'var(--pinkInk)',pen:1}],pm);
+ const ds=r.sal.keep-r.pfa.keep,dd=r.div.keep-r.pfa.keep,sg=x=>(x>=0?'+':'−')+lei(Math.abs(x));
+ $('tr-diff').textContent=sg(ds);
+ $('tr-who').textContent=`pe an: SRL micro cu A salariată, față de PFA. Fără niciun salariat, diferența ar fi ${sg(dd)}.`;
+ mflow(r);
+};
+for(const k in IN)$('tr-'+k).addEventListener('input',calc);
+const li=a=>a.map(([t,d])=>`<li><b>${esc(t)}</b>${esc(d)}</li>`).join('');
+$('tr-pm').innerHTML=`<div class="p"><h3><span aria-hidden="true">+</span>Plusuri pentru SRL</h3><ul>${li(TR.pros)}</ul></div><div class="m"><h3><span aria-hidden="true">−</span>Minusuri pentru SRL</h3><ul>${li(TR.cons)}</ul></div>`;
+$('tr-pl').innerHTML=TR.pelvic.map(([t,d],i)=>`<div class="card${i===1?' rk':''}"><b>${esc(t)}</b><span>${esc(d)}</span></div>`).join('');
+const KEY='kineto-tr-v1';let tk={};
+try{const o=JSON.parse(localStorage.getItem(KEY)||'null');if(o&&typeof o==='object')tk=o}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(tk))}catch(e){}};
+const list=$('tr-list'),tl=$('tr-tl');
+const render=()=>{
+ let n=0,html='';
+ TR.stages.forEach((s,si)=>{
+  const done=s.items.filter((_,ii)=>tk[`${si}-${ii}`]).length;
+  html+=`<div class="st${done===s.items.length?' ok':''}"><span class="num">${si+1}</span><h3>${esc(s.t)} <span class="wh">${esc(s.when)}</span> <small>${done} din ${s.items.length}</small></h3>${s.n?`<p class="note">${esc(s.n)}</p>`:''}`;
+  s.items.forEach((it,ii)=>{
+   n++;const id=`${si}-${ii}`,on=!!tk[id];
+   const tg=[it.dec?'<span class="tg dec">decizie</span>':'',it.j?'<span class="tg">împreună cu B</span>':'',it.c?`<span class="cf">de confirmat: ${esc(it.c)}</span>`:''].join('');
+   html+=`<label class="it${on?' done':''}" data-id="${id}"><input type="checkbox"${on?' checked':''}><span class="n">${n}.</span><span class="tx">${esc(it.t)}<span class="mt">${esc(it.at)}</span>${tg?`<span>${tg}</span>`:''}</span></label>`;
+  });
+  html+='</div>';
+ });
+ list.innerHTML=html;
+ const all=[...list.querySelectorAll('.it')],dn=all.filter(e=>e.classList.contains('done')).length;
+ $('tr-cnt').textContent=`${dn} din ${all.length} pași bifați`;
+ $('tr-bar').style.transform=`scaleX(${all.length?(dn/all.length).toFixed(3):0})`;
+ const nx=all.find(e=>!e.classList.contains('done'));if(nx)nx.classList.add('nx');
+ $('tr-next').disabled=!nx;$('tr-next').textContent=nx?'Arată următorul pas':'Toți pașii sunt bifați';
+ fill();
+};
+const fill=()=>{
+ const r=tl.querySelector('.tlr');if(!r||!r.clientHeight)return;
+ const nx=list.querySelector('.it.nx'),rr=r.getBoundingClientRect();
+ let f=1;if(nx){const b=nx.getBoundingClientRect();f=Math.max(0,Math.min(1,(b.top+b.height/2-rr.top)/rr.height))}
+ $('tr-fill').style.transform=`scaleY(${f.toFixed(4)})`;
+};
+list.addEventListener('change',e=>{const l=e.target.closest('.it');if(!l)return;if(e.target.checked)tk[l.dataset.id]=true;else delete tk[l.dataset.id];save();render()});
+$('tr-next').onclick=()=>{const nx=list.querySelector('.it.nx');if(nx){nx.scrollIntoView({block:'center',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});nx.querySelector('input').focus({preventScroll:true})}};
+$('tr-reset').onclick=()=>{tk={};save();render()};
+new ResizeObserver(()=>fill()).observe(tl);
+addEventListener('tr-show',()=>{shown=false;calc();requestAnimationFrame(()=>requestAnimationFrame(()=>{shown=true;calc();fill()}))});
+calc();render();
+const SM=TR.calc.SM;
+function L(x){return lei(x)}
+function dl(rows){return '<dl>'+rows.map(([a,b,t])=>`<dt${t?' class="t"':''}>${a}</dt><dd${t?' class="t"':''}>${b}</dd>`).join('')+'</dl>'}
+function mflow(r){
+ const V=num('tr-v'),C=num('tr-c'),K=num('tr-k'),S=num('tr-s'),SM=TR.calc.SM;
+ $('m-pfa').innerHTML=`<h4>PFA</h4><p class="note">Banii intră în contul PFA-ului și sunt ai tăi. Taxele se plătesc o dată pe an, în mai.</p>`+dl([['Rămâne după cheltuieli',L((V-C)/12)],['Pui deoparte pentru taxe',L(r.pfa.tax/12)],['Îți rămân',L(r.pfa.keep/12),1]])+`<p class="note">Cont separat de economii: ${(r.pfa.tax/Math.max(V-C,1)*100).toFixed(1).replace('.',',')}% din fiecare lună.</p>`;
+ const emp=S*1.0225,net=S*.585,micro=S>0?V*.01/12:0,pre=(V-C-K)/12-emp-micro,prof=Math.max(0,S>0?pre:pre*.84),dq=prof*3*.84;
+ const dn=prof*12*.84,b=dn<6*SM?0:dn<12*SM?6*SM:dn<24*SM?12*SM:24*SM;
+ $('m-srl').innerHTML=`<h4>SRL${S>0?' micro, cu tine salariată':' fără salariat'}</h4><p class="note">Banii intră în contul firmei. Îi scoți doar ca salariu, dividende sau decont pe acte.</p>`+dl([['Contabil și bancă',L(K/12)],...(S>0?[['Salariul tău net, lunar',L(net)],['Taxe pe salariu, plătite de firmă',L(emp-net)],['Impozit micro, 1% din încasări',L(micro)]]:[['Impozit pe profit 16%',L(pre*.16)]]),['Profit lunar, rămas în firmă',L(prof),1],['Dividend net pe trimestru',L(dq)],['Pui deoparte pentru CASS',L(b*.1/12)],['Îți rămân, în medie',L(S>0?r.sal.keep/12:r.div.keep/12),1]]);
+}
+function pcalc(){
+ const inc=Math.max(0,+$('p-inc').value||0),pct=Math.min(90,Math.max(0,+$('p-pct').value||0))/100,exp=Math.max(0,+$('p-exp').value||0),doc=$('p-doc').checked;
+ const real=Math.max(0,inc*(1-pct)-exp)*12,fis=doc?real:Math.max(0,inc-exp)*12,q=trCalc(fis,0,0,0,SM).pfa,cass=.1*Math.min(Math.max(fis,6*SM),72*SM),imp=q.tax-q.cas-cass;
+ const cb=fis>=24*SM?'24 de salarii minime':fis>=12*SM?'12 salarii minime':'sub 12 salarii minime: opțional';
+ $('p-rows').innerHTML=[['Încasări',inc*12],...(pct?[[`Partea cabinetului, ${Math.round(pct*100)}%`,-inc*pct*12]]:[]),...(exp?[['Cheltuieli proprii',-exp*12]]:[]),['Venit net, în mână',real],...(!doc&&pct?[['Venit pe care se plătesc taxe',fis]]:[]),[`CAS 25%, pe ${cb}`,q.cas],['CASS 10%',cass],['Impozit 10%, după CAS și CASS',imp],['Total taxe',q.tax]].map(([a,b],k,arr)=>`<tr${k===arr.length-1?' class="on"':''}><td>${a}</td><td class="n">${L(b)}</td></tr>`).join('');
+ $('p-set').textContent=L(q.tax/12);$('p-keep').textContent=L((real-q.tax)/12);
+ $('p-rate').textContent=real?`${(q.tax/real*100).toFixed(1).replace('.',',')}% din venitul net`:'';
+ const tot=Math.max(inc*12,1),w=x=>(Math.max(0,x)/tot*100).toFixed(2)+'%';
+ $('p-bar').innerHTML=`<i style="width:${w(inc*pct*12)};background:var(--pink)"></i><i style="width:${w(exp*12)};background:var(--mute)"></i><i style="width:${w(q.tax)};background:var(--ink)"></i><i style="width:${w(real-q.tax)};background:var(--em)"></i>`;
+ const box=$('p-warn');let t='',bad=false;
+ if(!doc&&pct){const g=trCalc(real,0,0,0,SM).pfa;t=`Fără factură, partea cabinetului nu se scade. Plătești taxe pe ${L(fis)} în loc de ${L(real)} și pierzi ${L(q.tax-g.tax)} pe an.`;bad=true}
+ else if(fis>=24*SM&&fis<118100){t='Ești pe treapta de 24 de salarii minime, dar sub circa 118.100 lei: venitul de peste prag se duce aproape tot în CAS, adică în pensia ta. Vezi soluțiile de mai jos.';bad=true}
+ else if(q.cas>0)t=`Regulă de pus deoparte la venitul tău: 19% din venitul net lunar plus circa ${L(q.cas*.9/12)}.`;
+ else t='Sub 12 salarii minime pe an, CAS-ul nu e obligatoriu. Fără el nu strângi stagiu pentru pensie.';
+ box.textContent=t;box.className='rule'+(bad?' bad':'');
+ const band=fis>=24*SM?2:fis>=12*SM?1:0;
+ $('p-steps').innerHTML=[['sub 51.900','nu e obligatoriu',0],['51.900 – 103.799','12 salarii minime = 51.900',12975],['de la 103.800','24 de salarii minime = 103.800',25950]].map((x,k)=>`<tr${k===band?' class="on"':''}><td>${x[0]}</td><td>${x[1]}</td><td class="n">${L(x[2])}</td></tr>`).join('');
+}
+$('p-sol').innerHTML=TR.solutii.map(([t,d])=>`<li><b>${esc(t)}</b><span>${esc(d)}</span></li>`).join('');
+for(const id of ['p-inc','p-pct','p-exp','p-doc'])$(id).addEventListener('input',pcalc);
+pcalc();
+dispatchEvent(new Event('tr-show'));
+}
+</script>
+</body>
+</html>

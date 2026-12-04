@@ -106,7 +106,7 @@ module.exports = {
     ['Contracte cu firme și clinici', 'Abonamentele pentru angajatele unei companii sau colaborările cu o clinică se semnează mai ușor cu un SRL.'],
   ],
   cons: [
-    ['Fără salariat, firma iese mai scumpă', 'Fără niciun angajat, SRL-ul pierde regimul micro și plătește 16% pe profit, apoi încă 16% pe dividende. La cifrele din exemplu, rămân circa 24.000 lei pe an mai puțin decât la PFA.'],
+    ['Fără salariat, pierzi regimul micro și pensia', 'Fără niciun angajat, SRL-ul plătește 16% pe profit, apoi încă 16% pe dividende, iar tu nu mai contribui deloc la pensie. Dacă iese mai bine sau mai rău decât PFA-ul depinde de venit și de cheltuieli.'],
     ['Câștigul e mic dacă îți iei salariu', 'Cu salariul minim plus dividende, rămâi cam cu aceiași bani ca la PFA.'],
     ['Pensie mai mică', 'Pe dividende nu se plătește contribuția la pensie. Pe salariul minim plătești cam jumătate din cât plătește acum PFA-ul.'],
     ['Banii nu mai sunt ai tăi direct', 'Se scot doar ca salariu sau dividend, cu acte și cu taxe. Retragerea liberă din cont, ca la PFA, nu mai există.'],
@@ -124,5 +124,12 @@ module.exports = {
     ['Consumabile de unică folosință', 'Mănușile, lubrifiantul și husele se aruncă după fiecare pacientă, deci ai nevoie de contract pentru deșeuri medicale, pe PFA și apoi pe SRL.'],
     ['Cabinet doar pentru femei', 'Formularea din reclame și din regulament trebuie să explice motivul medical (sănătatea pelvină a femeii), ca să nu fie citită drept refuz discriminatoriu.'],
   ],
-  calc: { V: 384000, C: 63300, K: 3600, S: 4325, SM: 4325 },
+  solutii: [
+    ['Cheltuieli reale, făcute la momentul potrivit', 'Dacă în noiembrie se vede că venitul net va fi între 103.800 și circa 118.000 lei, cheltuielile de care ai oricum nevoie (curs de reabilitare pelvină, o masă nouă, consumabile pe stoc, laptop) se fac în decembrie, nu în ianuarie. Venitul net coboară sub prag și CAS-ul scade cu 12.975 lei. Doar cheltuieli reale și necesare cabinetului: cele fictive sunt evaziune.'],
+    ['Pensia privată facultativă (Pilonul III)', 'Contribuțiile se scad din baza de impozit până la 400 de euro pe an, deci cam 200 lei economie pe an. Banii rămân ai tăi, se moștenesc și îi primești de la 60 de ani. Probabil nu te scoate sub pragul de CAS. Contează mai ales la SRL: acolo pui deoparte diferența de CAS ca să nu ajungi cu o pensie mai mică.'],
+    ['Asigurarea voluntară de sănătate', 'Tot până la 400 de euro pe an deductibili din impozit. Economie de cam 200 lei.'],
+    ['Redirecționarea a 3,5% din impozit', 'Din Declarația unică, către o parohie, o mănăstire sau un ONG. La 8.205 lei impozit înseamnă circa 287 lei care altfel ar merge la buget. Pe tine nu te costă nimic.'],
+    ['CAS-ul pe 24 de salarii minime nu e pierdut', 'Plătind pe 103.800 lei pe an strângi cam de două ori mai multe puncte de pensie decât pe 12 salarii minime: în jur de 40 lei în plus la pensia lunară, pe viață, pentru fiecare an plătit așa.'],
+  ],
+  calc: { V: 120000, C: 0, K: 3600, S: 4325, SM: 4325 },
 };

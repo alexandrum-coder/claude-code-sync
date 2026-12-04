@@ -5,8 +5,9 @@
 - `documente/02-riscuri-si-recomandari.docx` / `.pdf`: analiza riscurilor și modificările minime
 - `documente/03-prompt-optimizat.docx` / `.pdf`: promptul corectat, pentru Claude
 - `documente/04-checklist-pfa-pfi.docx` / `.pdf`: checklistul cronologic pentru A (PFA) și B (PFI)
-- `documente/05-trecere-pfa-srl.docx` / `.pdf`: trecerea lui A de la PFA la SRL în 2027: calcul, plusuri și minusuri, checklist
-- `mockup/index.html`: explainer interactiv cu patru pagini: fluxul banilor (calculator, quiz), actele și îndatoririle fiecărui terapeut, checklistul în ordine, trecerea lui A de la PFA la SRL
+- `documente/05-trecere-pfa-srl.docx` / `.pdf`: taxele lui A la PFA și trecerea la SRL în 2027: calcul, treptele CAS, plusuri și minusuri, checklist
+- `mockup/index.html`: explainer interactiv al modelului de cabinet comun, cu trei pagini: fluxul banilor (calculator, quiz, recepția ca opțiune), actele și îndatoririle fiecărui terapeut, checklistul în ordine
+- `mockup-a/index.html`: artifact separat pentru A: taxele la PFA (calculator, treptele CAS, soluții, colaborarea pe procent), comparația cu SRL-ul, cum circulă banii lunar, checklistul trecerii
 
 ## Surse de lucru
 - `surse-md/*.md`: textele din care se generează documentele

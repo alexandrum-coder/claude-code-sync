@@ -8,10 +8,10 @@ Data verificării: 04.12.2026. Sursele oficiale (legislatie.just.ro, anaf.ro, on
 
 | # | Premisă | Ce am găsit | Efect asupra planului |
 |---|---|---|---|
-| P1 | A lucrează ca PFA | OUG 44/2008, art. 2, exclude profesiile liberale reglementate prin lege specială. Fizioterapia este reglementată (Legea 229/2016, OUG 83/2000). În practică, CFZRO menționează fizioterapeuți „PFA sau PFI”. | **[de confirmat: CFZRO]** dacă PFA-ul lui A e acceptat sau trebuie transformat în cabinet individual. Până la răspuns, nu semnați contracte pe PFA. |
+| P1 | A lucrează ca PFA | OUG 44/2008, art. 2, exclude profesiile liberale reglementate prin lege specială. Kinetoterapia este reglementată ca fizioterapie: diploma de kinetoterapie e titlu oficial de calificare în fizioterapie (Legea 229/2016, art. 11). Specializarea lui A, recuperarea planșeului pelvin, nu schimbă încadrarea. În practică, CFZRO menționează fizioterapeuți „PFA sau PFI”. | **[de confirmat: CFZRO]** dacă PFA-ul lui A e acceptat sau trebuie transformat în cabinet individual. Până la răspuns, nu semnați contracte pe PFA. |
 | P2 | Modelul „costuri comune, facturare separată” | OUG 83/2000 prevede **cabinetele grupate**: o convenție scrisă între titularii a două sau mai multe cabinete individuale, care folosesc în comun spațiul, personalul și dotările, fiecare păstrându-și individualitatea față de terți. | Varianta recomandată: **două cabinete individuale grupate + SRL-ul ca proprietar sau locatar al spațiului și al dotărilor comune**. SRL-ul nu prestează fizioterapie și nu are nevoie de obiect medical. |
 | P3 | SRL „la cost” | A și B dețin fiecare 50%, deci sunt persoane afiliate cu SRL-ul (Cod fiscal, art. 7 pct. 26: prag de 25%). Tranzacțiile dintre afiliați se fac la valoare de piață (art. 11). | „Strict la cost” nu lasă SRL-ul pe zero: la micro, impozitul de 1% se aplică la venituri, deci refacturarea fără adaos produce o pierdere lunară mică (impozitul, comisioanele bancare, costurile nerefacturabile). Se stabilește un adaos minim, documentat, care le acoperă. Costurile pur trecătoare (chirie, utilități) au cheie scrisă; serviciile proprii ale SRL-ului au adaos justificat ca preț de piață. Contabilul compară micro cu impozitul pe profit. **[de confirmat: contabil]** |
-| P4 | TVA | Fizioterapia e scutită de TVA **fără drept de deducere** (art. 292 alin. (1) lit. a) sau c)). | Dacă SRL-ul devine plătitor de TVA, TVA-ul de pe facturile către A și B devine cost pentru ei. Țineți SRL-ul sub plafonul de scutire de 395.000 lei (art. 310) cât se poate. **[de confirmat: contabil]** |
+| P4 | TVA | Kinetoterapia e scutită de TVA **fără drept de deducere** (art. 292 alin. (1) lit. a) sau c)). | Dacă SRL-ul devine plătitor de TVA, TVA-ul de pe facturile către A și B devine cost pentru ei. Țineți SRL-ul sub plafonul de scutire de 395.000 lei (art. 310) cât se poate. **[de confirmat: contabil]** |
 
 ---
 
@@ -43,11 +43,11 @@ Mockup-ul interactiv arată același flux, pas cu pas: `mockup/index.html`.
 
 | Element | Propunere | De ce |
 |---|---|---|
-| Denumire | 3 variante, verificate și rezervate la ONRC | Dacă brandul e comun, denumirea SRL-ului nu trebuie să sugereze că SRL-ul prestează fizioterapie (P2). |
+| Denumire | 3 variante, verificate și rezervate la ONRC | Dacă brandul e comun, denumirea SRL-ului nu trebuie să sugereze că SRL-ul prestează kinetoterapie (P2). |
 | Sediu social | La adresa cabinetului, cu acordul proprietarului | Simplifică dosarul. Sediul la domiciliul unui asociat amestecă patrimoniile. |
 | CAEN principal | **6820**: închirierea și subînchirierea bunurilor imobiliare proprii sau închiriate | Activitatea dominantă e punerea spațiului la dispoziție. |
 | CAEN secundare | **7739** (închirierea altor echipamente, inclusiv medicale); **8210** (servicii de secretariat și suport) | Acoperă folosirea echipamentelor și recepția. |
-| CAEN 8695 (fizioterapie) | **Nu**, în varianta recomandată | Ar transforma SRL-ul în cabinet cu personalitate juridică, cu aviz CFZRO și obligații medicale. |
+| CAEN 8695 (fizioterapie, inclusiv kinetoterapie) | **Nu**, în varianta recomandată | Ar transforma SRL-ul în cabinet cu personalitate juridică, cu aviz CFZRO și obligații medicale. |
 | CAEN Rev. 3 | Înregistrare direct pe Rev. 3 (termenul pentru firmele existente: 25.03.2027, prin HG 788/2026) | **[de confirmat: ONRC]** |
 | Capital | Minimum 500 lei. Minimum 5.000 lei dacă cifra de afaceri netă trece de 400.000 lei (Legea 239/2025, art. VI) | Recomandat: 5.000 lei de la început (2.500 lei fiecare), ca să nu fie nevoie de majorare. |
 | Cote și aporturi | 50/50, aport în numerar | Aportul în natură cere evaluare și creează dispute la ieșire. Mai curat: SRL-ul cumpără aparatura de la asociat, cu factură, la valoare de piață. |

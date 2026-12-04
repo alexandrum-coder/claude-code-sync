@@ -8,12 +8,12 @@ Modelul ține în principiu: fiecare terapeut își facturează pacienții, iar 
 
 ## A. Riscuri care pot opri proiectul
 
-### 1. PFA-ul lui A poate să nu fie acceptat pentru fizioterapie
+### 1. PFA-ul lui A poate să nu fie acceptat pentru kinetoterapie
 
-- **De ce:** OUG 44/2008, art. 2, scoate din regimul PFA profesiile liberale reglementate prin lege specială, iar fizioterapia e reglementată (Legea 229/2016, OUG 83/2000). Procedura Colegiului avizează cabinete, nu PFA-uri.
+- **De ce:** OUG 44/2008, art. 2, scoate din regimul PFA profesiile liberale reglementate prin lege specială, iar kinetoterapia e reglementată ca fizioterapie: diploma de kinetoterapie e titlu oficial de calificare în fizioterapie (Legea 229/2016, art. 11). Specializarea lui A, recuperarea planșeului pelvin, nu schimbă încadrarea. Procedura Colegiului avizează cabinete, nu PFA-uri.
 - **Scenariul de eșec:** chiria e semnată, aparatura e cumpărată, iar Colegiul refuză avizul cabinetului lui A. Facturile emise de A pacienților devin discutabile, iar contractele SRL–PFA trebuie refăcute.
 - **De verificat și la B:** „PFI”-ul lui B e un cabinet individual înregistrat la DSP sau doar o înregistrare fiscală la ANAF? În al doilea caz, B are aceeași problemă.
-- **Recomandare:** cereți Colegiului un răspuns scris înainte de orice cheltuială. Dacă răspunsul e negativ, A trece pe cabinet individual de fizioterapie. Tranziția (radierea PFA, noul cod fiscal, noua evidență contabilă) e mult mai ușoară înainte de deschidere decât după.
+- **Recomandare:** cereți Colegiului un răspuns scris înainte de orice cheltuială. Dacă răspunsul e negativ, A trece pe cabinet individual de kinetoterapie. Tranziția (radierea PFA, noul cod fiscal, noua evidență contabilă) e mult mai ușoară înainte de deschidere decât după.
 
 ### 2. Autorizația sanitară și spațiul
 

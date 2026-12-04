@@ -17,9 +17,9 @@ Cel mai probabil, Colegiul nu acceptă PFA-ul: OUG 83/2000 nu îl are printre fo
 Nimic nu se semnează și nu se plătește până nu sunt bifate toate punctele din această etapă.
 
 - [ ] 1. Verifică viza autorizației de liberă practică pe anul în curs și creditele EMC. Unde: CFZRO, colegiul teritorial.
-- [ ] 2. Verifică vechimea de minimum 3 ani ca fizioterapeut, cerută titularului de cabinet. Unde: contracte, adeverințe de vechime.
+- [ ] 2. Verifică vechimea de minimum 3 ani ca kinetoterapeut, cerută titularului de cabinet. Unde: contracte, adeverințe de vechime.
 - [ ] 3. Verifică polița de malpraxis: pe numele tău, de minimum echivalentul a 20.000 euro, valabilă din prima zi de lucru. Unde: asigurător.
-- [ ] 4. Cere Colegiului un răspuns scris: e PFA-ul acceptat ca formă de exercitare a fizioterapiei?. Unde: CFZRO. (decizie)
+- [ ] 4. Cere Colegiului un răspuns scris: e PFA-ul acceptat ca formă de exercitare a kinetoterapiei?. Unde: CFZRO. (decizie)
 - [ ] 5. Stabiliți cu contabilul structura: SRL comun sau două cabinete grupate fără SRL. Calculul include plafonul micro cumulat cu veniturile cabinetelor și TVA-ul pe care SRL-ul nu îl recuperează. Unde: contabil. (împreună cu B)
 
 ### Etapa 2. Spațiul, înainte de semnătură
@@ -27,8 +27,8 @@ Nimic nu se semnează și nu se plătește până nu sunt bifate toate punctele 
 - [ ] 6. Alegeți spațiul după cerințele minime: acces pentru scaun cu rotile, 4,5–5 mp pe pacient în sala de lucru, vestiar și duș cu apă caldă, ventilație naturală. Unde: schița spațiului (OMS 1992/2023). (împreună cu B)
 - [ ] 7. Pre-verificare cu schița: procedura de autorizare, cine e titularul, ce lipsește din spațiu. Unde: DSP Ilfov. (împreună cu B)
 - [ ] 8. Cereți adresa de neîncadrare la avizul de securitate la incendiu (HG 571/2016). Unde: ISU Ilfov. (împreună cu B)
-- [ ] 9. În bloc: avizul comitetului executiv al asociației și acordul vecinilor direct afectați, scris pentru „cabinet de fizioterapie”. Unde: asociația de proprietari, vecinii. (împreună cu B) **[de confirmat: Primăria Voluntari, pentru schimbarea destinației]**
-- [ ] 10. Negociați contractul cu proprietarul: subînchiriere expresă către cabinete, destinația „cabinet de fizioterapie”, ieșire fără penalități dacă autorizarea eșuează, durata cel puțin cât avizele. Până la SRL se semnează doar o promisiune. Unde: avocat, proprietar. (împreună cu B)
+- [ ] 9. În bloc: avizul comitetului executiv al asociației și acordul vecinilor direct afectați, scris pentru „cabinet de kinetoterapie”. Unde: asociația de proprietari, vecinii. (împreună cu B) **[de confirmat: Primăria Voluntari, pentru schimbarea destinației]**
+- [ ] 10. Negociați contractul cu proprietarul: subînchiriere expresă către cabinete, destinația „cabinet de kinetoterapie”, ieșire fără penalități dacă autorizarea eșuează, durata cel puțin cât avizele. Până la SRL se semnează doar o promisiune. Unde: avocat, proprietar. (împreună cu B)
 
 ### Etapa 3. Forma de exercitare a lui A
 
@@ -114,7 +114,7 @@ Dacă renunțați la SRL, contractul de închiriere îl semnați amândoi, ca co
 Nimic nu se semnează și nu se plătește până nu sunt bifate toate punctele din această etapă.
 
 - [ ] 1. Verifică viza autorizației de liberă practică pe anul în curs și creditele EMC. Unde: CFZRO, colegiul teritorial.
-- [ ] 2. Verifică vechimea de minimum 3 ani ca fizioterapeut, cerută titularului de cabinet. Unde: contracte, adeverințe de vechime.
+- [ ] 2. Verifică vechimea de minimum 3 ani ca kinetoterapeut, cerută titularului de cabinet. Unde: contracte, adeverințe de vechime.
 - [ ] 3. Verifică polița de malpraxis: pe numele tău, de minimum echivalentul a 20.000 euro, valabilă din prima zi de lucru. Unde: asigurător.
 - [ ] 4. Verifică ce e „PFI”-ul tău: cabinet individual cu certificat DSP sau doar înregistrare fiscală la ANAF. Unde: DSP Ilfov, ANAF.
 - [ ] 5. Stabiliți cu contabilul structura: SRL comun sau două cabinete grupate fără SRL. Calculul include plafonul micro cumulat cu veniturile cabinetelor și TVA-ul pe care SRL-ul nu îl recuperează. Unde: contabil. (împreună cu A)
@@ -124,8 +124,8 @@ Nimic nu se semnează și nu se plătește până nu sunt bifate toate punctele 
 - [ ] 6. Alegeți spațiul după cerințele minime: acces pentru scaun cu rotile, 4,5–5 mp pe pacient în sala de lucru, vestiar și duș cu apă caldă, ventilație naturală. Unde: schița spațiului (OMS 1992/2023). (împreună cu A)
 - [ ] 7. Pre-verificare cu schița: procedura de autorizare, cine e titularul, ce lipsește din spațiu. Unde: DSP Ilfov. (împreună cu A)
 - [ ] 8. Cereți adresa de neîncadrare la avizul de securitate la incendiu (HG 571/2016). Unde: ISU Ilfov. (împreună cu A)
-- [ ] 9. În bloc: avizul comitetului executiv al asociației și acordul vecinilor direct afectați, scris pentru „cabinet de fizioterapie”. Unde: asociația de proprietari, vecinii. (împreună cu A) **[de confirmat: Primăria Voluntari, pentru schimbarea destinației]**
-- [ ] 10. Negociați contractul cu proprietarul: subînchiriere expresă către cabinete, destinația „cabinet de fizioterapie”, ieșire fără penalități dacă autorizarea eșuează, durata cel puțin cât avizele. Până la SRL se semnează doar o promisiune. Unde: avocat, proprietar. (împreună cu A)
+- [ ] 9. În bloc: avizul comitetului executiv al asociației și acordul vecinilor direct afectați, scris pentru „cabinet de kinetoterapie”. Unde: asociația de proprietari, vecinii. (împreună cu A) **[de confirmat: Primăria Voluntari, pentru schimbarea destinației]**
+- [ ] 10. Negociați contractul cu proprietarul: subînchiriere expresă către cabinete, destinația „cabinet de kinetoterapie”, ieșire fără penalități dacă autorizarea eșuează, durata cel puțin cât avizele. Până la SRL se semnează doar o promisiune. Unde: avocat, proprietar. (împreună cu A)
 
 ### Etapa 4. SRL-ul comun
 

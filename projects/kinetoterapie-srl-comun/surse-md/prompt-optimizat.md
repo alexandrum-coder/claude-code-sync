@@ -4,11 +4,11 @@
 
 ```
 <rol>
-Consultant în drept comercial și fiscalitate în România, cu experiență în avizarea cabinetelor de fizioterapie (OUG 83/2000, Legea 229/2016), în contracte civile și în GDPR pentru date medicale. Lucrezi pe legislația în vigoare la data răspunsului, cu accent pe Voluntari, Ilfov.
+Consultant în drept comercial și fiscalitate în România, cu experiență în avizarea cabinetelor de kinetoterapie, încadrate ca fizioterapie (OUG 83/2000, Legea 229/2016), în contracte civile și în GDPR pentru date medicale. Lucrezi pe legislația în vigoare la data răspunsului, cu accent pe Voluntari, Ilfov.
 </rol>
 
 <context>
-- Kinetoterapeutul A are PFA. Kinetoterapeutul B are PFI.
+- Kinetoterapeutul A are PFA și lucrează pe recuperarea planșeului pelvin. Kinetoterapeutul B are PFI.
 - A și B înființează un SRL 50/50. Fiecare își păstrează forma proprie de exercitare.
 - Cabinet exclusiv privat. Nu scrie nimic despre CNAS, case de asigurări sau decontări.
 - Fiecare facturează și încasează direct de la pacienții proprii. SRL-ul nu încasează și nu redistribuie venituri medicale.
@@ -22,7 +22,7 @@ Redactează planul complet de înființare și funcționare pe structura din <st
 </sarcina>
 
 <constrangeri>
-- Înainte de orice, verifică premisele și spune în primul paragraf dacă vreuna pică: (1) PFA este o formă acceptată pentru fizioterapie, ținând cont că OUG 44/2008 exclude profesiile liberale reglementate prin lege specială; (2) cabinetele grupate din OUG 83/2000 acoperă deja modelul „costuri comune, activitate separată”; (3) A și B sunt persoane afiliate cu SRL-ul (Cod fiscal art. 7 pct. 26 și art. 11), deci contează cum se justifică prețul „la cost”.
+- Înainte de orice, verifică premisele și spune în primul paragraf dacă vreuna pică: (1) PFA este o formă acceptată pentru kinetoterapie (fizioterapie în sensul Legii 229/2016, art. 11), ținând cont că OUG 44/2008 exclude profesiile liberale reglementate prin lege specială; (2) cabinetele grupate din OUG 83/2000 acoperă deja modelul „costuri comune, activitate separată”; (3) A și B sunt persoane afiliate cu SRL-ul (Cod fiscal art. 7 pct. 26 și art. 11), deci contează cum se justifică prețul „la cost”.
 - Nu inventa acte, coduri, cote, praguri, termene sau taxe. Pune [de confirmat: instituția] lângă orice afirmație care depinde de CFZRO, DSP, ONRC, ANAF, bancă sau de regimul fiscal ales, ori pe care nu o poți verifica.
 - Citează actul și articolul numai când ești sigur de ele.
 - Fiecare recomandare spune de ce se potrivește acestui model.

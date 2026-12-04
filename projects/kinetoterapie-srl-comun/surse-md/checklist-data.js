@@ -6,9 +6,9 @@ module.exports = {
   stages: [
     { t: 'Verificări înainte de orice cheltuială', n: 'Nimic nu se semnează și nu se plătește până nu sunt bifate toate punctele din această etapă.', items: [
       { w: 'AB', t: 'Verifică viza autorizației de liberă practică pe anul în curs și creditele EMC', at: 'CFZRO, colegiul teritorial' },
-      { w: 'AB', t: 'Verifică vechimea de minimum 3 ani ca fizioterapeut, cerută titularului de cabinet', at: 'contracte, adeverințe de vechime' },
+      { w: 'AB', t: 'Verifică vechimea de minimum 3 ani ca kinetoterapeut, cerută titularului de cabinet', at: 'contracte, adeverințe de vechime' },
       { w: 'AB', t: 'Verifică polița de malpraxis: pe numele tău, de minimum echivalentul a 20.000 euro, valabilă din prima zi de lucru', at: 'asigurător' },
-      { w: 'A', t: 'Cere Colegiului un răspuns scris: e PFA-ul acceptat ca formă de exercitare a fizioterapiei?', at: 'CFZRO', dec: true },
+      { w: 'A', t: 'Cere Colegiului un răspuns scris: e PFA-ul acceptat ca formă de exercitare a kinetoterapiei?', at: 'CFZRO', dec: true },
       { w: 'B', t: 'Verifică ce e „PFI”-ul tău: cabinet individual cu certificat DSP sau doar înregistrare fiscală la ANAF', at: 'DSP Ilfov, ANAF' },
       { w: 'AB', j: true, t: 'Stabiliți cu contabilul structura: SRL comun sau două cabinete grupate fără SRL. Calculul include plafonul micro cumulat cu veniturile cabinetelor și TVA-ul pe care SRL-ul nu îl recuperează', at: 'contabil' },
     ] },
@@ -16,8 +16,8 @@ module.exports = {
       { w: 'AB', j: true, t: 'Alegeți spațiul după cerințele minime: acces pentru scaun cu rotile, 4,5–5 mp pe pacient în sala de lucru, vestiar și duș cu apă caldă, ventilație naturală', at: 'schița spațiului (OMS 1992/2023)' },
       { w: 'AB', j: true, t: 'Pre-verificare cu schița: procedura de autorizare, cine e titularul, ce lipsește din spațiu', at: 'DSP Ilfov' },
       { w: 'AB', j: true, t: 'Cereți adresa de neîncadrare la avizul de securitate la incendiu (HG 571/2016)', at: 'ISU Ilfov' },
-      { w: 'AB', j: true, t: 'În bloc: avizul comitetului executiv al asociației și acordul vecinilor direct afectați, scris pentru „cabinet de fizioterapie”', at: 'asociația de proprietari, vecinii', c: 'Primăria Voluntari, pentru schimbarea destinației' },
-      { w: 'AB', j: true, t: 'Negociați contractul cu proprietarul: subînchiriere expresă către cabinete, destinația „cabinet de fizioterapie”, ieșire fără penalități dacă autorizarea eșuează, durata cel puțin cât avizele. Până la SRL se semnează doar o promisiune', at: 'avocat, proprietar' },
+      { w: 'AB', j: true, t: 'În bloc: avizul comitetului executiv al asociației și acordul vecinilor direct afectați, scris pentru „cabinet de kinetoterapie”', at: 'asociația de proprietari, vecinii', c: 'Primăria Voluntari, pentru schimbarea destinației' },
+      { w: 'AB', j: true, t: 'Negociați contractul cu proprietarul: subînchiriere expresă către cabinete, destinația „cabinet de kinetoterapie”, ieșire fără penalități dacă autorizarea eșuează, durata cel puțin cât avizele. Până la SRL se semnează doar o promisiune', at: 'avocat, proprietar' },
     ] },
     { t: 'Forma de exercitare a lui A', n: 'Depinde de răspunsul scris al Colegiului din prima etapă.', items: [
       { w: 'A', br: 'neg', t: 'Pregătești cabinetul individual: urmezi pașii de aviz, DSP și ANAF ca un cabinet nou', at: 'CFZRO, DSP Ilfov, ANAF' },

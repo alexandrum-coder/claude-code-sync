@@ -129,6 +129,7 @@ footer{font-size:13px;color:var(--mute)}
  <div class="wrap">
   <h2 id="t-calc">Nota lunară: cât plătește fiecare către SRL</h2>
   <p>Schimbă sumele și cheia de împărțire. Tabelul de mai jos este, de fapt, anexa de alocare pe care SRL-ul o atașează la cele două facturi.</p>
+  <p class="note" id="sync" aria-live="polite">Modificările tale rămân în această fereastră.</p>
   <div class="calc">
    <div>
     <div class="scroll">
@@ -349,9 +350,49 @@ function calc(){
  $('vatNote').textContent=vat>1?'Ședințele de kinetoterapie sunt, de regulă, scutite de TVA, deci A și B nu pot deduce TVA-ul de pe factura SRL-ului: pentru ei devine cost. Regimul exact se stabilește cu contabilul.':'Calculul presupune că SRL-ul e microîntreprindere (1% din venituri). Sumele nu includ impozitul pe venit, CAS și CASS datorate de A și de B.';
 }
 buildRows();
-document.querySelector('.calc').addEventListener('input',calc);
-$('reset').addEventListener('click',()=>{buildRows();for(const k in NUMS)$(k).value=NUMS[k];$('vat').checked=false;calc()});
+document.querySelector('.calc').addEventListener('input',()=>{calc();queueWrite()});
+$('reset').addEventListener('click',()=>{buildRows();for(const k in NUMS)$(k).value=NUMS[k];$('vat').checked=false;calc();queueWrite()});
 calc();
+
+/* valori comune: se sincronizează între cei care au pagina deschisă */
+let ref=null,canWrite=false,applying=false,lastJ='',wT=null,writing=false,again=false,loadT=null;
+const setSync=t=>{$('sync').textContent=t};
+const hhmm=ms=>{const d=new Date(ms);return isFinite(d)?d.toLocaleTimeString('ro-RO',{hour:'2-digit',minute:'2-digit'}):''};
+function getState(){const n={};for(const k in NUMS)n[k]=num(k);return {v:DEF.map((r,k)=>num('v'+k)),k:DEF.map((r,k)=>$('k'+k).value),n,vat:$('vat').checked}}
+const okNum=(x,max)=>typeof x==='number'&&isFinite(x)&&x>=0&&x<=max;
+function applyState(d){
+ if(!d||!Array.isArray(d.v)||!Array.isArray(d.k)||typeof d.n!=='object'||!d.n)return;
+ const act=document.activeElement;applying=true;
+ DEF.forEach((r,k)=>{const iv=$('v'+k),ik=$('k'+k);if(okNum(d.v[k],1e7)&&iv!==act)iv.value=d.v[k];if(KEYS[d.k[k]]&&ik!==act)ik.value=d.k[k]});
+ for(const k in NUMS){const v=d.n[k];if(okNum(v,k==='mk'?30:1e7)&&$(k)!==act)$(k).value=v}
+ if(typeof d.vat==='boolean')$('vat').checked=d.vat;
+ applying=false;calc();lastJ=JSON.stringify(getState());
+}
+function queueWrite(){if(!ref||!canWrite||applying)return;clearTimeout(wT);wT=setTimeout(flush,700)}
+async function flush(){
+ if(writing){again=true;return}
+ const st=getState(),j=JSON.stringify(st);if(j===lastJ)return;
+ writing=true;
+ try{const at=Date.now();await ref.set({...st,at});lastJ=j;setSync(`Valori comune: modificările se văd automat la toți cei care au pagina deschisă. Ultima salvare: ${hhmm(at)}.`)}
+ catch(e){if(e&&e.code==='invalid_argument'){canWrite=false;setSync('Vezi valorile comune, actualizate automat. Numai proprietarul și editorii le pot schimba; ce modifici tu rămâne în această fereastră.')}else setSync('Salvarea comună nu a reușit acum. Modificările tale rămân în această fereastră.')}
+ finally{writing=false;if(again){again=false;flush()}}
+}
+(async()=>{
+ const C=window.claude;if(!C||typeof C.use!=='function')return;
+ const db=await C.use('db');
+ if(!db){setSync('Modificările tale rămân în această fereastră. Valorile comune se văd doar cu un cont Claude autentificat.');return}
+ const u=await C.use('user');let w=null;try{w=u?await u.can('data.write'):null}catch(e){w=null}
+ canWrite=w!==false;ref=db.doc('calc/shared');
+ setSync('Se încarcă valorile comune…');
+ loadT=setTimeout(()=>setSync('Valorile comune nu pot fi încărcate acum. Lucrezi pe valorile din această fereastră.'),10000);
+ ref.onSnapshot(snap=>{
+  if(!snap.metadata.fromCache)clearTimeout(loadT);
+  if(snap.exists&&!snap.metadata.hasPendingWrites){const d=snap.data();applyState(d);
+   const t=d&&typeof d.at==='number'?` Ultima modificare: ${hhmm(d.at)}.`:'';
+   setSync(canWrite?`Valori comune: modificările se văd automat la toți cei care au pagina deschisă.${t}`:`Vezi valorile comune, actualizate automat. Numai proprietarul și editorii le pot schimba.${t}`)}
+  else if(!snap.exists&&!snap.metadata.fromCache)setSync(canWrite?'Valori comune: prima modificare făcută aici se salvează pentru toți cei care deschid pagina.':'Vezi exemplul de bază. Numai proprietarul și editorii pot salva valori comune.');
+ },e=>{clearTimeout(loadT);setSync('Sincronizarea s-a oprit. Modificările tale rămân în această fereastră.')});
+})();
 
 /* quiz */
 const Q=[

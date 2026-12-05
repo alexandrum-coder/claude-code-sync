@@ -26,7 +26,7 @@ Modelul ține în principiu: fiecare terapeut își facturează pacienții, iar 
 - **De ce:** la microîntreprindere, impozitul de 1% se aplică la venituri, nu la profit. Dacă SRL-ul refacturează 15.000 lei pe lună la cost, datorează 150 lei impozit pe care nu le acoperă nimeni. Se adaugă comisioanele bancare și costurile proprii pe care nu le poate refactura. Rezultatul este o pierdere lunară mică, dar sistematică.
 - **A doua problemă:** A și B dețin fiecare 50% din SRL, deci sunt persoane afiliate cu el, iar prețul trebuie să fie de piață (Codul fiscal, art. 7 pct. 26 și art. 11). Prețul la cost se apără ușor pentru chirie și utilități, mai greu pentru serviciile proprii ale SRL-ului.
 - **Recomandare:** un adaos minim, documentat, care acoperă cel puțin impozitul și costurile proprii ale SRL-ului, recalculat anual cu contabilul.
-- **De comparat:** micro și impozitul pe profit. Fără salariat, SRL-ul plătește 16% dintr-un profit aproape de zero, ceea ce poate ieși mai ieftin decât 1% din toată cifra de afaceri. Rezultatul poate decide dacă merită angajată recepția prin SRL. [de confirmat: contabil]
+- **De comparat:** micro și impozitul pe profit. Fără salariat, SRL-ul plătește 16% dintr-un profit aproape de zero, ceea ce poate ieși mai ieftin decât 1% din toată cifra de afaceri. Modelul nu include recepție, deci SRL-ul nu are salariat și varianta de bază e impozitul pe profit. [de confirmat: contabil]
 
 ## B. Riscuri care costă bani sau timp
 
@@ -40,7 +40,7 @@ Modelul ține în principiu: fiecare terapeut își facturează pacienții, iar 
 
 - **De ce:** dacă A are 160 de ședințe pe lună și B are 120, o chirie împărțită 50/50 pare corectă în luna 1 și devine motiv de nemulțumire în luna 8.
 - **Scenariul:** cel cu volum mai mic simte că îl subvenționează pe celălalt. Conflictul nu pornește de la sume mari, ci de la sentimentul de nedreptate.
-- **Recomandare:** chirie 50/50 doar pentru sălile alocate egal. Costurile variabile (recepție, consumabile, utilități) se împart după folosire. Cheile se revizuiesc la 6 luni, printr-o clauză scrisă.
+- **Recomandare:** chirie 50/50 doar pentru sălile alocate egal. Costurile variabile (consumabile, utilități, curățenie) se împart după folosire. Cheile se revizuiesc la 6 luni, printr-o clauză scrisă.
 
 ### 6. Blocajul 50/50 și ieșirea unui asociat
 
@@ -48,19 +48,19 @@ Modelul ține în principiu: fiecare terapeut își facturează pacienții, iar 
 - **Recomandare:** mediere obligatorie și clauză de cumpărare sau vânzare în actul constitutiv, cu formula de preț stabilită acum, cât relația e bună. Amenajările se fac pe SRL și se amortizează pe durata contractului, ca cel care pleacă să știe dinainte ce primește.
 - **Din perspectiva credinței:** înțelegerile scrise nu înseamnă neîncredere între frați. Ele păzesc pacea și dreptatea în lucrurile mici, de unde pornesc de obicei rupturile.
 
-### 7. Încasările la recepție
+### 7. Încasările: un POS pentru fiecare
 
-- **De ce:** în practică, recepționerul folosește POS-ul cel mai la îndemână, iar un POS unic „provizoriu” devine regula.
-- **Recomandare:** câte un POS pentru fiecare terapeut din prima zi, mandat scris pentru numerar, borderou zilnic de predare. Fără excepții „doar luna asta”.
+- **De ce:** în practică se folosește POS-ul cel mai la îndemână, iar un POS unic „provizoriu” devine regula.
+- **Recomandare:** câte un POS pentru fiecare terapeut din prima zi. Fără excepții „doar luna asta”. Dacă angajați mai târziu recepție, ea primește numerar doar cu mandat scris și predă banii zilnic, pe borderou.
 
 ### 8. Pacientul poate crede că prestatorul este SRL-ul
 
 - **De ce:** dacă brandul comun apare pe ușă, pe site și pe formulare, pacientul poate considera că SRL-ul i-a prestat serviciul. La o reclamație sau la o daună, SRL-ul poate fi chemat în judecată pe motivul aparenței.
-- **Recomandare:** fiecare consimțământ, factură și confirmare de programare numește terapeutul ca prestator. Pe site și la recepție apare mențiunea „servicii prestate de cabinetele individuale ale…”. SRL-ul încheie o asigurare de răspundere civilă generală.
+- **Recomandare:** fiecare consimțământ, factură și confirmare de programare numește terapeutul ca prestator. Pe site și la intrarea în cabinet apare mențiunea „servicii prestate de cabinetele individuale ale…”. SRL-ul încheie o asigurare de răspundere civilă generală.
 
-### 9. GDPR cu agendă și recepție comune
+### 9. GDPR cu agendă comună
 
-- **De ce:** în același soft sunt pacienții amândurora, iar recepția vede tot. Dacă A și B decid împreună cum se fac programările, relația poate fi de operatori asociați (art. 26 GDPR), nu doar de operator și persoană împuternicită (art. 28).
+- **De ce:** în același soft sunt pacienții amândurora și, fără conturi separate, fiecare îi vede și pe ai celuilalt. Dacă A și B decid împreună cum se fac programările, relația poate fi de operatori asociați (art. 26 GDPR), nu doar de operator și persoană împuternicită (art. 28).
 - **Recomandare:** conturi separate în soft, acces pe roluri și un acord scris pe varianta corectă. [de confirmat: avocat]
 
 ## C. Presupuneri încă neverificate

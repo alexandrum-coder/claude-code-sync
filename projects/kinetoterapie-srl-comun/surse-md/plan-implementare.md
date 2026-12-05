@@ -18,7 +18,7 @@ Data verificării: 04.12.2026. Sursele oficiale (legislatie.just.ro, anaf.ro, on
 ## 1. Modelul economic și juridic
 
 - **Pacientul** primește factura sau chitanța de la PFA A sau de la PFI B și plătește direct în contul sau casa celui care l-a tratat. SRL-ul nu apare în tranzacție.
-- **SRL-ul** facturează lunar lui A și lui B: subînchirierea spațiului, folosirea echipamentelor comune și serviciile administrative (recepție, curățenie, utilități, soft, contabilitatea comună), fiecare cu anexa de alocare.
+- **SRL-ul** facturează lunar lui A și lui B: subînchirierea spațiului, folosirea echipamentelor comune și serviciile administrative (curățenie, utilități, soft, contabilitatea comună), fiecare cu anexa de alocare.
 - **Costurile comune:** ce folosesc amândoi. Se alocă după cheia din contract: 50/50, după ședințe, după ore de sală sau după suprafață.
 - **Costurile individuale:** consumabile proprii, cursuri, asigurarea de malpraxis, reclama proprie, echipamente folosite de unul singur. Le plătește direct PFA-ul sau PFI-ul, pe factura lui.
 - **Cum nu devine SRL-ul beneficiarul veniturilor medicale:** nu are POS, cont sau chitanțier pentru pacienți, nu semnează contracte cu pacienții și nu emite documente pentru ședințe. Prețurile lui se calculează din costuri, nu ca procent din încasările medicale.
@@ -46,12 +46,12 @@ Mockup-ul interactiv arată același flux, pas cu pas: `mockup/index.html`.
 | Denumire | 3 variante, verificate și rezervate la ONRC | Dacă brandul e comun, denumirea SRL-ului nu trebuie să sugereze că SRL-ul prestează kinetoterapie (P2). |
 | Sediu social | La adresa cabinetului, cu acordul proprietarului | Simplifică dosarul. Sediul la domiciliul unui asociat amestecă patrimoniile. |
 | CAEN principal | **6820**: închirierea și subînchirierea bunurilor imobiliare proprii sau închiriate | Activitatea dominantă e punerea spațiului la dispoziție. |
-| CAEN secundare | **7739** (închirierea altor echipamente, inclusiv medicale); **8210** (servicii de secretariat și suport) | Acoperă folosirea echipamentelor și recepția. |
+| CAEN secundare | **7739** (închirierea altor echipamente, inclusiv medicale) | Acoperă folosirea echipamentelor. Codul **8210** (secretariat și suport) se adaugă doar dacă angajați recepție. |
 | CAEN 8695 (fizioterapie, inclusiv kinetoterapie) | **Nu**, în varianta recomandată | Ar transforma SRL-ul în cabinet cu personalitate juridică, cu aviz CFZRO și obligații medicale. |
 | CAEN Rev. 3 | Înregistrare direct pe Rev. 3 (termenul pentru firmele existente: 25.03.2027, prin HG 788/2026) | **[de confirmat: ONRC]** |
 | Capital | Minimum 500 lei. Minimum 5.000 lei dacă cifra de afaceri netă trece de 400.000 lei (Legea 239/2025, art. VI) | Recomandat: 5.000 lei de la început (2.500 lei fiecare), ca să nu fie nevoie de majorare. |
 | Cote și aporturi | 50/50, aport în numerar | Aportul în natură cere evaluare și creează dispute la ieșire. Mai curat: SRL-ul cumpără aparatura de la asociat, cu factură, la valoare de piață. |
-| Regim fiscal | Micro 1% dacă cifra de afaceri e sub 100.000 euro **și** SRL-ul are cel puțin un salariat (recepția). Altfel, impozit pe profit 16%. | Niciun asociat nu poate deține peste 25% într-un alt SRL care aplică regimul micro. Termenul de angajare pentru un SRL nou: **[de confirmat: contabil]**. |
+| Regim fiscal | Micro 1% dacă cifra de afaceri e sub 100.000 euro **și** SRL-ul are cel puțin un salariat. Modelul de bază nu are recepție, deci SRL-ul nu are salariat și plătește impozit pe profit de 16%, dintr-un profit aproape de zero. | Niciun asociat nu poate deține peste 25% într-un alt SRL care aplică regimul micro. Termenul de angajare pentru un SRL nou: **[de confirmat: contabil]**. |
 
 **Administrare**
 
@@ -136,7 +136,7 @@ Mockup-ul interactiv arată același flux, pas cu pas: `mockup/index.html`.
 | Convenția de grupare | A, B | Ambele dosare | OUG 83/2000 |
 | Certificat de înregistrare în Registrul unic | A, B | DSP Ilfov, cu aviz CFZRO | OMS 1992/2023 |
 | Autorizația sanitară de funcționare | **[de confirmat: DSP]** | DSP Ilfov (OMS 1030/2009) | Pe declarație sau pe referat de evaluare **[de confirmat: DSP Ilfov]** |
-| Fișe de post (recepție, curățenie) | SRL | Intern | |
+| Fișe de post, doar dacă SRL-ul angajează personal | SRL | Intern | |
 | Igienă, deșeuri, contract de colectare | SRL | DSP | |
 | SSM, PSI, plan de evacuare | SRL | ITM, ISU | Serviciu extern |
 | Consimțământ, notă GDPR, fișe de evaluare și tratament, registru, arhivare | A, B (operatori) | Intern | Secțiunea 8 |
@@ -148,7 +148,7 @@ Mockup-ul interactiv arată același flux, pas cu pas: `mockup/index.html`.
 Câte un set pentru fiecare, cu clauze identice în afară de cote și sloturi.
 
 **A. Subînchiriere sau închiriere a spațiului și a echipamentelor** (în locul comodatului)
-- Obiectul: sălile de tratament (exclusiv sau în sloturi); folosirea în comun a recepției, a sălii de așteptare, a grupului sanitar și a depozitului.
+- Obiectul: sălile de tratament (exclusiv sau în sloturi); folosirea în comun a sălii de așteptare, a grupului sanitar și a depozitului.
 - Programul, sloturile și regula de schimb.
 - Durată 3–5 ani, prelungire automată, reziliere cu preaviz de 60–90 de zile, penalități de întârziere.
 - Prețul: cota din costurile spațiului, după cheia din anexă.
@@ -160,10 +160,10 @@ Câte un set pentru fiecare, cu clauze identice în afară de cote și sloturi.
 - Accesul pacienților, intimitatea, dezinfecția între ședințe.
 
 **B. Prestări servicii administrative și de infrastructură**
-- Recepție și programări (numai pe agenda terapeutului), telefon, email, soft, curățenie, utilități, internet, contabilitatea comună, arhivare.
+- Softul de programări (fiecare terapeut doar pe agenda lui), telefon, email, soft, curățenie, utilități, internet, contabilitatea comună, arhivare.
 - Prețul: costul real alocat plus adaosul documentat pentru serviciile proprii ale SRL-ului (P3). Fiecare serviciu are o bază de calcul: buget, consum, timp de personal, ședințe sau suprafață.
 - Factură lunară până pe 5, plată în 10 zile, penalități, raport lunar cu anexa.
-- Dovada prestării: anexa, facturile furnizorilor, pontajul recepției, agenda.
+- Dovada prestării: anexa, facturile furnizorilor, agenda.
 - Acord de împuternicire GDPR (art. 28): SRL-ul prelucrează date pentru programări și arhivă.
 
 **C. Regulament intern comun**
@@ -183,7 +183,6 @@ Exemplu (lei fără TVA; cifre ilustrative; A: 160 de ședințe și 120 de ore, 
 | Utilități | 900 | ambii | ore de sală | 491 | 409 | Facturi furnizori |
 | Internet și telefonie | 250 | ambii | 50/50 | 125 | 125 | Factură |
 | Curățenie | 1.500 | ambii | ore de sală | 818 | 682 | Contract firmă |
-| Recepție (cost total angajator) | 4.800 | ambii | ședințe | 2.743 | 2.057 | Stat de plată |
 | Soft de programări | 300 | ambii | 50/50 | 150 | 150 | Factură |
 | Contabilitate SRL | 700 | ambii | 50/50 | 350 | 350 | Contract |
 | Amortizare echipament comun | 400 | ambii | ore de sală | 218 | 182 | Fișa mijlocului fix |
@@ -208,7 +207,7 @@ Anexa se semnează lunar de ambii asociați. O cheie se schimbă numai cu unanim
 - **Card:** câte un POS pe contul fiecărui terapeut, sau profiluri separate pe același aparat, dacă banca le oferă **[de confirmat: banca]**. POS-ul SRL-ului nu se folosește pentru ședințe.
 - **Transfer:** IBAN-ul terapeutului apare pe factură și în confirmarea programării.
 - **Un singur POS sau un singur cont:** banii unui terapeut ar intra la celălalt sau la SRL, adică venit nedeclarat la unul și venit fără temei la altul. Nu se acceptă nici temporar.
-- **Recepția:** programează în agenda fiecăruia. Încasează numai cu mandat scris de la terapeut, pe documentele terapeutului, cu bani ținuți separat și borderou zilnic de predare semnat.
+- **Programările:** fiecare terapeut își ține agenda în softul comun, pe contul lui. Modelul nu include recepție. Dacă o angajați, regulile ei sunt în anexa de la final.
 - **Avansuri, abonamente, anulări, rambursări:** politica fiecărui terapeut, afișată. Avansul îl încasează terapeutul. Rambursarea o face cel care a încasat, pe același canal.
 - **Conținutul facturii:** datele lui A sau B, CIF sau CNP, serviciul și numărul de ședințe, prețul, mențiunea de scutire de TVA (art. 292). Mențiunea autorizației de liberă practică: **[de confirmat: CFZRO]**. Arhivare: conform termenelor legale pentru documentele financiar-contabile.
 - **e-Factura B2C:** Legea 88/2026 a scos din obligație prestatorii identificați prin CNP și, în general, facturile către persoane fizice fără cod fiscal. Data de aplicare și situația PFA-ului: **[de confirmat: contabil]**.
@@ -253,7 +252,7 @@ Anexa se semnează lunar de ambii asociați. O cheie se schimbă numai cu unanim
 | Comodat gratuit între afiliați | Avantaj impozabil | Închiriere cu preț |
 | PFA neacceptat de CFZRO | Cabinetul nu poate fi avizat | Confirmare scrisă înainte de contracte |
 | SRL plătitor de TVA | +21% cost nedeductibil pentru A și B | Monitorizarea plafonului de 395.000 lei |
-| Micro fără salariat | Trecere la impozitul pe profit | Angajarea recepției în termen |
+| Micro fără salariat | Fără recepție, SRL-ul nu are salariat și plătește impozit pe profit | Calcul comparativ cu contabilul. Dacă angajați recepție, contractul se semnează în termen |
 | Colaboratori fără contract | Muncă nedeclarată, amenzi | Contracte de muncă prin SRL sau contracte civile corect încadrate |
 | Breșă de date medicale | Amendă GDPR, pierderea încrederii | Roluri operator și împuternicit, acces pe roluri, registru de prelucrări |
 | Răspundere profesională | Despăgubiri | Malpraxis individual valabil; asigurarea spațiului la SRL |
@@ -278,7 +277,7 @@ Anexa se semnează lunar de ambii asociați. O cheie se schimbă numai cu unanim
 | 11 | Autorizația sanitară | Cerere sau declarație | A, B sau SRL | **[de confirmat: DSP]** | DSP Ilfov | Funcționare neautorizată |
 | 12 | Avizele CFZRO | Dosarele de avizare | A, B | A, B | CFZRO | |
 | 13 | Înregistrarea cabinetelor | Certificat | A, B | n/a | DSP Ilfov | |
-| 14 | Angajarea recepției, SSM, PSI | Contract de muncă | Contabil, SSM | SRL | ITM | Pierderea regimului micro |
+| 14 | Opțional: angajarea recepției, SSM, PSI | Contract de muncă | Contabil, SSM | SRL | ITM | Fără salariat, SRL-ul plătește impozit pe profit |
 | 15 | Tarife, chei, proceduri | Anexă, proceduri | A, B | A, B | n/a | Conflicte în luna 1 |
 | 16 | Contabilitate, facturare, POS-uri | Contracte bancare | Contabil | A, B, SRL | Bancă | Încasări amestecate |
 | 17 | GDPR și formularele pentru pacienți | Formulare | Avocat | A, B | n/a | Amenzi |
@@ -319,7 +318,7 @@ Anexa se semnează lunar de ambii asociați. O cheie se schimbă numai cu unanim
 2. Spațiul e închiriat de la un terț, deținut de unul dintre voi sau cumpărat de SRL?
 3. A are un PFA înregistrat la ONRC sau un cabinet individual la DSP/CFZRO? Ce formă apare pe autorizația fiecăruia?
 4. Cine deține azi echipamentele și care rămân proprietate individuală?
-5. Veți avea recepționer? Cu normă întreagă sau parțială?
+5. Modelul nu include recepție. Plănuiți să angajați una mai târziu?
 6. Câte ședințe pe lună estimați pentru fiecare și la ce tarif?
 7. Care e bugetul lunar estimat al costurilor comune?
 8. SRL-ul lucrează strict la cost sau acceptați un adaos mic pentru serviciile proprii?
@@ -333,7 +332,7 @@ Anexa se semnează lunar de ambii asociați. O cheie se schimbă numai cu unanim
 ## 15. Încheiere
 
 **Rezumat executiv**
-Fiecare kinetoterapeut își păstrează cabinetul (PFA sau PFI), își facturează și își încasează singur pacienții. Cele două cabinete se grupează printr-o convenție (OUG 83/2000). SRL-ul 50/50 ține spațiul, aparatura comună și personalul administrativ și le refacturează lunar, cu anexa de alocare semnată de amândoi. SRL-ul nu are activitate medicală, POS sau cont pentru pacienți. Înainte de orice cheltuială trebuie lămurite trei puncte: dacă CFZRO acceptă PFA-ul lui A, cum se justifică prețul dintre SRL și asociații afiliați, și cine e titularul autorizației sanitare. Regimul probabil al SRL-ului este micro 1% pe venituri, cu recepționerul ca salariat, deci SRL-ul are nevoie de un adaos minim ca să nu lucreze în pierdere. Cât timp rămâne sub 395.000 lei, SRL-ul nu are de ce să intre în TVA, pentru că A și B nu pot deduce TVA-ul.
+Fiecare kinetoterapeut își păstrează cabinetul (PFA sau PFI), își facturează și își încasează singur pacienții. Cele două cabinete se grupează printr-o convenție (OUG 83/2000). SRL-ul 50/50 ține spațiul și aparatura comună și le refacturează lunar, cu anexa de alocare semnată de amândoi. SRL-ul nu are activitate medicală, POS sau cont pentru pacienți. Înainte de orice cheltuială trebuie lămurite trei puncte: dacă CFZRO acceptă PFA-ul lui A, cum se justifică prețul dintre SRL și asociații afiliați, și cine e titularul autorizației sanitare. Regimul probabil al SRL-ului este micro 1% pe venituri, cu recepționerul ca salariat, deci SRL-ul are nevoie de un adaos minim ca să nu lucreze în pierdere. Cât timp rămâne sub 395.000 lei, SRL-ul nu are de ce să intre în TVA, pentru că A și B nu pot deduce TVA-ul.
 
 **Verificări finale înainte de deschidere**
 - [ ] Autorizațiile de liberă practică valabile, cu avizul anual
@@ -343,7 +342,7 @@ Fiecare kinetoterapeut își păstrează cabinetul (PFA sau PFI), își facturea
 - [ ] Contractele SRL–proprietar, SRL–A, SRL–B semnate, cu inventar
 - [ ] POS-uri și conturi separate, testate cu o tranzacție
 - [ ] Facturiere și chitanțiere pe A și pe B
-- [ ] Recepționer angajat, REVISAL, SSM, PSI
+- [ ] Opțional, doar dacă angajați recepție: contract, REVISAL, SSM, PSI
 - [ ] Formularele GDPR, consimțământul, fișele
 - [ ] Anexa de alocare simulată pentru luna 1
 - [ ] Contractul de deșeuri, planul de curățenie, afișajele obligatorii
@@ -354,3 +353,13 @@ Fiecare kinetoterapeut își păstrează cabinetul (PFA sau PFI), își facturea
 - **Contabil:** micro sau profit; termenul de angajare; TVA; prețurile de transfer și adaosul; casa de marcat pentru PFA; e-Factura după Legea 88/2026; amortizarea; deductibilitatea la A și B.
 - **Avocat:** actul constitutiv, deblocarea 50/50, neconcurența, contractele, acordul GDPR.
 - **Banca:** POS-uri separate; deschiderea contului SRL înainte sau după CUI.
+
+## Anexă: dacă angajați recepție (opțional)
+
+Modelul de bază nu are recepție. Dacă o angajați mai târziu, costul de exemplu este de 4.800 lei pe lună (cost total angajator), împărțit după ședințe.
+
+- **Cu SRL comun:** SRL-ul angajează recepționerul și pune costul în anexa lunară, ca orice cheltuială comună. SRL-ul capătă astfel un salariat, deci poate aplica regimul micro. Codul CAEN 8210 se adaugă în actul constitutiv.
+- **Fără SRL, cabinete grupate:** recepționerul are două contracte cu jumătate de normă, câte unul cu fiecare cabinet. Nu se face cu un singur angajator care îi refacturează celuilalt jumătate: cabinetul care refacturează se apropie de plafonul de TVA de 395.000 lei. **[de confirmat: contabil]**
+- **Încasări:** recepția nu încasează pentru SRL. Primește numerar doar cu mandat scris de la terapeut, pe documentele terapeutului, cu banii ținuți separat și borderou zilnic de predare semnat.
+- **Programări și GDPR:** recepția vede doar ce îi trebuie pentru programare (nume, oră, terapeut). Fișele rămân la terapeut.
+- **Acte:** contract de muncă, REVISAL, fișa postului, medicina muncii, instruire SSM și PSI, înainte de prima zi.

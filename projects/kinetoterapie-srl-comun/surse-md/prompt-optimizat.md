@@ -38,7 +38,7 @@ Redactează planul complet de înființare și funcționare pe structura din <st
 5. Dosarul de avizare și autorizare a cabinetului (CFZRO, DSP), cu titularul fiecărei autorizații.
 6. Contractele SRL–PFA și SRL–PFI: închiriere sau comodat, prestări servicii, regulament intern.
 7. Anexa lunară de alocare: coloanele și câte un rând exemplu pentru fiecare tip de cost.
-8. Încasările de la pacienți: numerar, card, transfer, POS, recepție, avansuri, anulări, e-Factura, casa de marcat.
+8. Încasările de la pacienți: numerar, card, transfer, POS, avansuri, anulări, e-Factura, casa de marcat.
 9. Procedura de achiziții comune.
 10. Regulile de separare financiară.
 11. Tabelul de riscuri (risc | consecință | măsură).

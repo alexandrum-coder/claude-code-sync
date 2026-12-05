@@ -215,6 +215,13 @@ footer{font-size:13px;color:var(--mute)}
 .st h3 .wh{font-size:13px;font-weight:600;color:var(--emD);letter-spacing:0}
 @media(prefers-reduced-motion:reduce){.trb .tk i{transition:none}}
 @media(max-width:700px){.pm{grid-template-columns:minmax(0,1fr)}.pm>div+div{border-left:0;border-top:1px solid var(--line)}.trb .rw{grid-template-columns:minmax(0,1fr) auto}.trb .tk{grid-column:1/-1;grid-row:2}.trv b{font-size:24px}}
+.exp{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;counter-reset:e;margin-top:18px}
+.exp .card{counter-increment:e;position:relative;padding-top:58px}
+.exp .card::before{content:counter(e);position:absolute;top:16px;left:22px;width:32px;height:32px;border-radius:50%;display:grid;place-items:center;background:var(--em);color:#04140d;font-weight:800}
+.exp .card .k{position:absolute;top:22px;left:66px}
+.exp ul{margin:0;padding-left:1.1em}
+.exp li{margin:3px 0}
+@media(max-width:900px){.exp{grid-template-columns:minmax(0,1fr)}}
 </style>
 </head>
 <body>
@@ -389,7 +396,66 @@ footer{font-size:13px;color:var(--mute)}
  </div>
 </section>
 
-<section class="band" aria-labelledby="t-rec">
+<section class="band" aria-labelledby="t-exp">
+ <div class="wrap">
+  <h2 id="t-exp">Cu cine discutați, și în ce ordine</h2>
+  <p>Întâi întrebați pe cei care pot spune „nu se poate”, apoi pe cei care vă arată cum se face cel mai bine. Altfel riscați să plătiți contabil și avocat pentru un model pe care Colegiul nu îl avizează.</p>
+  <div class="exp">
+   <div class="card">
+    <span class="k">Întâi, în scris, gratuit</span>
+    <h3>Colegiul Fizioterapeuților și DSP Ilfov</h3>
+    <p>Nu dau consultanță, dar răspunsurile lor hotărăsc forma în care lucrați.</p>
+    <ul>
+     <li>Acceptă PFA-ul ca formă de exercitare sau cere cabinet individual?</li>
+     <li>Ce dotare minimă cere un cabinet fără aparate, doar cu cameră închisă și masă de tratament?</li>
+     <li>Cum se avizează două cabinete grupate prin convenție?</li>
+     <li>DSP: autorizație sanitară sau declarație pe propria răspundere?</li>
+    </ul>
+   </div>
+   <div class="card">
+    <span class="k">Apoi, primul specialist plătit</span>
+    <h3>Expert contabil sau consultant fiscal autorizat</h3>
+    <p>Membru CECCAR sau al Camerei Consultanților Fiscali, cu clienți care sunt deja cabinete medicale sau de kinetoterapie.</p>
+    <ul>
+     <li>Cu SRL comun sau fără: care variantă e mai ieftină pentru veniturile voastre?</li>
+     <li>Plafonul de TVA de 395.000 lei: contează și veniturile scutite?</li>
+     <li>Cum se înregistrează decontul lunar între cabinete?</li>
+     <li>Cum se amortizează bunurile cumpărate pe cote?</li>
+    </ul>
+   </div>
+   <div class="card">
+    <span class="k">La final, pentru acte</span>
+    <h3>Avocat</h3>
+    <p>Scrie contractele după ce modelul e ales.</p>
+    <ul>
+     <li>Convenția de grupare: cheile de împărțire, plecarea uneia dintre voi, ce se întâmplă la boală.</li>
+     <li>Contractul de închiriere semnat de amândouă, cu răspundere divizată.</li>
+     <li>Documentele GDPR și consimțământul scris pentru evaluarea intracavitară.</li>
+     <li>Formularea „cabinet dedicat femeilor”, ca să nu fie citită drept discriminare.</li>
+    </ul>
+   </div>
+  </div>
+  <div class="two" style="margin-top:22px">
+   <div>
+    <h3 class="mb">Pe cine nu căutați pentru asta</h3>
+    <ul>
+     <li><b>Consultantul financiar:</b> nu e o profesie reglementată pentru astfel de decizii. Se ocupă de investiții și credite, nu de forme de exercitare sau de taxe.</li>
+     <li><b>Consilierul juridic:</b> prin Legea 514/2003 lucrează ca angajat al unei firme sau instituții și nu dă consultanță persoanelor private. Pentru voi, omul potrivit e avocatul.</li>
+    </ul>
+   </div>
+   <div>
+    <h3 class="mb">Ce duceți la prima întâlnire</h3>
+    <ul>
+     <li>Linkul acestei pagini și documentele 01–04 din dosarul proiectului.</li>
+     <li>Lista punctelor marcate „de confirmat”, ca întâlnirea să fie scurtă.</li>
+     <li>Cifrele voastre reale: ședințe pe lună, tarife, chiria oferită.</li>
+    </ul>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="band soft" aria-labelledby="t-rec">
  <div class="wrap">
   <h2 id="t-rec">Opțional: dacă angajați recepție</h2>
   <p>Niciunul dintre cele două modele nu include recepția. Dacă o angajați mai târziu, se adaugă așa, cu un cost de exemplu de 4.800 lei pe lună (cost total angajator), împărțit după ședințe.</p>
